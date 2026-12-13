@@ -11,9 +11,9 @@ const RAW = "Reed Fen|reeds bend the shadow left|S;Cliff Pool|cliff cuts the sha
 + "Moon Dock|moonrise doubles the evening shadow|M;Sluice Gate|gate shadow swings with the flow|M;"
 + "Pine Point|pine shadow spears the bay|D;Marsh Mouth|marsh breath warms the shallows|S;"
 + "Stone Circle Pool|standing stones, standing shadows|M;Last Light Pier|the sun sets straight down the pier|D";
-const DEPTH = { D: "deep", M: "mid", S: "shallow" };
+const BAND = { D: "deep", M: "mid", S: "shallow" };
 export const SPOTS = RAW.split(";").map((row, i) => {
   const [name, note, depth] = row.split("|");
-  return { id: i, name, note, depth: DEPTH[depth] };
+  return { id: i, name, note, depth: BAND[depth] };
 });
 export const spotCount = () => SPOTS.length;

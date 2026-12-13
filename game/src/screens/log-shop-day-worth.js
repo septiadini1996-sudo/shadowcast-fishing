@@ -15,7 +15,7 @@ import { shelfLine } from "../log/shop-prices-printed-in-gold.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
   const plan = planCast(STATE.lure, STATE.hour), target = plan.fish, bait = baitForFish(target);
-  const row = (inner) => `<div class="row">${inner}</div>`;
+  const line = (inner) => `<div class="row">${inner}</div>`;
   const btn = (act, text) => `<button class="btn mini" data-act="${act}">${text}</button>`;
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">DAY LOG · ${STATE.hour}:00</span>
@@ -34,12 +34,12 @@ export function logScreen() {
       ${goldCoinsSVG(STATE.gold)}<g transform="translate(-716 62)">${ledgerStampSVG(stampGrade(STATE.gold))}</g>
     </svg>
     <div class="rows">
-      ${STATE.log.map((c) => row(`<span class="grow">${catchRow(c)}</span>`)).join("")}
-      ${row(`<span class="grow">${sellValue(last).text}</span><span>or</span><span class="bad">${releaseValue(last).text}</span>`)}
+      ${STATE.log.map((c) => line(`<span class="grow">${catchRow(c)}</span>`)).join("")}
+      ${line(`<span class="grow">${sellValue(last).text}</span><span>or</span><span class="bad">${releaseValue(last).text}</span>`)}
     </div>
     <div class="rows">
-      ${row(`<span class="grow">SHOP BAIT · ${baitLine(STATE.bait, target)} · eaten on cast</span>${btn("buy-bait", STATE.bait && STATE.bait.kind === bait.kind ? "TIED ON" : `BUY ${bait.price}g`)}`)}
-      ${row(`<svg viewBox="-4 -24 76 48" style="width:54px;height:30px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP GEAR · ${shelfLine(STATE.purse)} · sell bass, rod is yours</span>${btn("buy-rod", STATE.rod ? "ROD OWNED" : "ROD 150g")}${btn("buy-line", STATE.line ? "LINE OWNED" : "LINE 90g")}`)}
+      ${line(`<span class="grow">SHOP BAIT · ${baitLine(STATE.bait, target)} · eaten on cast</span>${btn("buy-bait", STATE.bait && STATE.bait.kind === bait.kind ? "TIED ON" : `BUY ${bait.price}g`)}`)}
+      ${line(`<svg viewBox="-4 -24 76 48" style="width:54px;height:30px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP GEAR · ${shelfLine(STATE.purse)} · sell bass, rod is yours</span>${btn("buy-rod", STATE.rod ? "ROD OWNED" : "ROD 150g")}${btn("buy-line", STATE.line ? "LINE OWNED" : "LINE 90g")}`)}
     </div>
     <div class="depth-lines">${[STATE.msg, ...logDepthLines(STATE, plan)].filter(Boolean).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
