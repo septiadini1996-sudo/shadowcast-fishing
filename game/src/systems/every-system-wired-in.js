@@ -30,7 +30,7 @@ export function wiredLines(state, plan) {
   const cards = [pricedCard("CLIFF POOL", 23, 88), pricedCard("LAST LIGHT PIER", 33, 99)];
   return [
     `${firstRing.meaning.toUpperCase()} → STRIKE → ${thirdRing.meaning.toUpperCase()} · ${curiosityLine(2)}`,
-    `${goneLine(plan.fish.name)} · ${pressVerdict(1, hookWindow(plan.fish).widthMs).text}`,
+    `${goneLine(plan.fish.name)} — ${pressVerdict(1, hookWindow(plan.fish).widthMs).text}`,
     `LURES BY SHADOW · DART ${dartCount()} · FROG ${frogCount()} · WORM ${wormCount()} · MOTH ${mothCount()}`,
     `${dartWindow(plan.tip).text} · ${frogKick(state.hour).text}`,
     `${mothHour(12).text} · ${wormCurl(6).text}`,
@@ -43,7 +43,7 @@ export function wiredLines(state, plan) {
     `${popLine(plan.fish.gold, state.gold)} · ${splashTipLine(plan.fish.kg)}`,
     `${waitPrice(state.hour).text} · BEST CARD ${bestSpotCard(cards).name} EV ${bestSpotCard(cards).ev}`,
     `${depthPromise("deep").text} · EVERY DEPTH ${everyDepthHasSpots() ? "STOCKED" : "THIN"}`,
-    `${shadowBudget(plan.cast).text} · ${bestHourLine(plan.depth)}`,
+    `${shadowBudget(plan.cast).text} · ${bestHourLine(plan.depth)} · LONGEST TIP ${shadowBudget(plan.cast).longest}m`,
     previewText(preview(state.lure, state.hour)),
     `TERRAIN · REED FEN ${terrainEdit(SPOTS[0], plan.shadow).note.toUpperCase()} · CLIFF ${terrainEdit(SPOTS[1], plan.shadow).shadow}m LEFT`,
     `${ledgerLine(state.log)} · BALANCES ${ledgerBalances(state.log, state.gold) ? "YES" : "NO"}`,

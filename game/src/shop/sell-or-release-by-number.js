@@ -12,5 +12,6 @@ export const sellValue = (catch_) => ({ gold: catch_.gold, text: `SELL +${catch_
 export function sellOrRelease(catch_, hour = 16) {
   const sell = sellValue(catch_);
   const release = releaseValue(catch_);
-  return { sell, release, pick: hour >= 17 ? "release" : "sell" };
+  const pick = hour >= 17 ? "release" : "sell";
+  return { sell, release, pick };
 }

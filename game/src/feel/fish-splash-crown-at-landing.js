@@ -16,7 +16,8 @@ export function splashCrownSVG(x = 812, y = 520, kg = 2.4) {
       `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#dff6ff" stroke="#241436" stroke-width="2.5"/>`).join("")}`;
 }
 export function crownHeight(kg = 2.4) {
-  return Math.round(22 + kg * 4.5);
+  const height = Math.round(22 + kg * 4.5);
+  return height;
 }
 export function foamWidth(kg = 2.4) {
   return Math.round(172 + kg * 10);
