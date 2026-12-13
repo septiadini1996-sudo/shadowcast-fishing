@@ -9,7 +9,8 @@ export const bestHourFor = (depth) =>
 
 export function shadowBudget(cast = 18) {
   const points = sunPathPoints();
-  return { hours: points.length, longest: cast + Math.max(...points.map((p) => p.shadow)),
+  return { hours: points.length, longest: cast + Math.max(...points.map((pt) => pt.shadow)),
     text: `SHADOW BUDGET · ${points.length} HOURS OF LIGHT` };
 }
-export const bestHourLine = (depth = "deep") => `BEST HOUR ${bestHourFor(depth)}:00 FOR ${depth.toUpperCase()}`;
+export const bestHourLine = (depth = "deep") =>
+  `BEST HOUR ${bestHourFor(depth)}:00 FOR ${depth.toUpperCase()} WATER`;

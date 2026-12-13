@@ -5,7 +5,8 @@ import { sellPrice } from "../shop/price-by-hour-demand.js";
 
 export function sunsetPrice(gold = 130, hour = 16) {
   const price = sellPrice(gold, 18);
-  return { price, now: sellPrice(gold, hour), text: `SUNSET PRICE ${price} GOLD` };
+  const now = sellPrice(gold, hour);
+  return { price, now, text: `SUNSET PRICE ${price} GOLD` };
 }
 export function holdGain(gold = 130, hour = 16) {
   return sellPrice(gold, 18) - sellPrice(gold, hour);

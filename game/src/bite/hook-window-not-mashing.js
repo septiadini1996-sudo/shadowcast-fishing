@@ -2,7 +2,8 @@
 // Mash and the shadow breaks; read and the fish is already yours.
 import { strikeWindowMs } from "./strike-window-by-species.js";
 export function hookWindow(fish) {
-  return { open: fish.ring, widthMs: strikeWindowMs(fish),
+  const widthMs = strikeWindowMs(fish);
+  return { open: fish.ring, widthMs,
     rule: "One press. The ring tells you when." };
 }
 export const mashPenalty = "Mashing breaks the shadow — the fish spooks.";

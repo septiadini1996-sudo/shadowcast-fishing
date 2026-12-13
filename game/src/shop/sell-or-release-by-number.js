@@ -6,7 +6,7 @@ import { releaseGift } from "./release-buys-tomorrow.js";
 export function releaseValue(catch_) {
   const gift = releaseGift(catch_);
   return { shadowBonus: gift.shadowBonus,
-    text: `RELEASE \u2192 tomorrow shadow +${gift.shadowBonus}m, ${catch_.fish.name} returns bigger` };
+    text: `RELEASE → tomorrow shadow +${gift.shadowBonus}m, ${catch_.fish.name} returns bigger` };
 }
 export const sellValue = (catch_) => ({ gold: catch_.gold, text: `SELL +${catch_.gold} GOLD` });
 export function sellOrRelease(catch_, hour = 16) {

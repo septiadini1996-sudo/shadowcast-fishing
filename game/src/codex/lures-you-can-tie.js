@@ -5,7 +5,7 @@ export const lurePage = (page = 0, per = 18) => LURES.slice(page * per, page * p
 export const cheapestLure = () => [...LURES].sort((a, b) => a.price - b.price)[0];
 
 export function lureShelf(kind = "dart") {
-  const page = LURES.filter((l) => l.kind === kind);
+  const page = LURES.filter((lure) => lure.kind === kind);
   return { kind, shown: page.length,
     text: `${kind.toUpperCase()} SHELF · ${page.length} LURES TO TIE` };
 }

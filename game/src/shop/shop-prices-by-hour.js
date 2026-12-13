@@ -3,10 +3,11 @@
 // price-by-hour-demand.js, so log, hold line and shop agree.
 import { sellPrice, priceFactor } from "./price-by-hour-demand.js";
 export function priceAtHour(gold, hour) {
-  return sellPrice(gold, hour);
+  const price = sellPrice(gold, hour);
+  return price;
 }
 export const priceNote = (hour) =>
-  `Market \u00d7${priceFactor(hour)} at ${hour}:00`;
+  `Market ×${priceFactor(hour)} at ${hour}:00`;
 
 export function priceTable(gold = 130) {
   return [12, 14, 16, 17, 18].map((hour) => ({

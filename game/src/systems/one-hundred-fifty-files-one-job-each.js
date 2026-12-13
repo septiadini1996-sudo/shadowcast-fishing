@@ -48,7 +48,7 @@ import { sunsetTip } from "../forecast/sunset-tip-forecast.js";
 import { cloudCover } from "../forecast/cloud-cover-by-hour.js";
 import { threeTipsLine } from "../forecast/three-hours-three-tips.js";
 
-export const STRUCTURE = { gameFiles: 159, oneJobEach: true };
+export const STRUCTURE = { gameFiles: 159, oneJobEach: true, wiredIn: true };
 export function structureLine() {
   return `${STRUCTURE.gameFiles} FILES · ONE JOB EACH`;
 }
