@@ -1,4 +1,3 @@
-// Golden hour: sun west, shadow east, living edges, clean middle.
 export function lakeSVG() {
   return `<g>
   <circle cx="168" cy="296" r="92" fill="rgba(255,209,102,.26)"/>

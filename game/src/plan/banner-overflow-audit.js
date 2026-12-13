@@ -1,4 +1,3 @@
-// Overflow audit (?audit=1): nothing leaves the stage.
 export function auditOverflow(stage) {
   const bad = [];
   stage.querySelectorAll("div,span,button,h1,p").forEach((el) => {

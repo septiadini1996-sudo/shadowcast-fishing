@@ -1,4 +1,3 @@
-// Evening fish fetch more; one price clock.
 import { sellPrice, priceFactor } from "./price-by-hour-demand.js";
 export function priceAtHour(gold, hour) {
   const price = sellPrice(gold, hour);
@@ -6,7 +5,6 @@ export function priceAtHour(gold, hour) {
 }
 export const priceNote = (hour) =>
   `Market ×${priceFactor(hour)} at ${hour}:00`;
-
 export function priceTable(gold = 130) {
   return [12, 14, 16, 17, 18].map((hour) => ({
     hour, price: priceAtHour(gold, hour), note: priceNote(hour),

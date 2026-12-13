@@ -1,4 +1,3 @@
-// Sweep toward the tip; yanking tears free.
 export function hookAngle(tipMetres, castMetres) {
   const lean = Math.round(Math.atan2(tipMetres - castMetres, 12) * 57.3);
   return { degrees: lean,

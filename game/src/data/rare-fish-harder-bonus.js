@@ -1,4 +1,3 @@
-// Rarity stars: rare fish snatch, then pay.
 export function rarityStars(fish) {
   if (fish.gold >= 170) return 5;
   if (fish.gold >= 120) return 4;
@@ -9,10 +8,8 @@ export function rarityStars(fish) {
 export const starLabel = (fish) => "★".repeat(rarityStars(fish));
 export const rarityName = (fish) =>
   ["", "COMMON", "UNCOMMON", "PRIZED", "RARE", "LEGENDARY"][rarityStars(fish)];
-// Harder: every star above two shaves the hook window.
 export const rarityWindowCutMs = (fish) =>
   Math.max(0, rarityStars(fish) - 2) * 80;
-// Bonus: rare landings pay extra on top of form and market.
 export const rarityBonusMult = (fish) =>
   1 + Math.max(0, rarityStars(fish) - 3) * 0.25;
 export function rarityLine(fish) {

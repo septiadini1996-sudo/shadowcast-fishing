@@ -1,4 +1,3 @@
-// The sun stretches the shadow.
 import { shadowAt, nextHours } from "../data/twelve-lake-hours-move-the-sun.js";
 export function shadowLength(hour, weatherMod = 0) {
   return Math.max(1, shadowAt(hour) + weatherMod);

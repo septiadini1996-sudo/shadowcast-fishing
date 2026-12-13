@@ -1,8 +1,6 @@
-// Dart shadow runs long and thin; deep hunters strike it.
 import { lureByKind } from "../data/forty-eight-lures-cast-the-silhouette.js";
 export const dartLures = () => lureByKind("dart");
 export const dartNote = "Longest cast, thinnest shadow, deepest tip.";
-
 export function dartWindow(tip = 29) {
   const ms = tip >= 25 ? 660 : tip >= 16 ? 820 : 980;
   return { tip, ms, text: `DART TIP ${tip}m · STRIKE WINDOW ${ms}ms` };

@@ -1,4 +1,3 @@
-// A spot is a light tool: cliffs cut, reeds bend, piers spear.
 const EFFECTS = [
   [/cliff|quarry/i, -4, "cliff cuts 4m off the shadow"],
   [/granite|steps/i, -1, "terraced steps trim 1m off the tip"],

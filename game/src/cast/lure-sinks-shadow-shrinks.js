@@ -1,6 +1,3 @@
-// A sinking lure shrinks its own shadow as it drops: the tip walks
-// back toward you. Floating lures hold the tip; weighted ones hunt
-// the bottom band where worm shadows curl.
 export const BUOYANCY = {
   dart: { sink: 0.6, note: "sinks fast, tip walks back" },
   moth: { sink: 0.05, note: "floats, tip holds all hour" },

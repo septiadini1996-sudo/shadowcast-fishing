@@ -1,4 +1,3 @@
-// Gold counts up, one coin beat per ten.
 export function goldPop(gold) {
   const beats = Math.max(1, Math.round(gold / 10));
   return { beats, ms: beats * 90,
@@ -9,7 +8,6 @@ export function countUpFrames(gold) {
   return Array.from({ length: beats }, (_, i) =>
     Math.round((gold * (i + 1)) / beats));
 }
-
 export function countUpSteps(gold = 210) {
   return [0.4, 0.7, 0.9, 1].map((f) => Math.round(gold * f));
 }

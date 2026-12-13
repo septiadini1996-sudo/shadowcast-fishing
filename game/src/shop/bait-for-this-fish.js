@@ -1,4 +1,3 @@
-// Bait for this fish: matched bait holds the strike longer.
 export const BAITS = [
   { kind: "dart", name: "Silver Shad", price: 15, bonusMs: 120 },
   { kind: "moth", name: "Moon Midge", price: 10, bonusMs: 120 },

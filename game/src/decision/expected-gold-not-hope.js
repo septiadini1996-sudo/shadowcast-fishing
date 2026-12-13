@@ -1,4 +1,3 @@
-// Expected gold: form, market, match, hook odds.
 import { silhouetteMatch } from "../shadow/silhouette-matches-hunger.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { priceFactor } from "../shop/price-by-hour-demand.js";

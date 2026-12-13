@@ -1,4 +1,3 @@
-// Deep fish run deep; each run is printed.
 export function fightRuns(species, form = "Adult") {
   const runs = species.depth === "deep" ? 3 : species.depth === "mid" ? 2 : 1;
   const extra = form === "Legend" ? 1 : 0;

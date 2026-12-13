@@ -1,4 +1,3 @@
-// Keeper leans in, rocks back on the hook.
 export function keeperPose(action) {
   const poses = {
     cast: { lean: 18, text: "KEEPER LEANS INTO THE CAST" },

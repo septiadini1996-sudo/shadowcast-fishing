@@ -1,4 +1,3 @@
-// Harder casts fly farther and land wider of the chosen tip.
 export function castPower(power = 70) {
   const metres = Math.round(8 + power * 0.16);
   const spread = Math.round(1 + power / 28);
@@ -7,7 +6,6 @@ export function castPower(power = 70) {
 export function bestPower(target = 18) {
   return Math.max(20, Math.min(100, Math.round((target - 8) / 0.16)));
 }
-
 export const POWER_CURVE = [40, 55, 70, 80, 90, 100].map((power) => ({
   power, spread: Math.max(0, (power - 70) / 6),
 }));

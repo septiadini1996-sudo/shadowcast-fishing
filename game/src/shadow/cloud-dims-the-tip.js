@@ -1,4 +1,3 @@
-// Weather bends light, priced in shadow metres.
 export const SKIES = [
   { name: "clear", tipFactor: 1.0, note: "tip sharp as a knife" },
   { name: "thin cloud", tipFactor: 0.85, note: "tip soft at the edges" },

@@ -1,6 +1,4 @@
-// Cover: hands on rod, reel under the grip.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
-import { planCast, planLine } from "../cast/cast-plus-shadow-equals-tip.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
 import { bitePattern } from "../bite/read-the-second-ring.js";
 import { keeperSVG } from "../art/keeper-flat-vector-cel-shade.js";
@@ -10,15 +8,21 @@ import { rodBend } from "../feel/line-tension-bends-the-rod.js";
 import { hookInMouthSVG, tautLineSVG, hookPoint, weightPopSVG, baitOnHookSVG } from "../feel/hook-set-you-can-see.js";
 import { baitLine } from "../shop/bait-for-this-fish.js";
 import { lakeSVG, dockSVG } from "../art/lake-sky-carries-the-mood.js";
-import { crossingLine } from "../shadow/tip-crosses-depth-band.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { leapArc } from "../feel/fish-turns-in-air.js";
 import { nameplateSVG } from "../feel/keeper-nameplate-under-figure.js";
 import { splashCrownSVG } from "../feel/fish-splash-crown-at-landing.js";
 import { starLabel } from "../data/rare-fish-harder-bonus.js";
 import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
+import { bestSwap } from "../decision/lure-swap-trades-tip.js";
+import { biteFrame } from "../feel/bite-reads-in-the-frame.js";
+import { ringRadii } from "../feel/water-rings-expand-from-tip.js";
+import { countedLine } from "../feel/damage-pop-gold-counted.js";
+import { plankBend } from "../feel/dock-planks-creak-under-keeper.js";
+import { preview } from "../plan/turn-plan-preview.js";
 export function coverScreen() {
-  const p = planCast(STATE.lure, STATE.hour);
+  const pv = preview(STATE.lure, STATE.hour);
+  const p = pv.now;
   const f = forecast(STATE.lure, STATE.hour);
   const bite = bitePattern(p.fish);
   const arc = leapArc(p.fish.kg);
@@ -28,8 +32,9 @@ export function coverScreen() {
   <svg class="scene" viewBox="0 0 1024 640">${lakeSVG()}${depthZonesSVG()}
     <path d="M196 322 L560 486" stroke="rgba(255,209,102,.65)" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
     <path d="M214 292 L560 472" stroke="rgba(255,209,102,.35)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>
-    ${shadowSVG(560, 486, 812, 520)}
+    ${shadowSVG(560, 486, 812, 520, biteFrame(p.fish).rings)}
     ${dockSVG()}${keeperSVG(148, 292, 1.22, STATE.caught)}${nameplateSVG(148, 534)}
+    <path d="M56 550 Q148 ${550 + plankBend(p.fish.kg).mm} 244 550" fill="none" stroke="rgba(36,20,54,.55)" stroke-width="5" stroke-linecap="round"/>
     <path d="M212 346 Q330 338 418 272 Q468 234 496 252" fill="none" stroke="#241436" stroke-width="11" stroke-linecap="round"/>
     <path d="M212 346 Q330 338 418 272 Q468 234 496 252" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
     <circle cx="322" cy="326" r="7" fill="none" stroke="#241436" stroke-width="3"/>
@@ -48,21 +53,21 @@ export function coverScreen() {
     <g transform="rotate(${-arc.turn} 812 440)">${fishSVG(p.fish, 812, 440, 1.2, true)}</g>
     ${baitOnHookSVG(hook.x + 2, hook.y + 4, STATE.bait)}
     ${hookInMouthSVG(hook.x, hook.y)}
+    <ellipse cx="812" cy="524" rx="${ringRadii(p.fish.ring)[2] + 44}" ry="30" fill="none" stroke="rgba(223,246,255,.35)" stroke-width="4"/>
     ${splashCrownSVG(812, 524, p.fish.kg)}
-    ${weightPopSVG(772, 338, p.fish)}
+    ${weightPopSVG(772, 318, p.fish)}
   </svg>
   <div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">${STATE.hour}:00 · ${STATE.spot.name.toUpperCase()}</span>
-    <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
-    <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
+    <span class="chip">${countedLine(STATE.caught, STATE.gold)}</span>
     <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span>${soundButton(STATE.sound)}</div>
-  <div class="plan"><div class="big">PLAN: ${planLine(p).replace("RISES", "<b>RISES</b>")}</div>
-    <div class="sub">${STATE.msg || `RING 2 STRIKE · ${starLabel(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · ${STATE.castsLeft} CASTS`}</div></div>
+  <div class="plan"><div class="big">PLAN: ${pv.line.replace("RISES", "<b>RISES</b>")}</div>
+    <div class="sub">${STATE.msg || `RING ${p.fish.ring} STRIKE · ${starLabel(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · WAIT +${pv.waitGain}m`}</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>
     <button class="btn alt" data-act="wait">WAIT 1H</button>
     <button class="btn warn" data-act="hook">${bite.tell}</button>
-    <button class="btn alt" data-act="swap">SWAP LURE</button>
+    <button class="btn alt" data-act="swap">SWAP ${bestSwap(STATE, STATE.hour).kind.toUpperCase()}</button>
     <span class="foot">${catalogueLine}</span></div>`;
 }

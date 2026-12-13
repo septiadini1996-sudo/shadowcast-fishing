@@ -1,4 +1,3 @@
-// Wind drifts the tip; glass line holds the aim.
 export function windDrift(hour, glassLine = false) {
   const base = [0, 1, 2, 1, 3, 2, 1][Math.abs(hour) % 7];
   const drift = glassLine ? Math.floor(base / 2) : base;

@@ -1,4 +1,3 @@
-// Match lure silhouette to hunger, or the fish circles.
 export const SILHOUETTES = {
   dart: "long thin shadow, a fleeing fry",
   moth: "wide fluttering shadow, a drowning moth",

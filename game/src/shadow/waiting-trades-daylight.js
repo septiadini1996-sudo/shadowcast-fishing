@@ -1,4 +1,3 @@
-// Waiting buys shadow metres, sells daylight.
 import { shadowAt } from "../data/twelve-lake-hours-move-the-sun.js";
 export function waitTrade(hour, castsLeft) {
   const now = shadowAt(hour);

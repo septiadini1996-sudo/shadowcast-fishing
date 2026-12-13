@@ -1,6 +1,4 @@
-// Gold now, or longer shadow tomorrow; one source.
 import { releaseGift } from "./release-buys-tomorrow.js";
-
 export function releaseValue(catch_) {
   const gift = releaseGift(catch_);
   return { shadowBonus: gift.shadowBonus,

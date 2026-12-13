@@ -1,4 +1,3 @@
-// Log and shop, fish hanging from the scale hook.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { dayWorth } from "../feel/catch-lands-with-weight.js";
 import { sellValue, releaseValue } from "../shop/sell-or-release-by-number.js";
@@ -12,9 +11,10 @@ import { catchRow } from "../log/catch-rows-tell-the-day.js";
 import { logDepthLines } from "../systems/depth-you-can-count.js";
 import { baitForFish, baitLine } from "../shop/bait-for-this-fish.js";
 import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
+import { shelfLine } from "../log/shop-prices-printed-in-gold.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
-  const target = planCast(STATE.lure, STATE.hour).fish;
+  const plan = planCast(STATE.lure, STATE.hour), target = plan.fish;
   const bait = baitForFish(target);
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">DAY LOG · ${STATE.hour}:00</span>
@@ -38,9 +38,9 @@ export function logScreen() {
     </div>
     <div class="rows">
       <div class="row"><span class="grow">SHOP BAIT · ${baitLine(STATE.bait, target)} · eaten on cast</span><button class="btn mini" data-act="buy-bait">${STATE.bait && STATE.bait.kind === bait.kind ? "TIED ON" : `BUY ${bait.price}g`}</button></div>
-      <div class="row"><svg viewBox="-4 -24 76 48" style="width:54px;height:30px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP GEAR · Spear Rod +6m cast · Glass Line +2m, sharp shadow</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "ROD OWNED" : "ROD 180g"}</button><button class="btn mini" data-act="buy-line">${STATE.line ? "LINE OWNED" : "LINE 90g"}</button></div>
+      <div class="row"><svg viewBox="-4 -24 76 48" style="width:54px;height:30px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP GEAR · ${shelfLine(STATE.purse)} · sell bass, rod is yours</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "ROD OWNED" : "ROD 150g"}</button><button class="btn mini" data-act="buy-line">${STATE.line ? "LINE OWNED" : "LINE 90g"}</button></div>
     </div>
-    <div class="depth-lines">${[STATE.msg, ...logDepthLines(STATE, planCast(STATE.lure, STATE.hour))].filter(Boolean).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[STATE.msg, ...logDepthLines(STATE, plan)].filter(Boolean).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">CAST</button>
     <button class="btn alt" data-act="sell">SELL LAST</button>

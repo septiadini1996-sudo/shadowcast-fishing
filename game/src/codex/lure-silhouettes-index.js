@@ -1,4 +1,3 @@
-// 48 lures grouped by shadow shape.
 import { LURES } from "../data/forty-eight-lures-cast-the-silhouette.js";
 import { SILHOUETTES } from "../shadow/silhouette-matches-hunger.js";
 export function luresByKind() {

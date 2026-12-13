@@ -1,4 +1,3 @@
-// Shop gear, drawn with reel and line.
 export function rodIconSVG(x = 0, y = 0) {
   return `<g transform="translate(${x} ${y})"><path d="M0 18 L58 -14" stroke="#7a4a21" stroke-width="7" stroke-linecap="round"/>
   <circle cx="16" cy="14" r="7" fill="#ffd166" stroke="#241436" stroke-width="3"/>

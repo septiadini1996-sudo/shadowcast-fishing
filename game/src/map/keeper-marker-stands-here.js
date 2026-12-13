@@ -1,4 +1,3 @@
-// The YOU marker is Mira herself, hat and all, not a plain dot.
 export function keeperMarkerSVG(x = 150, y = 108) {
   return `<g transform="translate(${x} ${y})">
   <circle r="21" fill="#c0392b" stroke="#241436" stroke-width="4"/>

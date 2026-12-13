@@ -1,4 +1,3 @@
-// 48 lures: cast and shadow silhouette.
 const KINDS = [
   ["dart", 18, "long thin shadow, deep hunters"],
   ["moth", 12, "wide fluttering shadow, surface feeders"],

@@ -1,4 +1,3 @@
-// Fish look like their species: one big flat shape each, cel belly.
 const LONG = /Sturgeon|Pike|Gar|Smelt|Shiner|Drum|Sauger|Zander|Muskie|Pickerel/;
 const FLAT = /Muskellunge|Quillback|Logperch|Darter|Sucker|Paddlefish|Buffalo/;
 const TALL = /Bream|Carp|Roach|Rudd|Perch|Tench|Chub|Dace|Bleak|Shiner|Crappie|Sunfish|Pumpkinseed|Warmouth/;

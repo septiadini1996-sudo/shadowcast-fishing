@@ -8,11 +8,11 @@ Fish strike the shadow of your lure, never the lure. The sun moves hourly; the s
 
 - One frame shows it: sun west behind Mira, ray to the lure, shadow across SAFE / CONTESTED / LEGEND DEEP, sturgeon hooked at the tip, taut line, splash and weight pop. No interface text in the water.
 - PLAN before you commit: CAST 18m + SHADOW 11m = TIP 29m DEEP → STURGEON RISES, with NOW / NEXT / THEN forecast.
-- Every decision is playable and priced as day-total EV: cast (keeps the next cast), wait, move spot, swap lure kind — each rival move burns an hour, a new lure costs gold. Best move printed: CAST NOW.
-- Reading, not mashing: cast, ring 1 curiosity, ring 2 strike inside the species window, ring 3 gone. Rarity stars 1-5: rarer fish give a narrower window (★★★★★ sturgeon 420ms) and pay a rare bonus up to x1.5.
-- Spot, weather, gear and seed rotate who rises through all 72 lake species; forms grow Fry → Adult → Shadow-fed → Legend by tip and hour.
-- Bait for this fish: the lure casts the shadow, a baited hook waits at its tip, and matched bait (Silver Shad for sturgeon) widens the hook window by 120ms; the bait is eaten on the cast.
-- Log/shop: sell at the hour price, release for tomorrow's longer shadow, hold to sunset, buy matched bait or rod/line gear for longer casts. Codex tabs open species, lures, spots, hours, weather and forms.
+- Every decision is playable and priced as EV to sunset, and the price is the action: SWAP FROG ties the priced frog lure, MOVE prices the best of the three spots the map offers, cast keeps the next cast. Rival moves burn an hour; a new lure kind costs gold.
+- Reading, not mashing: deep fish strike on ring 2, shallow fish commit on ring 1, inside the species window. Rarity stars 1-5: rarer fish give a narrower window (★★★★★ sturgeon 420ms) and pay a rare bonus up to x1.5.
+- Spot, sky, wind, gear and seed rotate who rises through all 72 lake species; the forecast prices future weather and stops at sunset. Forms grow Fry → Adult → Shadow-fed → Legend (tip 38m+ from 17:00).
+- Bait for this fish: the lure casts the shadow, a baited hook waits at its tip, and matched bait (Silver Shad for sturgeon) widens the hook window by 120ms; the bait is eaten on the cast, old bait trades in at half price.
+- Log/shop: sell at the hour price, release for tomorrow's longer shadow, hold to sunset (held fish lock — no second sunset bonus), buy bait or gear (rod 150g, glass line 90g and it holds the shadow edge in wind). Codex tabs page through species, lures, spots, hours, weather and forms; tap any lure card to tie it.
 - Living lake, sound you can see: fireflies, dragonflies, minnows, lily ripples and swaying reeds; the SOUND ON speaker button (crossed speaker when off) toggles synthesized water, birds, cast, ring, hook, catch and coin cues.
 - 153 game files, one clear job each; the whole source fits the dossier cap with nothing cut.
 

@@ -1,4 +1,3 @@
-// Forecast chips from the cover's sun.
 import { nextHours } from "../data/twelve-lake-hours-move-the-sun.js";
 import { bandForTip } from "../shadow/tip-depth-decides-species.js";
 export function forecastChips(lure, hour) {

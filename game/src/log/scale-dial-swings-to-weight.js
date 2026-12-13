@@ -1,4 +1,3 @@
-// The scale dial swings past the weight, then settles on it.
 export function scaleDialSVG(kg = 7.2) {
   const angle = Math.round(-58 + Math.min(14, kg) * 8);
   return `<g transform="translate(640 44)">

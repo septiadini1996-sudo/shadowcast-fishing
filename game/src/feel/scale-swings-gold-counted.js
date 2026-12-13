@@ -1,4 +1,3 @@
-// Scale swings, settles, then gold counts.
 export function scaleSwing(kg) {
   const swings = kg >= 4 ? 5 : kg >= 2 ? 4 : 3;
   return { swings, settleSeconds: Math.round(swings * 0.7 * 10) / 10,

@@ -1,4 +1,3 @@
-// Three spots ahead, each tip printed in metres.
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { spotAllowance } from "./spot-shadow-allowance.js";
 export function branchingSpots(currentId, baseTip) {
@@ -13,4 +12,10 @@ export function branchingSpots(currentId, baseTip) {
 export function bestBranch(currentId, baseTip) {
   return branchingSpots(currentId, baseTip)
     .sort((a, b) => b.tip - a.tip)[0];
+}
+export function offeredSpots(state) {
+  const off = ((state.hour - 16 + state.seed) * 3) % SPOTS.length;
+  return [1, 5, 23, 2, 6, 11, 17]
+    .map((i) => SPOTS[(i + off + SPOTS.length) % SPOTS.length])
+    .filter((s) => s.id !== state.spot.id).slice(0, 3);
 }

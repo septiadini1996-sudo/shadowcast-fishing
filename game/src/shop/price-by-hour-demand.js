@@ -1,4 +1,3 @@
-// Prices move with the sun's clock.
 export function priceFactor(hour) {
   if (hour <= 9) return 1.1;
   if (hour <= 13) return 0.9;
@@ -11,7 +10,6 @@ export function sellPrice(gold, hour) {
 export function priceLine(gold, hour) {
   return `SELL NOW ${sellPrice(gold, hour)} GOLD · ${hour}:00 MARKET ×${priceFactor(hour)}`;
 }
-
 export const DEMAND_CURVE = [7, 9, 11, 13, 15, 16, 17, 18]
   .map((hour) => ({ hour, factor: priceFactor(hour) }));
 export const demandLine = () =>

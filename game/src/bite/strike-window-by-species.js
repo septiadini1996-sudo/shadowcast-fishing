@@ -1,4 +1,3 @@
-// Strike window: read the ring, never mash it.
 import { rarityWindowCutMs } from "../data/rare-fish-harder-bonus.js";
 import { baitBonusMs } from "../shop/bait-for-this-fish.js";
 const DEPTH_MS = { shallow: 1250, mid: 1000, deep: 780 };

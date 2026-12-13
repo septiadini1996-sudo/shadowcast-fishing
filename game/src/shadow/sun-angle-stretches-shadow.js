@@ -1,4 +1,3 @@
-// Low sun, long shadow: hour maps to angle, angle to tip.
 const ANGLES = { 6: 12, 7: 20, 8: 28, 9: 38, 10: 48, 11: 58, 12: 62,
   13: 52, 14: 42, 15: 32, 16: 24, 17: 15, 18: 7 };
 export function sunAngle(hour) {

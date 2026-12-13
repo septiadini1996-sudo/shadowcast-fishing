@@ -50,9 +50,9 @@ check("catalogue 24 spots", SPOTS.length === 24);
 check("plan tip = cast + shadow", plan.tip === plan.cast + plan.shadow);
 check("cover plan deep at 16:00", plan.tip >= 25);
 check("map depth lines printed", mapDepthLines(STATE, plan).length === 3);
-check("log depth lines printed", logDepthLines(STATE, plan).length === 2);
+check("log depth lines printed", logDepthLines(STATE, plan).length === 3);
 check("codex depth lines printed", codexDepthLines(STATE, plan).length === 2);
-check("cover feel systems compute", coverFeelLines(STATE, plan).length === 28);
+check("cover feel systems compute", coverFeelLines(STATE, plan).length === 36);
 check("tip band legend deep", bandAt(plan.tip).name === "LEGEND DEEP");
 check("deep crossing hour known", crossingHour(STATE.lure.cast, 25) === 15);
 check("deep strike window faster", strikeWindowMs(plan.fish) < 1000);
@@ -131,5 +131,26 @@ check("sound button speaker on, crossed off, every frame",
 check("living lake in the cover frame",
   cover.includes('class="firefly"') && cover.includes('class="dragonfly"')
   && cover.includes('class="minnow"') && cover.includes('class="splash-live"'));
+import { bestSwap } from "../game/src/decision/lure-swap-trades-tip.js";
+import { offeredSpots } from "../game/src/map/three-spots-branching.js";
+import { forecast } from "../game/src/forecast/three-hour-shadow-forecast.js";
+import { dayWorth } from "../game/src/feel/catch-lands-with-weight.js";
+check("swap EV is the button action",
+  fourMoves(STATE).moves[3].lure.id === bestSwap(STATE, STATE.hour).lure.id
+  && cover.includes("SWAP FROG"));
+check("move EV is an offered spot",
+  offeredSpots(STATE).some((s) => s.id === fourMoves(STATE).moves[2].spot.id)
+  && offeredSpots(STATE).length === 3
+  && mapScreen().includes(offeredSpots(STATE)[0].name.split(" ")[0].toUpperCase()));
+check("forecast stops at sunset, future weather",
+  forecast(STATE.lure, 17).length === 2 && forecast(STATE.lure, 18).length === 1
+  && forecast(STATE.lure, 16)[2].shadow === 22);
+check("wind bends the shadow",
+  planCast(STATE.lure, 16, { weather: WEATHER[4] }).shadow
+    > planCast(STATE.lure, 16, { weather: WEATHER[5] }).shadow);
+check("legend reachable from 17:00", formFor({ tip: 40 }, 17) === "Legend");
+check("sold fish keeps day worth, held locks",
+  dayWorth([{ gold: 130, status: "sold", soldFor: 130 }]) === 130
+  && dayWorth([{ gold: 163, status: "held" }]) === 163);
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

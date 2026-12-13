@@ -1,4 +1,3 @@
-// Depth bands: safe, contested, legend.
 import { DEPTH_BANDS } from "../shadow/tip-depth-decides-species.js";
 export function depthChart() {
   return DEPTH_BANDS.map((b) => ({
@@ -10,7 +9,6 @@ export function depthChart() {
 export function chartLine() {
   return depthChart().map((r) => r.text).join(" · ");
 }
-
 export const CHART_BANDS = [
   { name: "SAFE SHELF", tip: "0–15m" }, { name: "CONTESTED SLOPE", tip: "16–24m" },
   { name: "LEGEND TRENCH", tip: "25m+" },

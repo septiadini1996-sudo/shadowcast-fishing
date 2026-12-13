@@ -1,4 +1,3 @@
-// A miss teaches: fish stays, warier, one beat later.
 export function afterMiss(species, misses = 1) {
   return {
     wariness: Math.min(3, misses),

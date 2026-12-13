@@ -1,4 +1,3 @@
-// Gold is drawn as coins the day actually earned.
 export function goldCoinsSVG(gold = 228) {
   const coins = Math.max(3, Math.min(9, Math.round(gold / 32)));
   return Array.from({ length: coins }, (_, i) => {

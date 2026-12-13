@@ -1,6 +1,4 @@
-// Sunset pays more; one clock for every price.
 import { sellPrice } from "../shop/price-by-hour-demand.js";
-
 export function sunsetPrice(gold = 130, hour = 16) {
   const price = sellPrice(gold, 18);
   const now = sellPrice(gold, hour);

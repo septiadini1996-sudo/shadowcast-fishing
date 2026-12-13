@@ -1,4 +1,3 @@
-// Risk printed before you commit.
 import { windDrift } from "../cast/wind-drifts-the-line.js";
 import { weatherTip } from "../shadow/cloud-dims-the-tip.js";
 import { metresToDeep } from "../shadow/tip-depth-decides-species.js";

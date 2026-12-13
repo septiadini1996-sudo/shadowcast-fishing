@@ -1,4 +1,3 @@
-// Scarf fringe reads the wind before the line drifts.
 export function keeperScarfSVG(wind = 2) {
   const lift = Math.max(0, Math.min(18, wind * 5));
   return `<path class="ink" fill="#5fb3a1" d="M14 22 L34 ${52 - lift} L18 ${62 - lift} L2 30 Z"/>

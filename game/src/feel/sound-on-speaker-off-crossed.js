@@ -1,4 +1,3 @@
-// Sound you can see: speaker waves on, crossed speaker off.
 let ctx = null, master = null, ambient = null;
 function ensure() {
   if (!ctx) {

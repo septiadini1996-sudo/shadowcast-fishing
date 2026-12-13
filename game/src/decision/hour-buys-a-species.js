@@ -1,4 +1,3 @@
-// An hour buys a species: waiting stretches the shadow. Priced.
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { expectedGold } from "./expected-gold-not-hope.js";
 import { STATE } from "../data/one-run-one-day-counted.js";

@@ -1,8 +1,6 @@
-// Move deep, or stretch the shadow there.
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 export const spotsByDepth = (d) => SPOTS.filter((s) => s.depth === d);
 export const spotAdvice = (d) => `For ${d} species: ${spotsByDepth(d)[0].name} or a longer shadow.`;
-
 export function depthPromise(depth = "deep") {
   const spots = spotsByDepth(depth);
   return { depth, count: spots.length,

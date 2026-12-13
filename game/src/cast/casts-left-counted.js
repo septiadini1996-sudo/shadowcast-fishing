@@ -1,4 +1,3 @@
-// Casts left are the day's counted currency.
 export function castsLine(castsLeft, hour) {
   const light = Math.max(0, 18 - hour);
   return `${castsLeft} CASTS LEFT · ${light}h OF LIGHT`;

@@ -1,4 +1,3 @@
-// One press, right ring; mashing breaks the shadow.
 import { strikeWindowMs } from "./strike-window-by-species.js";
 export function hookWindow(fish) {
   const widthMs = strikeWindowMs(fish);
@@ -6,7 +5,6 @@ export function hookWindow(fish) {
     rule: "One press. The ring tells you when." };
 }
 export const mashPenalty = "Mashing breaks the shadow — the fish spooks.";
-
 export function pressVerdict(presses = 1, windowMs = 660) {
   const verdict = presses === 1 ? "READ" : presses === 2 ? "RUSHED" : "SPOOKED";
   return { presses, windowMs, verdict,

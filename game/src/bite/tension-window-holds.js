@@ -1,4 +1,3 @@
-// Tension window: slack shakes loose, tight snaps.
 export function tensionWindow(species, form = "Adult") {
   const weight = species.gold / 40;
   const low = Math.round(30 + weight * 4);

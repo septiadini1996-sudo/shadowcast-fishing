@@ -1,4 +1,3 @@
-// Casts left against light left.
 export function sunsetClock(hour, castsLeft) {
   const lightLeft = Math.max(0, 18 - hour);
   const slack = lightLeft - castsLeft;

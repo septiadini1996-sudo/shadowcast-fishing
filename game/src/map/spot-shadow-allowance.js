@@ -1,4 +1,3 @@
-// Cliffs steal metres, piers lend them.
 const RULES = [
   [/granite|steps/i, -3, "steps terrace the tip, steal 3m"],
   [/cliff|quarry/i, -6, "cliff steals 6m"],

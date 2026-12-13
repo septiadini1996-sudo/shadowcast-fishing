@@ -1,4 +1,3 @@
-// Rings shrink the window for deep and legend fish.
 export function ringWindow(species, form = "Adult") {
   const base = species.depth === "deep" ? 900
     : species.depth === "mid" ? 1200 : 1500;

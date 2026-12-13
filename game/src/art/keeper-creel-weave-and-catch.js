@@ -1,4 +1,3 @@
-// The creel tells the day: weave bands and a tail for every catch.
 export function keeperCreelSVG(caught = 3) {
   const tails = Array.from({ length: Math.min(4, caught) }, (_, i) =>
     `<path class="thin" fill="${i % 2 ? "#f7a54b" : "#2e9e7a"}" d="M${-76 + i * 13} 94 l-7 -22 l13 8 l8 -12 l2 26 Z"/>`).join("");

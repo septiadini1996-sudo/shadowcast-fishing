@@ -1,8 +1,7 @@
-// Rod reach opens deep water earlier.
 export const RODS = [
   { name: "Willow Rod", reach: 0, price: 0, note: "the keeper's first rod" },
   { name: "Glass Line", reach: 2, price: 90, note: "shadow stays sharp in wind" },
-  { name: "Sunset Spear Rod", reach: 6, price: 180, note: "tip reaches deep earlier" },
+  { name: "Sunset Spear Rod", reach: 6, price: 150, note: "tip reaches deep earlier" },
   { name: "Last Light Rod", reach: 10, price: 340, note: "cast past the pier shadow" },
 ];
 export function rodByName(name) {

@@ -1,6 +1,4 @@
-// Creel fish is a timed asset.
 import { sellPrice } from "../shop/price-by-hour-demand.js";
-
 export function holdTrade(catch_, hour) {
   const now = sellPrice(catch_.gold, hour);
   const sunset = sellPrice(catch_.gold, 18);

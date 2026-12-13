@@ -1,4 +1,3 @@
-// Spot landmarks are drawn where their shadow rule comes from.
 export function spotLandmarksSVG() {
   return `<path d="M330 74 L356 22 L386 74 Z" fill="#6b5b8f" stroke="#241436" stroke-width="4"/>
   <path d="M344 74 L360 40 L374 74 Z" fill="#4a3a6e"/>

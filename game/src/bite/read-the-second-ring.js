@@ -1,4 +1,3 @@
-// Read ring two: curiosity, strike, gone.
 export function bitePattern(fish) {
   const rings = fish.depth === "deep" ? [0.4, 0.9, 1.5] : [0.3, 0.7, 1.1];
   return { rings, hookOn: fish.ring, tell: `HOOK ON ${fish.ring === 2 ? "2ND" : "1ST"} RING` };

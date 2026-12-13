@@ -1,4 +1,3 @@
-// Release buys tomorrow's longer shadow.
 export function releaseGift(catch_) {
   const shadowBonus = catch_.fish.depth === "deep" ? 3 : 2;
   return { shadowBonus,

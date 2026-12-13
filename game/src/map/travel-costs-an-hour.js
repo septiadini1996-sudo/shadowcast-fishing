@@ -1,4 +1,3 @@
-// Travel priced against waiting.
 export function travelCost(fromId, toId) {
   const steps = Math.abs(toId - fromId);
   const hours = steps <= 3 ? 0 : steps <= 10 ? 1 : 2;

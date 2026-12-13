@@ -1,4 +1,3 @@
-// Splash crown proves where the fish struck.
 export function splashCrown(kg) {
   const drops = Math.min(18, 6 + Math.round(kg * 3));
   const height = Math.min(90, 30 + Math.round(kg * 12));

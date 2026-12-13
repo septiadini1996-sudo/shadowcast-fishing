@@ -1,4 +1,3 @@
-// Four forms, grown by shadow length.
 export const FORM_RULES = [
   { form: "Fry", where: "shallow tip, any hour", gold: 0.4 },
   { form: "Adult", where: "mid tip, afternoon", gold: 1.0 },

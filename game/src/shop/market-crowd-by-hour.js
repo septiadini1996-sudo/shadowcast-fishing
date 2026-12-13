@@ -1,4 +1,3 @@
-// Sunset crowd pays for a story.
 const CROWD = { 6: 0.9, 7: 1.0, 8: 1.05, 9: 1.1, 10: 1.15, 11: 1.25,
   12: 1.3, 13: 1.2, 14: 1.1, 15: 1.05, 16: 1.0, 17: 1.15, 18: 1.35 };
 export const crowdAt = (hour) => CROWD[hour] || 1;

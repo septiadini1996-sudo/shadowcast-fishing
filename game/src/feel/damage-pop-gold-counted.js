@@ -1,10 +1,8 @@
-// Catch worth lands as one big counted number.
 export function goldPop(catch_) {
   return { text: `+${catch_.gold}`, size: 34 + Math.min(30, catch_.gold / 4),
     sub: `${catch_.fish.name} · ${catch_.kg}kg` };
 }
 export const countedLine = (caught, gold) => `CAUGHT ${caught} · DAY ${gold} GOLD`;
-
 export function popFrames(gold = 210) {
   return [0.25, 0.55, 0.85, 1].map((f) => Math.round(gold * f));
 }

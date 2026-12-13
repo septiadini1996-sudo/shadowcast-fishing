@@ -31,7 +31,6 @@ export function weightPopSVG(x, y, fish) {
 }
 export const hookLine = (fish) =>
   `HOOKED AT THE SHADOW TIP · ${fish.name.toUpperCase()} ${fish.kg}kg ON THE LINE`;
-// Bait on the hook at the tip: fish eat this, never the lure.
 export function baitOnHookSVG(x, y, bait) {
   if (!bait) return "";
   const fill = { dart: "#d8eef8", moth: "#fff7e6", frog: "#7ab648" }[bait.kind];

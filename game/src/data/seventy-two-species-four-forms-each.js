@@ -1,4 +1,3 @@
-// 72 species, 288 forms.
 const RAW = [
 ["Pike","#3f9e4d","dart","deep",90],["Perch","#f2a541","moth","shallow",34],
 ["Catfish","#5b5ea6","worm","deep",120],["Trout","#e86a92","moth","mid",64],

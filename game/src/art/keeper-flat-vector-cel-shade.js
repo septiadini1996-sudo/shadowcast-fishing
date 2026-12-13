@@ -1,4 +1,3 @@
-// Mira: flat cel shade, both hands gripping the rod.
 import { keeperBraidSVG } from "./keeper-braid-and-hat-band.js";
 import { keeperCreelSVG } from "./keeper-creel-weave-and-catch.js";
 import { keeperScarfSVG } from "./keeper-scarf-fringe-in-wind.js";

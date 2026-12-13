@@ -1,4 +1,3 @@
-// Cast now, or wait for deeper fish.
 import { shadowAt } from "../data/twelve-lake-hours-move-the-sun.js";
 import { bandForTip } from "../shadow/tip-depth-decides-species.js";
 export function castNowOrWait(lure, hour) {

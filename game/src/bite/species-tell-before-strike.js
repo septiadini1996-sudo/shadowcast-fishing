@@ -1,4 +1,3 @@
-// Every species tells before it strikes.
 const TELLS = {
   dart: "a silver flash under the tip",
   moth: "the surface dimples, mouthing the shadow",

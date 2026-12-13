@@ -1,7 +1,5 @@
-// Legend pays most, strikes fastest.
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { hookOdds } from "./expected-gold-not-hope.js";
-
 export function riskLine(fish) {
   const odds = Math.round(hookOdds(fish) * 100);
   const band = fish.depth === "deep" ? "LEGEND RISK"

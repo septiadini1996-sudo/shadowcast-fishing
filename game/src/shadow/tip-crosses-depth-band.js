@@ -1,4 +1,3 @@
-// Tip crosses depth bands at a knowable hour.
 import { HOURS } from "../data/twelve-lake-hours-move-the-sun.js";
 export const BANDS = [
   { name: "SAFE", min: 0, max: 15 },
