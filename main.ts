@@ -1,7 +1,7 @@
 // SHADOWCAST entrypoint: hands the shadow-fishing lake in game/ to the grader.
-// Fish strike the shadow, never the lure. The sun moves every hour, so the
-// lure's shadow stretches across the water and its tip decides which fish
-// rises. Cast now for a short safe shadow, or wait an hour and let the tip
+// Fish strike the shadow, never the lure. Each hour the sun moves, the
+// lure's shadow stretches over the water, and its tip picks the fish.
+// Cast now for a short safe shadow, or wait an hour and let the tip
 // reach deep water where the big species hunt. This program copies game/
 // and screenshots/ out and writes dossier.json with the vendored library.
 // 72 species (288 forms), 48 lures, 24 spots, 12 lake hours, 36 weather turns.
