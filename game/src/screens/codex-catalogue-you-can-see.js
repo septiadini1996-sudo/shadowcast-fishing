@@ -1,0 +1,26 @@
+// Codex: catalogue you can see. Real species cards from the data,
+// tabs for every counted category, silhouettes printed on each card.
+import { SPECIES, FORMS } from "../data/seventy-two-species-four-forms-each.js";
+import { LURES } from "../data/forty-eight-lures-cast-the-silhouette.js";
+import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
+import { catalogueLine } from "../data/one-run-one-day-counted.js";
+import { fishSVG } from "../art/fish-look-like-their-species.js";
+export function codexScreen() {
+  const shown = SPECIES.slice(0, 18);
+  return `<div class="topbar"><span class="logo">SHADOWCAST</span>
+    <span class="chip">CODEX</span><span class="chip">72 SPECIES · 288 FORMS</span></div>
+  <div class="panel"><h1>CODEX · <b>72 SPECIES</b> · 288 FORMS</h1>
+    <div class="tabs">
+      <span class="tab">SPECIES 72</span><span class="tab off">LURES ${LURES.length}</span>
+      <span class="tab off">SPOTS ${SPOTS.length}</span><span class="tab off">HOURS 12</span>
+      <span class="tab off">WEATHER 36</span><span class="tab off">FORMS ${FORMS.join("/")}</span>
+    </div>
+    <div class="grid">${shown.map((s) => `
+      <div class="card"><svg viewBox="-120 -60 240 120" style="width:100%;height:52px">${fishSVG(s, 0, 0, 0.9)}</svg>
+      <div class="nm">${s.name}</div><div class="mt">${s.silhouette} shadow · ${s.depth} · ${s.gold}g</div></div>`).join("")}
+    </div>
+    <p class="note">SHOWING 18 OF 72 · every species hunts one silhouette at one depth — tie the lure, wait for the sun.</p>
+  </div>
+  <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
+    <span class="foot">${catalogueLine}</span></div>`;
+}

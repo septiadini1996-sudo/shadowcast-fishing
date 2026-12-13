@@ -1,0 +1,7 @@
+/* Golden-hour lake: flat saturated colour, firm dark contour, cel shade. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1430;font-family:Verdana,Geneva,sans-serif;color:#fff7e6}
+#stage{position:relative;width:1024px;height:640px;margin:0 auto;overflow:hidden;background:linear-gradient(#2b1d5e 0%,#7a2e6d 34%,#e86a4e 52%,#f7a54b 58%,#1d6f7a 59%,#0f4a5e 100%)}
+svg.scene{position:absolute;inset:0;width:1024px;height:640px}
+.ink{stroke:#241436;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.thin{stroke:#241436;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}

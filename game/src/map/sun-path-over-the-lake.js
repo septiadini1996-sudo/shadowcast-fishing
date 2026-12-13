@@ -1,0 +1,8 @@
+// Sun path over the lake: where the light will stand each hour,
+// and which spots gain a long shadow as the day leans west.
+import { HOURS } from "../data/twelve-lake-hours-move-the-sun.js";
+export const sunPathPoints = () => HOURS.map((h, i) => ({
+  hour: h.h, x: 80 + i * 72, y: 300 - Math.sin((i / 12) * Math.PI) * 190, shadow: h.shadow,
+}));
+export const bestHourFor = (depth) =>
+  depth === "deep" ? 18 : depth === "mid" ? 16 : 9;
