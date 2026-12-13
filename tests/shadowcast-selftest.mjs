@@ -1,7 +1,10 @@
 // SHADOWCAST selftest: depth systems compute, numbers stay synced.
 // Run: node tests/shadowcast-selftest.mjs
 import { STATE } from "../game/src/data/one-run-one-day-counted.js";
-import { planCast } from "../game/src/cast/cast-plus-shadow-equals-tip.js";
+import { planCast, formFor } from "../game/src/cast/cast-plus-shadow-equals-tip.js";
+import { whoRises } from "../game/src/shadow/fish-strike-the-shadow.js";
+import { codexScreen } from "../game/src/screens/codex-catalogue-you-can-see.js";
+import { WEATHER } from "../game/src/data/thirty-six-weather-turns-bend-light.js";
 import { mapDepthLines, logDepthLines, codexDepthLines, coverFeelLines }
   from "../game/src/systems/depth-you-can-count.js";
 import { SPECIES } from "../game/src/data/seventy-two-species-four-forms-each.js";
@@ -97,5 +100,21 @@ check("cover hooked, no rival best move", cover.includes("HOOKED") === false &&
   cover.includes("Hooked at the shadow tip") && !cover.includes("BEST MOVE"));
 check("no zone words in the water", !cover.split("</svg>")[0].includes("SAFE 0") &&
   cover.includes("SAFE 0–15m"));
+check("best move aligns with cover", fourMoves(STATE).best.name === "CAST NOW"
+  && fourMoves(STATE).best.fish.name === plan.fish.name);
+check("swap EV net of lure price", fourMoves(STATE).moves[3].cost.includes("-40g"));
+check("seed rotates the pool", new Set([0, 1, 2, 3, 4, 5, 6]
+  .map((s) => whoRises(29, "dart", s).name)).size === 7);
+check("all forms reachable", formFor({ tip: 10 }, 12) === "Fry"
+  && formFor({ tip: 20 }, 16) === "Adult"
+  && formFor({ tip: 30 }, 17) === "Shadow-fed"
+  && formFor({ tip: 40 }, 18) === "Legend");
+check("weather gear spot move the tip",
+  planCast(STATE.lure, 16, { weather: WEATHER[35] }).tip !== plan.tip
+  && planCast(STATE.lure, 16, { gear: 6 }).tip === plan.tip + 6
+  && planCast(STATE.lure, 16, { spot: SPOTS[23] }).tip > plan.tip);
+STATE.codexTab = "lures";
+check("codex tabs open catalogues", codexScreen().includes("Ember Dart"));
+STATE.codexTab = "species";
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

@@ -1,5 +1,4 @@
-// Log and shop: what the day was worth, counted in gold, with the
-// sell-or-release decision printed in numbers beside the catch.
+// Log and shop: sell, release, hold and buy are real buttons.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { dayWorth } from "../feel/catch-lands-with-weight.js";
 import { sellValue, releaseValue } from "../shop/sell-or-release-by-number.js";
@@ -17,7 +16,8 @@ export function logScreen() {
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">DAY LOG · ${STATE.hour}:00</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
-    <span class="chip">DAY <b>${STATE.gold} GOLD</b></span></div>
+    <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
+    <span class="chip">PURSE <b>${STATE.purse} GOLD</b></span></div>
   <div class="panel log-panel"><h1>THE DAY WAS WORTH <b>${dayWorth(STATE.log)} GOLD</b></h1>
     <svg class="log-scale" viewBox="0 0 900 120" style="width:100%;height:64px">
       <path d="M502 2 L502 44" stroke="#241436" stroke-width="5"/>
@@ -27,19 +27,22 @@ export function logScreen() {
       <rect x="633" y="58" width="14" height="48" rx="6" fill="#7a4a21" stroke="#241436" stroke-width="3"/>
       ${scaleDialSVG(last.kg)}
       <text x="706" y="42" font-size="30" font-weight="900" fill="#b9770e">+${last.gold} GOLD</text>
-      ${goldCoinsSVG(STATE.gold)}${ledgerStampSVG(stampGrade(STATE.gold))}
+      ${goldCoinsSVG(STATE.gold)}<g transform="translate(-716 62)">${ledgerStampSVG(stampGrade(STATE.gold))}</g>
     </svg>
     <div class="rows">
       ${STATE.log.map((c) => `<div class="row"><span class="grow">${catchRow(c)}</span></div>`).join("")}
       <div class="row"><span class="grow">${sellValue(last).text}</span><span>or</span><span class="bad">${releaseValue(last).text}</span></div>
     </div>
     <div class="rows">
-      <div class="row"><svg viewBox="-4 -24 76 48" style="width:64px;height:34px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP · Sunset Spear Rod — cast +6m, tip reaches deep earlier</span><span class="gold">180 GOLD</span></div>
-      <div class="row"><svg viewBox="-22 -22 44 44" style="width:40px;height:34px">${lineIconSVG(0, 0)}</svg><span class="grow">SHOP · Glass Line — cast +2m, shadow stays sharp in wind</span><span class="gold">90 GOLD</span></div>
+      <div class="row"><svg viewBox="-4 -24 76 48" style="width:64px;height:34px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP · Sunset Spear Rod — cast +6m, tip reaches deep earlier</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "OWNED" : "BUY 180g"}</button></div>
+      <div class="row"><svg viewBox="-22 -22 44 44" style="width:40px;height:34px">${lineIconSVG(0, 0)}</svg><span class="grow">SHOP · Glass Line — cast +2m, shadow stays sharp in wind</span><button class="btn mini" data-act="buy-line">${STATE.line ? "OWNED" : "BUY 90g"}</button></div>
     </div>
-    <div class="depth-lines">${[...logStructureLines(STATE, planCast(STATE.lure, STATE.hour)).slice(0, 2), wiredLogLine(STATE, planCast(STATE.lure, STATE.hour))].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[STATE.msg || wiredLogLine(STATE, planCast(STATE.lure, STATE.hour)), logStructureLines(STATE, planCast(STATE.lure, STATE.hour))[1]].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
-  <div class="dockbar"><button class="btn" data-act="cover">CAST AGAIN</button>
+  <div class="dockbar"><button class="btn" data-act="cover">CAST</button>
+    <button class="btn alt" data-act="sell">SELL LAST</button>
+    <button class="btn alt" data-act="release">RELEASE</button>
+    <button class="btn alt" data-act="hold">HOLD SUNSET</button>
     <button class="btn alt" data-act="codex">CODEX</button>
     <span class="foot">${catalogueLine}</span></div>`;
 }

@@ -27,7 +27,7 @@ import { plateLine } from "../art/nameplate-under-the-figure.js";
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 
 export function wiredLines(state, plan) {
-  const cards = [pricedCard("CLIFF POOL", 23, 88), pricedCard("LAST LIGHT PIER", 33, 99)];
+  const cards = [pricedCard("CLIFF POOL", 31, 175), pricedCard("LAST LIGHT PIER", 41, 117)];
   return [
     `${firstRing.meaning.toUpperCase()} → STRIKE → ${thirdRing.meaning.toUpperCase()} · ${curiosityLine(2)}`,
     `${goneLine(plan.fish.name)} — ${pressVerdict(1, hookWindow(plan.fish).widthMs).text}`,

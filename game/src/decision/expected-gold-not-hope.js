@@ -1,21 +1,19 @@
-// Expected gold, not hope: every move is priced before you commit.
-// Value = species gold x market hour x silhouette match x hook odds.
-// Hook odds come from the strike window: wider window, surer hook.
+// Expected gold, not hope: form, market, match and hook odds.
 import { silhouetteMatch } from "../shadow/silhouette-matches-hunger.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { priceFactor } from "../shop/price-by-hour-demand.js";
-
+import { formFor, formMult } from "../cast/cast-plus-shadow-equals-tip.js";
 export function hookOdds(fish) {
   const ms = strikeWindowMs(fish);
   return Math.min(0.92, Math.max(0.45, ms / 1400));
 }
-export function expectedGold(fish, lure, hour) {
+export function expectedGold(fish, lure, hour, tip = 29) {
   const match = silhouetteMatch(fish, lure).score / 100;
-  const raw = fish.gold * priceFactor(hour) * match * hookOdds(fish);
-  return Math.round(raw);
+  const form = formMult(formFor({ tip }, hour));
+  return Math.round(fish.gold * form * priceFactor(hour) * match * hookOdds(fish));
 }
-export function evLine(fish, lure, hour) {
-  return `${fish.name} EV ${expectedGold(fish, lure, hour)} GOLD`
+export function evLine(fish, lure, hour, tip = 29) {
+  return `${fish.name} EV ${expectedGold(fish, lure, hour, tip)} GOLD`
     + ` · hook ${Math.round(hookOdds(fish) * 100)}%`
     + ` · window ${strikeWindowMs(fish)}ms`;
 }

@@ -1,5 +1,4 @@
-// Lake map: three spots ahead, sun path, shadow each spot allows.
-// Spots matter because cliffs and reeds cut the shadow differently.
+// Lake map: three spots ahead, each a real move costing an hour.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
@@ -12,7 +11,6 @@ import { spotRaysSVG } from "../map/shadow-rays-to-each-spot.js";
 import { keeperMarkerSVG } from "../map/keeper-marker-stands-here.js";
 import { sunArcSVG } from "../map/sun-path-arc-over-lake.js";
 import { DEPTH_BANDS } from "../map/depth-legend-reads-at-glance.js";
-import { mapStructureLines } from "../systems/one-hundred-fifty-files-one-job-each.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
   const ahead = [SPOTS[1], SPOTS[5], SPOTS[23]];
@@ -25,14 +23,14 @@ export function mapScreen() {
     <div class="rows">
       <div class="row"><span class="grow">YOU · ${STATE.spot.name} — ${STATE.spot.note}</span><span>TIP ${f[0].tip}m</span></div>
       ${ahead.map((s, i) => { const v = spotValue(s, f[0].tip, STATE.lure, STATE.hour);
-        return `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>TIP ${v.tip}m · ${v.fish.name.toUpperCase()} EV ${v.ev}</span></div>`; }).join("")}
+        return `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>ARRIVE TIP ${v.tip}m · ${v.fish.name.toUpperCase()} EV ${v.ev}</span><button class="btn mini" data-act="spot:${s.id}">MOVE -1H</button></div>`; }).join("")}
     </div>
-    <svg class="map-lake" viewBox="0 0 900 170" style="width:100%;height:98px;margin-top:4px">
+    <svg class="map-lake" viewBox="0 0 900 170" style="width:100%;height:124px;margin-top:4px">
       <path d="M40 96 Q140 30 340 44 Q560 18 700 52 Q860 44 868 104 Q850 160 640 158 Q380 172 190 152 Q48 148 40 96 Z" fill="#1d6f7a" stroke="#241436" stroke-width="4"/>
       <path d="M560 30 Q700 24 868 104 Q850 160 640 158 Q590 120 560 30 Z" fill="rgba(16,8,44,.28)"/>
       ${lakeContoursSVG()}${sunArcSVG()}
       <circle cx="150" cy="34" r="26" fill="#ffd166" stroke="#241436" stroke-width="4"/>
-      <text x="196" y="30" font-size="20" font-weight="900" fill="#241436">16:00 SUN WEST</text>
+      <text x="196" y="30" font-size="20" font-weight="900" fill="#241436">${STATE.hour}:00 SUN WEST</text>
       ${spotRaysSVG()}${spotLandmarksSVG()}
       <path d="M150 108 L370 74 L570 122 L772 82" fill="none" stroke="#fff7e6" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
       ${keeperMarkerSVG(150, 108)}
@@ -41,7 +39,7 @@ export function mapScreen() {
       <text x="150" y="146" text-anchor="middle" font-size="20" font-weight="900" fill="#fff7e6" stroke="#241436" stroke-width="4" paint-order="stroke">YOU</text>
     </svg>
     <div class="legend-bands">${DEPTH_BANDS.map((b) => `<span class="${b.name.toLowerCase()}">${b.name} ${b.range}</span>`).join("")}</div>
-    <div class="depth-lines">${[mapDepthLines(STATE, planCast(STATE.lure, STATE.hour))[0], mapStructureLines(STATE, planCast(STATE.lure, STATE.hour))[1], mapStructureLines(STATE, planCast(STATE.lure, STATE.hour))[2]].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines"><div class="dl">${mapDepthLines(STATE, planCast(STATE.lure, STATE.hour))[0]}</div></div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
     <span class="foot">${catalogueLine}</span></div>`;

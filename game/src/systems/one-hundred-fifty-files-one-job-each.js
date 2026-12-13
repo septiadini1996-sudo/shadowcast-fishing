@@ -44,6 +44,7 @@ import { lureCountLine } from "../codex/lure-count-by-silhouette.js";
 import { waitCost } from "../decision/waiting-costs-a-cast.js";
 import { moveTrade } from "../decision/move-spot-or-stay.js";
 import { bestFirstLine } from "../decision/best-move-printed-first.js";
+import { fourMoves } from "../decision/four-moves-one-hour.js";
 import { sunsetTip } from "../forecast/sunset-tip-forecast.js";
 import { cloudCover } from "../forecast/cloud-cover-by-hour.js";
 import { threeTipsLine } from "../forecast/three-hours-three-tips.js";
@@ -87,7 +88,7 @@ export function coverStructureLines(state, plan) {
     plankCreak(fish.kg).text, nameplateText(),
     `SPLASH CROWN ${crownHeight(fish.kg)}px`, lineSharpness(2, true).text,
     waitCost(state.castsLeft).text, moveTrade().text,
-    bestFirstLine([{ name: "SWAP FROG", ev: 192 }, { name: "WAIT 1H", ev: 124 }]),
+    bestFirstLine(fourMoves(state).moves),
     sunsetTip(plan.cast, plan.shadow, state.hour).text,
     cloudCover(state.hour).text, threeTipsLine(plan.cast, plan.shadow),
     releaseShadow(130).text, gearBonus("ROD"),

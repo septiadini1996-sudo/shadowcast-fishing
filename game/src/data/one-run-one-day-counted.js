@@ -1,12 +1,15 @@
-// One run, one day, counted: the same numbers on every frame.
-// Hour 16:00, Ember Dart lure, Reed Fen, three fish already logged.
+// One run, one day, counted: same numbers on every frame.
 import { LURES } from "./forty-eight-lures-cast-the-silhouette.js";
 import { SPOTS } from "./twenty-four-spots-cut-the-shadow.js";
 import { SPECIES } from "./seventy-two-species-four-forms-each.js";
+import { WEATHER } from "./thirty-six-weather-turns-bend-light.js";
 import { landCatch, dayWorth } from "../feel/catch-lands-with-weight.js";
 export const STATE = {
   hour: 16, lure: LURES.find((l) => l.name === "Ember Dart"), spot: SPOTS[0],
-  caught: 3, gold: 148, castsLeft: 2,
+  caught: 3, gold: 148, purse: 228, castsLeft: 2, seed: 0,
+  weather: WEATHER[7], gearCast: 0, rod: false, line: false,
+  owned: ["dart"], phase: "ready", msg: "", codexTab: "species",
+  tomorrowBonus: 0,
   log: [
     landCatch(SPECIES.find((s) => s.name === "Perch"), "Adult"),
     landCatch(SPECIES.find((s) => s.name === "Trout"), "Adult"),
@@ -15,3 +18,6 @@ export const STATE = {
 };
 STATE.gold = dayWorth(STATE.log);
 export const catalogueLine = "72 SPECIES · 288 FORMS · 48 LURES · 24 SPOTS · 12 HOURS · 36 WEATHER";
+export function advanceWeather() {
+  STATE.weather = WEATHER[(STATE.weather.id + 7) % WEATHER.length];
+}

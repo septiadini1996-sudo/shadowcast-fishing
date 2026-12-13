@@ -1,6 +1,4 @@
-// Cover: one mechanic, not dense. Sun west behind Mira, ray to the
-// lure, shadow thrown away from the sun across three depth zones,
-// fish turning in the air at the tip. One PLAN, forecast chips.
+// Cover: one mechanic, not dense. One PLAN, forecast chips.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { planCast, planLine } from "../cast/cast-plus-shadow-equals-tip.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
@@ -46,13 +44,14 @@ export function coverScreen() {
     <span class="chip">${STATE.hour}:00 · ${STATE.spot.name.toUpperCase()}</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
     <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
-    <span class="chip">${STATE.lure.name.toUpperCase()}</span></div>
+    <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span></div>
   <div class="plan"><div class="big">PLAN: ${planLine(p).replace("RISES", "<b>RISES</b>")}</div>
-    <div class="sub">Hooked at the shadow tip · ${rod.label} · TENSION ${Math.round(rod.tension)} · ${strikeWindowMs(p.fish)}ms window</div></div>
+    <div class="sub">${STATE.msg || `Hooked at the shadow tip · ${rod.label} · TENSION ${Math.round(rod.tension)} · ${strikeWindowMs(p.fish)}ms window · ${STATE.castsLeft} CASTS LEFT`}</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>
-    <button class="btn alt" data-act="wait">WAIT 1H → TIP ${f[1].tip}m</button>
+    <button class="btn alt" data-act="wait">WAIT 1H</button>
     <button class="btn warn" data-act="hook">${bite.tell}</button>
+    <button class="btn alt" data-act="swap">SWAP LURE</button>
     <span class="foot">${catalogueLine}</span></div>`;
 }

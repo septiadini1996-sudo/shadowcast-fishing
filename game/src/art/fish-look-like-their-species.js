@@ -1,9 +1,7 @@
-// Fish look like their species: sturgeon carry scutes and whiskers,
-// pike are all jaw, eels are ribbon, flatfish are discs, perch wear
-// stripes. One big flat shape each, cel belly, firm dark contour.
-const LONG = /Sturgeon|Pike|Garfish|Needlefish|Saury|Ling|Hake|Zander|Barracuda/;
-const FLAT = /Halibut|Plaice|Dab|Flounder|Turbot|Brill|Sole|Skate|Ray|Monkfish/;
-const TALL = /Bream|Carp|Roach|Rudd|Perch|Tench|Chub|Dace|Bleak|Sprat|Anchovy|Sardine/;
+// Fish look like their species: one big flat shape each, cel belly.
+const LONG = /Sturgeon|Pike|Gar|Smelt|Shiner|Drum|Sauger|Zander|Muskie|Pickerel/;
+const FLAT = /Muskellunge|Quillback|Logperch|Darter|Sucker|Paddlefish|Buffalo/;
+const TALL = /Bream|Carp|Roach|Rudd|Perch|Tench|Chub|Dace|Bleak|Shiner|Crappie|Sunfish|Pumpkinseed|Warmouth/;
 function bodyPath(name) {
   if (/Eel/.test(name))
     return "M-104 10 Q-60 -26 -18 2 Q26 30 66 2 Q88 -12 100 -6 Q86 12 58 22 Q10 40 -34 16 Q-76 -6 -104 10 Z";
@@ -19,7 +17,7 @@ function tailPath(name) {
   if (/Eel/.test(name)) return "";
   if (FLAT.test(name))
     return `<path class="thin" fill="rgba(0,0,0,.22)" d="M-92 0 L-122 -8 L-118 10 Z"/>`;
-  if (/Sturgeon|Shark/.test(name))
+  if (/Sturgeon|Muskie/.test(name))
     return `<path class="ink" fill="rgba(0,0,0,.25)" d="M-94 0 L-126 -42 L-112 -2 L-104 30 Z"/>`;
   return `<path class="ink" fill="rgba(0,0,0,.22)" d="M-68 0 L-106 -36 L-97 0 L-106 36 Z"/>`;
 }
@@ -29,7 +27,7 @@ function markings(fish) {
     return [0, 1, 2, 3, 4].map((i) =>
       `<path class="thin" fill="#a08a68" d="M${-58 + i * 26} -16 l11 -9 l9 11 l-10 8 Z"/>`).join("")
       + `<path d="M84 8 q16 8 26 4 M82 14 q14 12 24 12" stroke="#241436" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-  if (/Perch|Mackerel|Zander/.test(n))
+  if (/Perch|Whitefish|Zander|Sauger/.test(n))
     return [-34, -8, 18].map((x) =>
       `<path d="M${x} -34 Q${x + 8} 0 ${x} 34" stroke="rgba(20,10,40,.4)" stroke-width="9" fill="none"/>`).join("");
   if (/Trout|Salmon|Grayling|Char/.test(n))

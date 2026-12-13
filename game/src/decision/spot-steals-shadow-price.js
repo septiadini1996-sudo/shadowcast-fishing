@@ -1,15 +1,15 @@
-// A spot steals or lends shadow, and the price is a species.
-// Move to the pier and the tip lands deeper; the cliff cuts it short.
+// A spot steals or lends shadow; moving there costs the hour, so
+// the value printed is the cast you make on arrival, next hour.
 import { spotAllowance } from "../map/spot-shadow-allowance.js";
-import { whoRises } from "../shadow/fish-strike-the-shadow.js";
+import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { expectedGold } from "./expected-gold-not-hope.js";
-
+import { STATE } from "../data/one-run-one-day-counted.js";
 export function spotValue(spot, baseTip, lure, hour) {
-  const delta = spotAllowance(spot).delta;
-  const tip = Math.max(1, baseTip + delta);
-  const fish = whoRises(tip, lure.kind);
-  return { spot, delta, tip, fish, ev: expectedGold(fish, lure, hour),
-    text: `${spot.name} TIP ${tip}m · ${fish.name} EV ${expectedGold(fish, lure, hour)}` };
+  const arrival = Math.min(18, hour + 1);
+  const plan = planCast(lure, arrival, { spot, seed: STATE.seed + 1 + spot.id });
+  const ev = expectedGold(plan.fish, lure, arrival, plan.tip);
+  return { spot, delta: spotAllowance(spot).delta, tip: plan.tip,
+    fish: plan.fish, ev, text: `${spot.name} TIP ${plan.tip}m · ${plan.fish.name} EV ${ev}` };
 }
 export function bestSpotValue(spots, baseTip, lure, hour) {
   return spots.map((s) => spotValue(s, baseTip, lure, hour))
