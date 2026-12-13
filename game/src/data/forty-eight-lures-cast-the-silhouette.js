@@ -1,5 +1,4 @@
-// 48 lures: gear changes the cast AND the shadow's silhouette.
-// A dart lure throws a long thin shadow; a frog throws a wide one.
+// 48 lures: cast and shadow silhouette.
 const KINDS = [
   ["dart", 18, "long thin shadow, deep hunters"],
   ["moth", 12, "wide fluttering shadow, surface feeders"],

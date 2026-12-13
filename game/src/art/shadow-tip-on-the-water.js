@@ -1,6 +1,4 @@
-// The shadow on the water: a tapered dart of darkness thrown away
-// from the sun, lure silhouette ghosted at its tip, bite rings
-// widening where the fish will strike. The mechanic, visible.
+// Shadow tip and bite rings: mechanic visible.
 export function shadowSVG(lureX, lureY, tipX, tipY) {
   const mx = (lureX + tipX) / 2, my = (lureY + tipY) / 2;
   return `<g>

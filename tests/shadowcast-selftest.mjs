@@ -33,6 +33,9 @@ import { coverScreen } from "../game/src/screens/cover-shadow-you-can-see.js";
 import { hookWindow } from "../game/src/bite/hook-window-not-mashing.js";
 import { rarityStars, rarityBonusMult, rarityCounts }
   from "../game/src/data/rare-fish-harder-bonus.js";
+import { BAITS, baitForFish, baitMatches }
+  from "../game/src/shop/bait-for-this-fish.js";
+import { logScreen } from "../game/src/screens/log-shop-day-worth.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -109,5 +112,11 @@ check("weather gear spot move the tip",
 STATE.codexTab = "lures";
 check("codex tabs open catalogues", codexScreen().includes("Ember Dart"));
 STATE.codexTab = "species";
+check("bait for this fish widens the hook window",
+  BAITS.length === 4 && baitMatches(STATE.bait, plan.fish)
+  && baitForFish(plan.fish).name === "Silver Shad"
+  && strikeWindowMs(plan.fish, STATE.bait) === strikeWindowMs(plan.fish) + 120
+  && cover.includes("Silver Shad bait for Sturgeon")
+  && logScreen().includes("SHOP BAIT") && logScreen().includes("SHOP GEAR"));
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

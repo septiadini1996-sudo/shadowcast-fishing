@@ -1,4 +1,4 @@
-// SHADOWCAST main: every printed decision is a real action.
+// SHADOWCAST main: printed decisions are real.
 import { coverScreen } from "./screens/cover-shadow-you-can-see.js";
 import { mapScreen } from "./screens/map-three-spots-ahead.js";
 import { logScreen } from "./screens/log-shop-day-worth.js";
@@ -12,6 +12,7 @@ import { SPOTS } from "./data/twenty-four-spots-cut-the-shadow.js";
 import { sellPrice } from "./shop/price-by-hour-demand.js";
 import { releaseGift } from "./shop/release-buys-tomorrow.js";
 import { sunsetPrice } from "./log/market-price-at-sunset.js";
+import { baitForFish, baitLine } from "./shop/bait-for-this-fish.js";
 
 const stage = document.getElementById("stage");
 const screens = { cover: coverScreen, map: mapScreen, log: logScreen, codex: codexScreen };
@@ -32,6 +33,7 @@ function hourPasses() {
 function resolveCast(ok, why) {
   clearInterval(biteTimer); biteTimer = null;
   const plan = STATE.pending; STATE.pending = null; STATE.phase = "ready";
+  STATE.bait = null; // the fish ate it, or the rings took it
   STATE.castsLeft = Math.max(0, STATE.castsLeft - 1);
   if (ok) {
     const form = formFor(plan, STATE.hour);
@@ -61,8 +63,8 @@ function startCast() {
   }
   STATE.pending = planCast(STATE.lure, STATE.hour);
   STATE.phase = "bite"; biteAt = Date.now();
-  const windowMs = strikeWindowMs(STATE.pending.fish);
-  STATE.msg = `RING 1 CURIOSITY — wait for ring 2, hook inside ${windowMs}ms`;
+  const windowMs = strikeWindowMs(STATE.pending.fish, STATE.bait);
+  STATE.msg = `RING 1 — ${baitLine(STATE.bait, STATE.pending.fish)} · hook inside ${windowMs}ms`;
   current = "cover"; render();
   biteTimer = setInterval(() => {
     const t = Date.now() - biteAt;
@@ -80,7 +82,7 @@ function hook() {
     render(); return;
   }
   const t = Date.now() - biteAt;
-  const windowMs = strikeWindowMs(STATE.pending.fish);
+  const windowMs = strikeWindowMs(STATE.pending.fish, STATE.bait);
   if (t < 700) resolveCast(false, "Too early — that ring was only curiosity.");
   else if (t <= 700 + windowMs) resolveCast(true);
   else resolveCast(false, "Third ring — gone. Too late.");
@@ -163,6 +165,16 @@ function buy(kind) {
   }
   render();
 }
+function buyBait() {
+  const fish = planCast(STATE.lure, STATE.hour).fish, bait = baitForFish(fish);
+  if (STATE.bait && STATE.bait.kind === bait.kind)
+    STATE.msg = `${bait.name} bait already tied for ${fish.name}.`;
+  else if (STATE.purse < bait.price)
+    STATE.msg = `Need ${bait.price}g for ${bait.name}; purse ${STATE.purse}.`;
+  else { STATE.purse -= bait.price; STATE.bait = bait;
+    STATE.msg = `${bait.name} bait for ${fish.name}: window +${bait.bonusMs}ms.`; }
+  render();
+}
 function act(a) {
   if (screens[a]) { current = a; render(); }
   else if (a === "cast") startCast();
@@ -178,6 +190,7 @@ function act(a) {
   else if (a === "sell") sell();
   else if (a === "release") release();
   else if (a === "hold") hold();
+  else if (a === "buy-bait") buyBait();
   else if (a === "buy-rod") buy("rod");
   else if (a === "buy-line") buy("line");
 }

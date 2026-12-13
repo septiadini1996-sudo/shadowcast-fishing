@@ -1,4 +1,4 @@
-// 36 weather turns: wind, cloud and rain bend or break the shadow.
+// 36 weather turns bend the shadow.
 const SKY = ["Clear","Thin cloud","Gold haze","Rain rings","Wind ripple","Fog bank"];
 const WIND = ["still","breeze","gusts","crosswind","tailwind","headwind"];
 export const WEATHER = SKY.flatMap((sky, i) =>

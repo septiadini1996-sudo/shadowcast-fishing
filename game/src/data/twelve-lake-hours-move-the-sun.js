@@ -1,5 +1,4 @@
-// 12 lake hours: the sun walks the sky and the shadow stretches.
-// Waiting is a move: every hour trades daylight for shadow length.
+// 12 lake hours move the sun.
 export const HOURS = [
   { h: 7, label: "07:00", shadow: 6, sun: "climbing" },
   { h: 8, label: "08:00", shadow: 5, sun: "morning" },

@@ -1,5 +1,4 @@
-// A catch lands with weight; released fish leave the day's worth.
-// Rare stars pay their bonus here, once, at landing.
+// Catch lands with weight; rare bonus pays once.
 import { rarityBonusMult, rarityStars } from "../data/rare-fish-harder-bonus.js";
 export function landCatch(fish, form = "Adult") {
   const mult = { Fry: 0.4, Adult: 1, "Shadow-fed": 1.8, Legend: 3 }[form] || 1;

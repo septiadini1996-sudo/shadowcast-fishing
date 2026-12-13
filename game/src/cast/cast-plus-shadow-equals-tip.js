@@ -1,4 +1,4 @@
-// Cast + shadow = tip: arm, sun, weather, spot and gear decide it.
+// Cast + shadow = tip.
 import { shadowLength } from "../shadow/sun-stretches-the-shadow.js";
 import { depthAtTip, whoRises } from "../shadow/fish-strike-the-shadow.js";
 import { STATE } from "../data/one-run-one-day-counted.js";

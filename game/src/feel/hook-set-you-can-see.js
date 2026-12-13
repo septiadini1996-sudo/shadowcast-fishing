@@ -31,3 +31,12 @@ export function weightPopSVG(x, y, fish) {
 }
 export const hookLine = (fish) =>
   `HOOKED AT THE SHADOW TIP · ${fish.name.toUpperCase()} ${fish.kg}kg ON THE LINE`;
+// Bait on the hook at the tip: fish eat this, never the lure.
+export function baitOnHookSVG(x, y, bait) {
+  if (!bait) return "";
+  const fill = { dart: "#d8eef8", moth: "#fff7e6", frog: "#7ab648" }[bait.kind];
+  const body = bait.kind === "worm"
+    ? `<path d="M${x - 18} ${y + 8} q10 -14 22 -6 q12 8 24 -2" fill="none" stroke="#e86a92" stroke-width="8" stroke-linecap="round"/>`
+    : `<path d="M${x - 24} ${y} Q${x} ${y - 14} ${x + 24} ${y} Q${x} ${y + 12} ${x - 24} ${y} Z" fill="${fill}" stroke="#241436" stroke-width="3"/><circle cx="${x + 14}" cy="${y - 2}" r="3" fill="#241436"/>`;
+  return `<g transform="rotate(-18 ${x} ${y})">${body}</g>`;
+}

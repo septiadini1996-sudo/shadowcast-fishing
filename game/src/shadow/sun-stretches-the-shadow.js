@@ -1,5 +1,4 @@
-// The sun stretches the shadow: one hour of waiting is a longer cast
-// that no arm can throw. Sunset is the longest rod on the lake.
+// The sun stretches the shadow.
 import { shadowAt, nextHours } from "../data/twelve-lake-hours-move-the-sun.js";
 export function shadowLength(hour, weatherMod = 0) {
   return Math.max(1, shadowAt(hour) + weatherMod);

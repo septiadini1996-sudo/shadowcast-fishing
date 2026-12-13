@@ -1,5 +1,4 @@
-// 24 spots: cliffs, reeds and jetties cut or bend the shadow.
-// A spot is a decision about where the tip can land, not a backdrop.
+// 24 spots cut or bend the shadow.
 const RAW = [
 ["Reed Fen","reeds bend the shadow left","shallow"],["Cliff Pool","cliff cuts the shadow short","deep"],
 ["Old Jetty","jetty shadow hides your tip","mid"],["Sunken Chapel","tower shadow doubles the tip","deep"],

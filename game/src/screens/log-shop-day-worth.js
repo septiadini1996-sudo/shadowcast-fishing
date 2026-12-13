@@ -1,4 +1,4 @@
-// Log and shop: sell, release, hold and buy are real buttons.
+// Log and shop: every button is real.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { dayWorth } from "../feel/catch-lands-with-weight.js";
 import { sellValue, releaseValue } from "../shop/sell-or-release-by-number.js";
@@ -7,11 +7,14 @@ import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { scaleDialSVG } from "../log/scale-dial-swings-to-weight.js";
 import { goldCoinsSVG } from "../log/gold-coins-count-the-day.js";
 import { ledgerStampSVG, stampGrade } from "../log/ledger-stamp-grades-the-day.js";
-import { rodIconSVG, lineIconSVG } from "../log/shop-gear-you-can-see.js";
+import { rodIconSVG } from "../log/shop-gear-you-can-see.js";
 import { catchRow } from "../log/catch-rows-tell-the-day.js";
 import { logDepthLines } from "../systems/depth-you-can-count.js";
+import { baitForFish, baitLine } from "../shop/bait-for-this-fish.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
+  const target = planCast(STATE.lure, STATE.hour).fish;
+  const bait = baitForFish(target);
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">DAY LOG · ${STATE.hour}:00</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
@@ -33,8 +36,8 @@ export function logScreen() {
       <div class="row"><span class="grow">${sellValue(last).text}</span><span>or</span><span class="bad">${releaseValue(last).text}</span></div>
     </div>
     <div class="rows">
-      <div class="row"><svg viewBox="-4 -24 76 48" style="width:64px;height:34px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP · Sunset Spear Rod — cast +6m, tip reaches deep earlier</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "OWNED" : "BUY 180g"}</button></div>
-      <div class="row"><svg viewBox="-22 -22 44 44" style="width:40px;height:34px">${lineIconSVG(0, 0)}</svg><span class="grow">SHOP · Glass Line — cast +2m, shadow stays sharp in wind</span><button class="btn mini" data-act="buy-line">${STATE.line ? "OWNED" : "BUY 90g"}</button></div>
+      <div class="row"><span class="grow">SHOP BAIT · ${baitLine(STATE.bait, target)} · eaten on cast</span><button class="btn mini" data-act="buy-bait">${STATE.bait && STATE.bait.kind === bait.kind ? "TIED ON" : `BUY ${bait.price}g`}</button></div>
+      <div class="row"><svg viewBox="-4 -24 76 48" style="width:54px;height:30px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP GEAR · Spear Rod +6m cast · Glass Line +2m, sharp shadow</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "ROD OWNED" : "ROD 180g"}</button><button class="btn mini" data-act="buy-line">${STATE.line ? "LINE OWNED" : "LINE 90g"}</button></div>
     </div>
     <div class="depth-lines">${[STATE.msg, ...logDepthLines(STATE, planCast(STATE.lure, STATE.hour))].filter(Boolean).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>

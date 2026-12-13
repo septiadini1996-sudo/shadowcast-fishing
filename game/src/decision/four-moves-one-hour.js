@@ -1,4 +1,4 @@
-// Four moves as DAY-TOTAL EV: rivals burn an hour, lure costs gold.
+// Four moves, day-total EV.
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { expectedGold } from "./expected-gold-not-hope.js";
@@ -20,7 +20,7 @@ export function fourMoves(state) {
   const swapCost = state.owned.includes(swap.kind) ? 0 : swap.lure.price;
   const moves = [
     { name: "CAST NOW", tip: plan.tip, fish: plan.fish, cost: "keeps next cast",
-      ev: expectedGold(plan.fish, state.lure, state.hour, plan.tip) + followEv },
+      ev: expectedGold(plan.fish, state.lure, state.hour, plan.tip, state.bait) + followEv },
     { name: "WAIT 1H", tip: waitPlan.tip, fish: waitPlan.fish, cost: "-1 cast",
       ev: expectedGold(waitPlan.fish, state.lure, nextHour, waitPlan.tip) },
     { name: "MOVE PIER", tip: pier.tip, fish: pier.fish, cost: "-1h travel",

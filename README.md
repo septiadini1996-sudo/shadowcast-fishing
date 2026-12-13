@@ -11,7 +11,8 @@ Fish strike the shadow of your lure, never the lure. The sun moves hourly; the s
 - Every decision is playable and priced as day-total EV: cast (keeps the next cast), wait, move spot, swap lure kind — each rival move burns an hour, a new lure costs gold. Best move printed: CAST NOW.
 - Reading, not mashing: cast, ring 1 curiosity, ring 2 strike inside the species window, ring 3 gone. Rarity stars 1-5: rarer fish give a narrower window (★★★★★ sturgeon 420ms) and pay a rare bonus up to x1.5.
 - Spot, weather, gear and seed rotate who rises through all 72 lake species; forms grow Fry → Adult → Shadow-fed → Legend by tip and hour.
-- Log/shop: sell at the hour price, release for tomorrow's longer shadow, hold to sunset, buy rod/line for longer casts. Codex tabs open species, lures, spots, hours, weather and forms.
-- 154 game files, one clear job each; the whole source fits the dossier cap with nothing cut.
+- Bait for this fish: the lure casts the shadow, a baited hook waits at its tip, and matched bait (Silver Shad for sturgeon) widens the hook window by 120ms; the bait is eaten on the cast.
+- Log/shop: sell at the hour price, release for tomorrow's longer shadow, hold to sunset, buy matched bait or rod/line gear for longer casts. Codex tabs open species, lures, spots, hours, weather and forms.
+- 155 game files, one clear job each; the whole source fits the dossier cap with nothing cut.
 
 Play: open `game/index.html`. Keys: C cover, M map, L log, X codex, W wait, Space hook. Selftest: `node tests/shadowcast-selftest.mjs`.

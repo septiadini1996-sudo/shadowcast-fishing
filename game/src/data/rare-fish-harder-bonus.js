@@ -1,6 +1,4 @@
-// Rarity stars: common fish sip, rare fish snatch and pay.
-// One star is a minnow anyone can hook; five stars is a legend
-// that gives you a blink to react and a bonus when it lands.
+// Rarity stars: rare fish snatch, then pay.
 export function rarityStars(fish) {
   if (fish.gold >= 170) return 5;
   if (fish.gold >= 120) return 4;

@@ -1,4 +1,4 @@
-/* Interface lives on the sky strip and the dock strip, never in the water. */
+/* Interface ashore, never in the water. */
 .topbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(29,20,48,.88);border-bottom:3px solid #241436;z-index:5}
 .logo{font-size:26px;font-weight:900;letter-spacing:2px;color:#ffd166}
 .chip{background:#fff7e6;color:#241436;border:3px solid #241436;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
