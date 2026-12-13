@@ -1,5 +1,4 @@
-// The cast arc decides the splash: a high soft arc lands quiet and
-// the shadow forms clean; a flat hard cast spooks shallow fish.
+// Soft arc lands quiet; flat cast spooks shallow fish.
 export function castArc(castMetres, rodPower = 1) {
   const height = Math.round(castMetres * 0.45 * rodPower);
   const splash = castMetres > 20 ? "loud" : castMetres > 14 ? "soft" : "silent";

@@ -1,5 +1,4 @@
-// Feel: gold pops and counts up in the frame, one coin beat per
-// ten gold, so a legend catch feels longer than a minnow.
+// Gold counts up, one coin beat per ten.
 export function goldPop(gold) {
   const beats = Math.max(1, Math.round(gold / 10));
   return { beats, ms: beats * 90,

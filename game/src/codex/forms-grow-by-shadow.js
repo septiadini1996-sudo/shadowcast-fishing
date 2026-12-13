@@ -1,5 +1,4 @@
-// Four forms per species, grown by shadow: fry in the shallows,
-// adult at mid, shadow-fed at golden hour, legend at sunset spear.
+// Four forms, grown by shadow length.
 export const FORM_RULES = [
   { form: "Fry", where: "shallow tip, any hour", gold: 0.4 },
   { form: "Adult", where: "mid tip, afternoon", gold: 1.0 },

@@ -1,5 +1,4 @@
-// Feel: the rod bend is a curve the eye can read — tip down,
-// belly loaded, butt steady. Bend depth prints the fish's weight.
+// Bend depth prints the fish's weight.
 export function rodBend(kg) {
   const bend = Math.min(64, Math.round(14 + kg * 9));
   return { bend,

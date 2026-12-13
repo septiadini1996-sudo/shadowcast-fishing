@@ -1,5 +1,4 @@
-// Banner overflow audit: no text leaves its chip, banner or panel,
-// and no element leaves the 1024x640 stage. Run with ?audit=1.
+// Overflow audit (?audit=1): nothing leaves the stage.
 export function auditOverflow(stage) {
   const bad = [];
   stage.querySelectorAll("div,span,button,h1,p").forEach((el) => {

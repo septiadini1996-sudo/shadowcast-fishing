@@ -1,5 +1,4 @@
-// A hooked fish turns in the air before it lands: heavy fish roll
-// slow and low, light fish flick high. Weight you can see coming.
+// Heavy fish roll low, light fish flick high.
 export function leapArc(kg) {
   const height = Math.max(26, 92 - kg * 4.2);
   const turn = Math.min(20, 7 + kg * 1.1);

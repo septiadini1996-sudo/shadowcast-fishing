@@ -1,6 +1,4 @@
-// Sell or release, by number: gold now, or a longer shadow tomorrow.
-// One source of truth for the release bonus: releaseGift in
-// release-buys-tomorrow.js, so every frame prints the same metres.
+// Gold now, or longer shadow tomorrow; one source.
 import { releaseGift } from "./release-buys-tomorrow.js";
 
 export function releaseValue(catch_) {

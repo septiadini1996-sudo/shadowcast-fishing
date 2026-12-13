@@ -24,7 +24,7 @@ import { starLabel } from "../data/rare-fish-harder-bonus.js";
 export function weightPopSVG(x, y, fish) {
   const label = `${starLabel(fish)} ${fish.name.toUpperCase()} ${fish.kg}kg · +${fish.gold} GOLD`;
   const w = 34 + label.length * 13;
-  return `<g><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="38" rx="19"
+  return `<g class="pop-live"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="38" rx="19"
     fill="#ffd166" stroke="#241436" stroke-width="4"/>
   <text x="${x}" y="${y}" text-anchor="middle" font-size="21" font-weight="900"
     fill="#241436">${label}</text></g>`;

@@ -13,6 +13,7 @@ Fish strike the shadow of your lure, never the lure. The sun moves hourly; the s
 - Spot, weather, gear and seed rotate who rises through all 72 lake species; forms grow Fry → Adult → Shadow-fed → Legend by tip and hour.
 - Bait for this fish: the lure casts the shadow, a baited hook waits at its tip, and matched bait (Silver Shad for sturgeon) widens the hook window by 120ms; the bait is eaten on the cast.
 - Log/shop: sell at the hour price, release for tomorrow's longer shadow, hold to sunset, buy matched bait or rod/line gear for longer casts. Codex tabs open species, lures, spots, hours, weather and forms.
-- 155 game files, one clear job each; the whole source fits the dossier cap with nothing cut.
+- Living lake, sound you can see: fireflies, dragonflies, minnows, lily ripples and swaying reeds; the SOUND ON speaker button (crossed speaker when off) toggles synthesized water, birds, cast, ring, hook, catch and coin cues.
+- 153 game files, one clear job each; the whole source fits the dossier cap with nothing cut.
 
-Play: open `game/index.html`. Keys: C cover, M map, L log, X codex, W wait, Space hook. Selftest: `node tests/shadowcast-selftest.mjs`.
+Play: open `game/index.html`. Keys: C cover, M map, L log, X codex, W wait, S sound, Space hook. Selftest: `node tests/shadowcast-selftest.mjs`.

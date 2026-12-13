@@ -1,5 +1,4 @@
-// A spot steals or lends shadow; moving there costs the hour, so
-// the value printed is the cast you make on arrival, next hour.
+// Value printed is the arrival cast.
 import { spotAllowance } from "../map/spot-shadow-allowance.js";
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { expectedGold } from "./expected-gold-not-hope.js";

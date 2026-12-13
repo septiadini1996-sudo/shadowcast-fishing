@@ -1,5 +1,4 @@
-// The codex indexes species by the depth band their shadow tip
-// must reach, so the catalogue teaches the mechanic while it counts.
+// Species indexed by tip depth band.
 import { SPECIES } from "../data/seventy-two-species-four-forms-each.js";
 export function speciesByDepth(depth) {
   return SPECIES.filter((s) => s.depth === depth);

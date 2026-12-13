@@ -1,5 +1,4 @@
-// The tip lands in one depth band, and the band decides who rises.
-// Shallow is safe and small; deep is slow, dark, and worth gold.
+// Tip depth band decides who rises.
 export const DEPTH_BANDS = [
   { name: "shallow", min: 0, max: 15, risk: "safe", goldBias: 0.7 },
   { name: "mid", min: 16, max: 24, risk: "contested", goldBias: 1.0 },

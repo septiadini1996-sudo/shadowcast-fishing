@@ -1,5 +1,4 @@
-// A lure held high throws a longer shadow than one sunk low:
-// rod height is a second, smaller sun you control with your wrist.
+// Rod height is a second, smaller sun.
 export function liftedShadow(shadow, rodHeightM = 1.6) {
   return Math.round((shadow + rodHeightM * 1.25) * 10) / 10;
 }

@@ -1,5 +1,4 @@
-// Forecast chips: NOW, NEXT, THEN — shadow metres and the band
-// each hour opens, counted from the same sun the cover prints.
+// Forecast chips from the cover's sun.
 import { nextHours } from "../data/twelve-lake-hours-move-the-sun.js";
 import { bandForTip } from "../shadow/tip-depth-decides-species.js";
 export function forecastChips(lure, hour) {

@@ -9,7 +9,7 @@ export const STATE = {
   hour: 16, lure: LURES.find((l) => l.name === "Ember Dart"), spot: SPOTS[0],
   caught: 3, gold: 0, purse: 40, castsLeft: 2, seed: 0,
   weather: WEATHER[7], gearCast: 0, rod: false, line: false, bait: BAITS[0],
-  owned: ["dart"], phase: "ready", msg: "", codexTab: "species",
+  owned: ["dart"], phase: "ready", msg: "", codexTab: "species", sound: true,
   tomorrowBonus: 0,
   log: [
     landCatch(SPECIES.find((s) => s.name === "Perch"), "Adult"),

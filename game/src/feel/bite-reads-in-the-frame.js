@@ -1,5 +1,4 @@
-// A bite reads in the frame: rings grow, the tip flashes gold,
-// and the fish breaks the surface exactly where the shadow ends.
+// Bite reads where the shadow ends.
 export function biteFrame(fish) {
   return { rings: [58, 92, 128], flash: "#ffd166",
     splash: 30 + fish.kg * 3, label: `${fish.name.toUpperCase()} ON THE SHADOW` };

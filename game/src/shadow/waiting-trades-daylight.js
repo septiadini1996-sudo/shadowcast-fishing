@@ -1,5 +1,4 @@
-// Waiting is a move with a price: one hour buys metres of shadow
-// and sells daylight, casts left, and shop prices at the same time.
+// Waiting buys shadow metres, sells daylight.
 import { shadowAt } from "../data/twelve-lake-hours-move-the-sun.js";
 export function waitTrade(hour, castsLeft) {
   const now = shadowAt(hour);

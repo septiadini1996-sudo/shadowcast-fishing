@@ -1,5 +1,4 @@
-// Feel: the keeper leans into the cast and rocks back on the
-// hook, one readable silhouette doing the whole verb.
+// Keeper leans in, rocks back on the hook.
 export function keeperPose(action) {
   const poses = {
     cast: { lean: 18, text: "KEEPER LEANS INTO THE CAST" },

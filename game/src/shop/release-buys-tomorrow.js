@@ -1,5 +1,4 @@
-// Releasing buys tomorrow: the fish returns bigger, its species
-// trusts the shadow sooner, and tomorrow's tip reaches further.
+// Release buys tomorrow's longer shadow.
 export function releaseGift(catch_) {
   const shadowBonus = catch_.fish.depth === "deep" ? 3 : 2;
   return { shadowBonus,

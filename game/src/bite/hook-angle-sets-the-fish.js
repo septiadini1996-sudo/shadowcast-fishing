@@ -1,5 +1,4 @@
-// Hooking is an angle, not a mash: sweep toward the shadow tip
-// and the hook sets; yank straight up and the lure tears free.
+// Sweep toward the tip; yanking tears free.
 export function hookAngle(tipMetres, castMetres) {
   const lean = Math.round(Math.atan2(tipMetres - castMetres, 12) * 57.3);
   return { degrees: lean,

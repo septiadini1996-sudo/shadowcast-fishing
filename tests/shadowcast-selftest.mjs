@@ -36,6 +36,9 @@ import { rarityStars, rarityBonusMult, rarityCounts }
 import { BAITS, baitForFish, baitMatches }
   from "../game/src/shop/bait-for-this-fish.js";
 import { logScreen } from "../game/src/screens/log-shop-day-worth.js";
+import { soundButton, soundLine }
+  from "../game/src/feel/sound-on-speaker-off-crossed.js";
+import { mapScreen } from "../game/src/screens/map-three-spots-ahead.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -118,5 +121,15 @@ check("bait for this fish widens the hook window",
   && strikeWindowMs(plan.fish, STATE.bait) === strikeWindowMs(plan.fish) + 120
   && cover.includes("Silver Shad bait for Sturgeon")
   && logScreen().includes("SHOP BAIT") && logScreen().includes("SHOP GEAR"));
+check("sound button speaker on, crossed off, every frame",
+  soundButton(true).includes("SOUND ON") && soundButton(true).includes('class="wave"')
+  && soundButton(false).includes("SOUND OFF")
+  && soundButton(false).includes('class="cross"')
+  && cover.includes("SOUND ON") && mapScreen().includes("SOUND ON")
+  && logScreen().includes("SOUND ON") && codexScreen().includes("SOUND ON")
+  && soundLine(true).includes("water, birds, ring, hook"));
+check("living lake in the cover frame",
+  cover.includes('class="firefly"') && cover.includes('class="dragonfly"')
+  && cover.includes('class="minnow"') && cover.includes('class="splash-live"'));
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

@@ -1,5 +1,4 @@
-// The decision, printed: cast now for the fish at this tip, or
-// wait an hour for the longer shadow and the deeper fish.
+// Cast now, or wait for deeper fish.
 import { shadowAt } from "../data/twelve-lake-hours-move-the-sun.js";
 import { bandForTip } from "../shadow/tip-depth-decides-species.js";
 export function castNowOrWait(lure, hour) {

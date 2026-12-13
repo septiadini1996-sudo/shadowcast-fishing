@@ -1,5 +1,4 @@
-// Weather bends light: cloud dims the tip, wind roughens it, clear
-// sky sharpens it. The forecast prices weather in metres of shadow.
+// Weather bends light, priced in shadow metres.
 export const SKIES = [
   { name: "clear", tipFactor: 1.0, note: "tip sharp as a knife" },
   { name: "thin cloud", tipFactor: 0.85, note: "tip soft at the edges" },

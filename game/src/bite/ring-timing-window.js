@@ -1,5 +1,4 @@
-// The bite is read in rings: first curiosity, second strike,
-// third gone. The window shrinks for deep fish and legend forms.
+// Rings shrink the window for deep and legend fish.
 export function ringWindow(species, form = "Adult") {
   const base = species.depth === "deep" ? 900
     : species.depth === "mid" ? 1200 : 1500;

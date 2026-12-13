@@ -1,5 +1,4 @@
-// Retrieving drags the lure home and the shadow sweeps with it,
-// crossing depth bands. A slow retrieve hunts; a fast one escapes.
+// Retrieve sweeps the shadow across depth bands.
 export const RETRIEVES = [
   { name: "dead slow", speed: 0.2, note: "shadow crawls, worm water" },
   { name: "steady", speed: 0.5, note: "shadow swims, moth water" },

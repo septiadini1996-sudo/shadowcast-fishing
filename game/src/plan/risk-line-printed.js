@@ -1,5 +1,4 @@
-// The risk line prints what can go wrong before you commit:
-// wind drift, cloud dimming, and the metres still short of deep.
+// Risk printed before you commit.
 import { windDrift } from "../cast/wind-drifts-the-line.js";
 import { weatherTip } from "../shadow/cloud-dims-the-tip.js";
 import { metresToDeep } from "../shadow/tip-depth-decides-species.js";

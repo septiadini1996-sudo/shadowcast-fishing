@@ -1,5 +1,4 @@
-// Rods are reach: every metre of cast is a metre the shadow does
-// not have to travel, so deep water opens earlier in the day.
+// Rod reach opens deep water earlier.
 export const RODS = [
   { name: "Willow Rod", reach: 0, price: 0, note: "the keeper's first rod" },
   { name: "Glass Line", reach: 2, price: 90, note: "shadow stays sharp in wind" },

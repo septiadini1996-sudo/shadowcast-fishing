@@ -1,5 +1,4 @@
-// Moving spot costs daylight: near spots are a short walk, the
-// pier is the whole afternoon. Travel is priced against waiting.
+// Travel priced against waiting.
 export function travelCost(fromId, toId) {
   const steps = Math.abs(toId - fromId);
   const hours = steps <= 3 ? 0 : steps <= 10 ? 1 : 2;

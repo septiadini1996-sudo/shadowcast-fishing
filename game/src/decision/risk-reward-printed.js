@@ -1,5 +1,4 @@
-// Risk and reward, printed: legend water pays the most gold and
-// gives the fastest strike window. Safe water pays little, surely.
+// Legend pays most, strikes fastest.
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { hookOdds } from "./expected-gold-not-hope.js";
 

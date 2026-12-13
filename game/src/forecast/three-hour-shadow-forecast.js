@@ -1,5 +1,4 @@
-// Three-hour shadow forecast: NOW, NEXT, THEN printed before you commit.
-// Waiting is priced in metres, so the decision is arithmetic, not hope.
+// NOW, NEXT, THEN: waiting priced in metres.
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 export function forecast(lure, hour) {
   return [0, 1, 2].map((d) => {

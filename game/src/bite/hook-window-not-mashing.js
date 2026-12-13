@@ -1,5 +1,4 @@
-// Hook window, not mashing: one press, on the right ring.
-// Mash and the shadow breaks; read and the fish is already yours.
+// One press, right ring; mashing breaks the shadow.
 import { strikeWindowMs } from "./strike-window-by-species.js";
 export function hookWindow(fish) {
   const widthMs = strikeWindowMs(fish);

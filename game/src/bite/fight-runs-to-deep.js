@@ -1,5 +1,4 @@
-// A hooked deep fish runs for deep water, dragging line and tip
-// with it. Each run is printed so the fight reads in the frame.
+// Deep fish run deep; each run is printed.
 export function fightRuns(species, form = "Adult") {
   const runs = species.depth === "deep" ? 3 : species.depth === "mid" ? 2 : 1;
   const extra = form === "Legend" ? 1 : 0;

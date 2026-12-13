@@ -16,6 +16,7 @@ import { leapArc } from "../feel/fish-turns-in-air.js";
 import { nameplateSVG } from "../feel/keeper-nameplate-under-figure.js";
 import { splashCrownSVG } from "../feel/fish-splash-crown-at-landing.js";
 import { starLabel } from "../data/rare-fish-harder-bonus.js";
+import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
 export function coverScreen() {
   const p = planCast(STATE.lure, STATE.hour);
   const f = forecast(STATE.lure, STATE.hour);
@@ -48,13 +49,13 @@ export function coverScreen() {
     ${baitOnHookSVG(hook.x + 2, hook.y + 4, STATE.bait)}
     ${hookInMouthSVG(hook.x, hook.y)}
     ${splashCrownSVG(812, 524, p.fish.kg)}
-    ${weightPopSVG(800, 338, p.fish)}
+    ${weightPopSVG(772, 338, p.fish)}
   </svg>
   <div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">${STATE.hour}:00 · ${STATE.spot.name.toUpperCase()}</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
     <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
-    <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span></div>
+    <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span>${soundButton(STATE.sound)}</div>
   <div class="plan"><div class="big">PLAN: ${planLine(p).replace("RISES", "<b>RISES</b>")}</div>
     <div class="sub">${STATE.msg || `RING 2 STRIKE · ${starLabel(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · ${STATE.castsLeft} CASTS`}</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>

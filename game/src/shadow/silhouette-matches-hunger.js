@@ -1,5 +1,4 @@
-// A species hunts one silhouette. Match the lure kind to its hunger
-// and it rises fast; mismatch and it circles the tip, unconvinced.
+// Match lure silhouette to hunger, or the fish circles.
 export const SILHOUETTES = {
   dart: "long thin shadow, a fleeing fry",
   moth: "wide fluttering shadow, a drowning moth",

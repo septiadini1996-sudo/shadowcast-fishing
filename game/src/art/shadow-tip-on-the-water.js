@@ -17,8 +17,7 @@ export function depthZonesSVG() {
   <path d="M472 416 L472 572 M700 416 L700 572" stroke="rgba(255,247,230,.55)" stroke-width="3" stroke-dasharray="10 9"/>
   </g>`;
 }
-// Zone names live on the dock strip, never printed in the water:
-// tint and dashed boundaries carry the depth, words stay ashore.
+// Zone words ashore, tint in the water.
 export const zoneLegendLine = "SAFE 0–15m · CONTESTED 16–24m · LEGEND 25m+";
 export function zoneAtTip(tip = 29) {
   return tip >= 25 ? "LEGEND" : tip >= 16 ? "CONTESTED" : "SAFE";

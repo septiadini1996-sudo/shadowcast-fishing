@@ -11,6 +11,7 @@ import { spotRaysSVG } from "../map/shadow-rays-to-each-spot.js";
 import { keeperMarkerSVG } from "../map/keeper-marker-stands-here.js";
 import { sunArcSVG } from "../map/sun-path-arc-over-lake.js";
 import { DEPTH_BANDS } from "../map/depth-legend-reads-at-glance.js";
+import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
   const off = ((STATE.hour - 16 + STATE.seed) * 3) % SPOTS.length;
@@ -19,7 +20,7 @@ export function mapScreen() {
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">LAKE MAP · ${STATE.hour}:00</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
-    <span class="chip">DAY <b>${STATE.gold} GOLD</b></span></div>
+    <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>${soundButton(STATE.sound)}</div>
   <div class="panel map-panel"><h1>THREE SPOTS AHEAD — <b>THE SUN DECIDES</b></h1>
     <div class="tabs"><span class="tab">SUN PATH ${f.map((x) => `${x.hour}:00 ${x.shadow}m`).join(" → ")}</span></div>
     <div class="rows">

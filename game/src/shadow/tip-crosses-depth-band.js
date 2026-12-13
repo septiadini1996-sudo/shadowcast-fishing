@@ -1,5 +1,4 @@
-// The tip crosses a depth band at a knowable hour: cast plus the
-// stretching shadow reaches deep water, then legend water, on time.
+// Tip crosses depth bands at a knowable hour.
 import { HOURS } from "../data/twelve-lake-hours-move-the-sun.js";
 export const BANDS = [
   { name: "SAFE", min: 0, max: 15 },

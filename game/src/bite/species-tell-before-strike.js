@@ -1,5 +1,4 @@
-// Every species tells before it strikes the shadow: a tail flash,
-// a reed bend, a boil under the tip. Reading the tell is the game.
+// Every species tells before it strikes.
 const TELLS = {
   dart: "a silver flash under the tip",
   moth: "the surface dimples, mouthing the shadow",

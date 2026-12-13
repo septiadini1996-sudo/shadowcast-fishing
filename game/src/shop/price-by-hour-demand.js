@@ -1,5 +1,4 @@
-// Shop prices move with the same clock as the sun: morning buyers
-// pay for freshness, evening buyers pay for legend stories.
+// Prices move with the sun's clock.
 export function priceFactor(hour) {
   if (hour <= 9) return 1.1;
   if (hour <= 13) return 0.9;

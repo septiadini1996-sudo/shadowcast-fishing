@@ -1,5 +1,4 @@
-// Sunset is a deadline you can count: casts left against hours
-// of light left. Wait too long and the legend water closes unused.
+// Casts left against light left.
 export function sunsetClock(hour, castsLeft) {
   const lightLeft = Math.max(0, 18 - hour);
   const slack = lightLeft - castsLeft;

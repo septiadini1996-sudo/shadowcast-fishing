@@ -1,5 +1,4 @@
-// Feel: the strike throws a splash crown exactly at the shadow
-// tip, so the frame proves where the fish thought the food was.
+// Splash crown proves where the fish struck.
 export function splashCrown(kg) {
   const drops = Math.min(18, 6 + Math.round(kg * 3));
   const height = Math.min(90, 30 + Math.round(kg * 12));

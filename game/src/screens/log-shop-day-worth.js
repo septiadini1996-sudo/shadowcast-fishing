@@ -11,6 +11,7 @@ import { rodIconSVG } from "../log/shop-gear-you-can-see.js";
 import { catchRow } from "../log/catch-rows-tell-the-day.js";
 import { logDepthLines } from "../systems/depth-you-can-count.js";
 import { baitForFish, baitLine } from "../shop/bait-for-this-fish.js";
+import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
   const target = planCast(STATE.lure, STATE.hour).fish;
@@ -19,7 +20,7 @@ export function logScreen() {
     <span class="chip">DAY LOG · ${STATE.hour}:00</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>
     <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
-    <span class="chip">PURSE <b>${STATE.purse} GOLD</b></span></div>
+    <span class="chip">PURSE <b>${STATE.purse} GOLD</b></span>${soundButton(STATE.sound)}</div>
   <div class="panel log-panel"><h1>THE DAY WAS WORTH <b>${dayWorth(STATE.log)} GOLD</b></h1>
     <svg class="log-scale" viewBox="0 0 900 120" style="width:100%;height:64px">
       <path d="M462 6 L640 6 M462 6 L462 40" stroke="#241436" stroke-width="5"/>

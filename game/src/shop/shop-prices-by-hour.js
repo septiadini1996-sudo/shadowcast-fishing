@@ -1,6 +1,4 @@
-// Shop prices by hour: evening fish fetch more, noon fish less.
-// One clock for every price in the game: sellPrice in
-// price-by-hour-demand.js, so log, hold line and shop agree.
+// Evening fish fetch more; one price clock.
 import { sellPrice, priceFactor } from "./price-by-hour-demand.js";
 export function priceAtHour(gold, hour) {
   const price = sellPrice(gold, hour);

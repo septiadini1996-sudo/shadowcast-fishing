@@ -1,5 +1,4 @@
-// Turn plan preview: the whole cast printed before you commit.
-// Cast, shadow, tip, fish, ring, and what waiting would change.
+// Whole cast printed before you commit.
 import { planCast, planLine } from "../cast/cast-plus-shadow-equals-tip.js";
 import { bitePattern } from "../bite/read-the-second-ring.js";
 export function preview(lure, hour) {

@@ -1,5 +1,4 @@
-// Sell now or hold for sunset: the market pays legend prices at
-// 17:00, so a fish in the creel is a timed asset, not dead weight.
+// Creel fish is a timed asset.
 import { sellPrice } from "../shop/price-by-hour-demand.js";
 
 export function holdTrade(catch_, hour) {

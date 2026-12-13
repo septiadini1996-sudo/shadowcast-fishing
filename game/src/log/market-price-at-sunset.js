@@ -1,6 +1,4 @@
-// Sunset market pays more because the crowd arrives hungry.
-// The price comes from the same clock as every other sell price,
-// so the log, the hold line and the shop can never disagree.
+// Sunset pays more; one clock for every price.
 import { sellPrice } from "../shop/price-by-hour-demand.js";
 
 export function sunsetPrice(gold = 130, hour = 16) {

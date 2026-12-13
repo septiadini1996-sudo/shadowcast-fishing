@@ -1,5 +1,4 @@
-// Line tension bends the rod: the fight is visible in the frame.
-// Heavier fish, deeper bend, tighter line, bigger splash at the tip.
+// Heavier fish, deeper bend, bigger splash.
 export function rodBend(fish) {
   const kg = fish.kg;
   return { bend: Math.min(46, 10 + kg * 2.2), tension: Math.min(100, 30 + kg * 4),

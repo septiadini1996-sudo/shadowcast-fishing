@@ -13,12 +13,14 @@ import { sellPrice } from "./shop/price-by-hour-demand.js";
 import { releaseGift } from "./shop/release-buys-tomorrow.js";
 import { sunsetPrice } from "./log/market-price-at-sunset.js";
 import { baitForFish, baitLine } from "./shop/bait-for-this-fish.js";
+import { playCue, setSound } from "./feel/sound-on-speaker-off-crossed.js";
 
 const stage = document.getElementById("stage");
 const screens = { cover: coverScreen, map: mapScreen, log: logScreen, codex: codexScreen };
 let current = new URLSearchParams(location.search).get("shot") || "cover";
 if (!screens[current]) current = "cover";
-let biteAt = 0, biteTimer = null;
+let biteAt = 0, biteTimer = null, ring2Heard = false;
+const cue = (kind) => { if (STATE.sound) playCue(kind); };
 
 function render() {
   stage.innerHTML = screens[current]();
@@ -36,6 +38,7 @@ function resolveCast(ok, why) {
   STATE.bait = null; // the fish ate it, or the rings took it
   STATE.castsLeft = Math.max(0, STATE.castsLeft - 1);
   if (ok) {
+    cue("catch");
     const form = formFor(plan, STATE.hour);
     const c = { ...landCatch(plan.fish, form), status: "creel" };
     STATE.log.push(c); STATE.caught += 1;
@@ -43,6 +46,7 @@ function resolveCast(ok, why) {
     STATE.msg = `${c.fish.name.toUpperCase()} ${form.toUpperCase()} LANDS · ${c.kg}kg · +${c.gold} GOLD`;
     hourPasses(); current = "log";
   } else {
+    cue("miss");
     STATE.msg = why + (STATE.castsLeft ? " Cast again." : " Day done.");
     hourPasses(); current = "cover";
   }
@@ -62,14 +66,16 @@ function startCast() {
     current = "log"; render(); return;
   }
   STATE.pending = planCast(STATE.lure, STATE.hour);
-  STATE.phase = "bite"; biteAt = Date.now();
+  STATE.phase = "bite"; biteAt = Date.now(); ring2Heard = false; cue("cast");
   const windowMs = strikeWindowMs(STATE.pending.fish, STATE.bait);
   STATE.msg = `RING 1 — ${baitLine(STATE.bait, STATE.pending.fish)} · hook inside ${windowMs}ms`;
   current = "cover"; render();
   biteTimer = setInterval(() => {
     const t = Date.now() - biteAt;
-    if (t >= 700 && t < 700 + windowMs)
+    if (t >= 700 && t < 700 + windowMs) {
+      if (!ring2Heard) { ring2Heard = true; cue("ring"); }
       STATE.msg = `RING 2 STRIKE — HOOK NOW (${windowMs}ms window)`;
+    }
     else if (t >= 700 + windowMs) {
       resolveCast(false, "Third ring — gone. Too late."); return;
     }
@@ -84,7 +90,7 @@ function hook() {
   const t = Date.now() - biteAt;
   const windowMs = strikeWindowMs(STATE.pending.fish, STATE.bait);
   if (t < 700) resolveCast(false, "Too early — that ring was only curiosity.");
-  else if (t <= 700 + windowMs) resolveCast(true);
+  else if (t <= 700 + windowMs) { cue("hook"); resolveCast(true); }
   else resolveCast(false, "Third ring — gone. Too late.");
 }
 function swapLure() {
@@ -124,7 +130,7 @@ function sell() {
     STATE.msg = "Nothing in the creel to sell."; render(); return;
   }
   const price = sellPrice(c.gold, STATE.hour);
-  c.status = "sold"; STATE.purse += price;
+  c.status = "sold"; STATE.purse += price; cue("coin");
   STATE.gold = dayWorth(STATE.log);
   STATE.msg = `Sold ${c.fish.name} for ${price} gold · purse ${STATE.purse}.`;
   render();
@@ -158,7 +164,7 @@ function buy(kind) {
   else if (STATE.purse < gear.price)
     STATE.msg = `Need ${gear.price} gold for ${gear.name}; purse ${STATE.purse}.`;
   else {
-    STATE.purse -= gear.price; STATE.gearCast += gear.bonus;
+    STATE.purse -= gear.price; STATE.gearCast += gear.bonus; cue("coin");
     if (kind === "rod") STATE.rod = true; else STATE.line = true;
     const p = planCast(STATE.lure, STATE.hour);
     STATE.msg = `Bought ${gear.name} — cast +${gear.bonus}m, tip now ${p.tip}m.`;
@@ -171,22 +177,23 @@ function buyBait() {
     STATE.msg = `${bait.name} bait already tied for ${fish.name}.`;
   else if (STATE.purse < bait.price)
     STATE.msg = `Need ${bait.price}g for ${bait.name}; purse ${STATE.purse}.`;
-  else { STATE.purse -= bait.price; STATE.bait = bait;
+  else { STATE.purse -= bait.price; STATE.bait = bait; cue("coin");
     STATE.msg = `${bait.name} bait for ${fish.name}: window +${bait.bonusMs}ms.`; }
   render();
 }
 function act(a) {
-  if (screens[a]) { current = a; render(); }
+  if (a === "sound") { STATE.sound = setSound(!STATE.sound); render(); }
+  else if (screens[a]) { cue("click"); current = a; render(); }
   else if (a === "cast") startCast();
   else if (a === "hook") hook();
   else if (a === "wait") {
     if (STATE.hour >= 18) STATE.msg = "Sunset — no light left to wait for.";
-    else { hourPasses(); STATE.msg = `Waited — ${STATE.hour}:00, ${STATE.weather.sky.toLowerCase()}, shadow ${planCast(STATE.lure, STATE.hour).shadow}m.`; }
+    else { cue("wait"); hourPasses(); STATE.msg = `Waited — ${STATE.hour}:00, ${STATE.weather.sky.toLowerCase()}, shadow ${planCast(STATE.lure, STATE.hour).shadow}m.`; }
     current = "cover"; render();
   }
-  else if (a === "swap") swapLure();
-  else if (a.startsWith("spot:")) moveSpot(Number(a.slice(5)));
-  else if (a.startsWith("tab:")) { STATE.codexTab = a.slice(4); current = "codex"; render(); }
+  else if (a === "swap") { cue("swap"); swapLure(); }
+  else if (a.startsWith("spot:")) { cue("click"); moveSpot(Number(a.slice(5))); }
+  else if (a.startsWith("tab:")) { cue("click"); STATE.codexTab = a.slice(4); current = "codex"; render(); }
   else if (a === "sell") sell();
   else if (a === "release") release();
   else if (a === "hold") hold();
@@ -198,7 +205,8 @@ addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   if (k === "c") act("cover"); else if (k === "m") act("map");
   else if (k === "l") act("log"); else if (k === "x") act("codex");
-  else if (k === "w") act("wait"); else if (k === " ") { e.preventDefault(); act("hook"); }
+  else if (k === "w") act("wait"); else if (k === "s") act("sound");
+  else if (k === " ") { e.preventDefault(); act("hook"); }
 });
 render();
 if (new URLSearchParams(location.search).get("audit")) {

@@ -1,5 +1,4 @@
-// Mid-water species own the golden hour: tip between 17m and 25m,
-// the widest choice of silhouettes, the heart of the day.
+// Mid-water owns the golden hour.
 import { speciesByDepth } from "./seventy-two-species-four-forms-each.js";
 export const midSpecies = () => speciesByDepth("mid");
 export const midCount = () => midSpecies().length;

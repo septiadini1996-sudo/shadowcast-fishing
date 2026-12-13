@@ -1,5 +1,4 @@
-// The map shows three branching spots ahead, each with the tip it
-// allows this hour, so moving is a decision printed in metres.
+// Three spots ahead, each tip printed in metres.
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { spotAllowance } from "./spot-shadow-allowance.js";
 export function branchingSpots(currentId, baseTip) {

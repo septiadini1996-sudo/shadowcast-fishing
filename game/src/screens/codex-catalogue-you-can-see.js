@@ -12,6 +12,7 @@ import { rarityLine } from "../data/rare-fish-harder-bonus.js";
 import { spotAllowance } from "../map/spot-shadow-allowance.js";
 import { starLabel, rarityCounts } from "../data/rare-fish-harder-bonus.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
+import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
 const TABS = [["species", "SPECIES 72"], ["lures", "LURES 48"], ["spots", "SPOTS 24"],
   ["hours", "HOURS 12"], ["weather", "WEATHER 36"], ["forms", "FORMS 288"]];
 const card = (nm, mt) => `<div class="card"><div class="nm">${nm}</div><div class="mt">${mt}</div></div>`;
@@ -34,7 +35,7 @@ function grid(tab) {
 export function codexScreen() {
   const tab = STATE.codexTab;
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
-    <span class="chip">CODEX</span><span class="chip">★ RARE = HARDER HOOK, BONUS GOLD</span><span class="chip">RARITY ★${rarityCounts(SPECIES)[0]} → ★★★★★${rarityCounts(SPECIES)[4]}</span></div>
+    <span class="chip">CODEX</span><span class="chip">★ RARE = HARDER HOOK, BONUS GOLD</span><span class="chip">RARITY ★${rarityCounts(SPECIES)[0]} → ★★★★★${rarityCounts(SPECIES)[4]}</span>${soundButton(STATE.sound)}</div>
   <div class="panel codex-panel"><h1>CODEX · <b>72 SPECIES</b> · 288 FORMS</h1>
     <div class="tabs">${TABS.map(([id, label]) =>
       `<button class="tab${id === tab ? "" : " off"}" data-act="tab:${id}">${label}</button>`).join("")}

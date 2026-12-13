@@ -1,5 +1,4 @@
-// Casts left are the day's real currency. Every wait, move and
-// hook spends against the same counted pool the log prints.
+// Casts left are the day's counted currency.
 export function castsLine(castsLeft, hour) {
   const light = Math.max(0, 18 - hour);
   return `${castsLeft} CASTS LEFT · ${light}h OF LIGHT`;

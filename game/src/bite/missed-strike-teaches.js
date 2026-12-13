@@ -1,5 +1,4 @@
-// A missed strike is information, not punishment: the fish stays
-// near the tip, warier, and the next ring comes one beat later.
+// A miss teaches: fish stays, warier, one beat later.
 export function afterMiss(species, misses = 1) {
   return {
     wariness: Math.min(3, misses),

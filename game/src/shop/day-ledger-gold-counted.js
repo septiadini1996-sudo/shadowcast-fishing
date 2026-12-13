@@ -1,5 +1,4 @@
-// Day ledger: every catch counted, every gold piece summed in public.
-// The log screen and the top strip read the same ledger, always.
+// One ledger for log and top strip.
 import { dayWorth } from "../feel/catch-lands-with-weight.js";
 export const ledger = (log) => ({
   caught: log.length, gold: dayWorth(log),

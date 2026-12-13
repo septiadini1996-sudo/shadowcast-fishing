@@ -1,5 +1,4 @@
-// Feel: a loaded line sings. Pitch rises with tension, and the
-// keeper's hands answer before the player's eyes do.
+// Loaded line sings; pitch rises with tension.
 export function linePitch(tension) {
   const hz = Math.round(180 + tension * 6);
   return { hz,

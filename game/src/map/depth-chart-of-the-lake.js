@@ -1,5 +1,4 @@
-// The depth chart prints the lake in bands: where the tip must
-// land for shallow safety, mid contest, and deep legend water.
+// Depth bands: safe, contested, legend.
 import { DEPTH_BANDS } from "../shadow/tip-depth-decides-species.js";
 export function depthChart() {
   return DEPTH_BANDS.map((b) => ({
