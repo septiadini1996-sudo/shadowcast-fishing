@@ -12,6 +12,7 @@ import { lakeSVG, dockSVG } from "../art/lake-sky-carries-the-mood.js";
 import { crossingLine } from "../shadow/tip-crosses-depth-band.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { leapArc } from "../feel/fish-turns-in-air.js";
+import { bestMoveLine } from "../decision/four-moves-one-hour.js";
 export function coverScreen() {
   const p = planCast(STATE.lure, STATE.hour);
   const f = forecast(STATE.lure, STATE.hour);
@@ -44,7 +45,7 @@ export function coverScreen() {
     <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
     <span class="chip">${STATE.lure.name.toUpperCase()}</span></div>
   <div class="plan"><div class="big">PLAN: ${planLine(p).replace("RISES", "<b>RISES</b>")}</div>
-    <div class="sub">Fish strike the shadow, never the lure · ${crossingLine(STATE.lure, STATE.hour)} · ${bite.tell} · ${strikeWindowMs(p.fish)}ms window</div></div>
+    <div class="sub">Fish strike the shadow, never the lure · ${bestMoveLine(STATE)} · ${strikeWindowMs(p.fish)}ms window</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}</div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>

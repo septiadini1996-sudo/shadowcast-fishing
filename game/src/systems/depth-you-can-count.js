@@ -43,24 +43,27 @@ import { crowdLine } from "../shop/market-crowd-by-hour.js";
 import { allowanceLine } from "../map/spot-shadow-allowance.js";
 import { liftLine } from "../cast/lure-height-lifts-shadow.js";
 import { leapLine } from "../feel/fish-turns-in-air.js";
+import { fourMoves } from "../decision/four-moves-one-hour.js";
+import { sunsetClock } from "../decision/sunset-deadline-counted.js";
+import { holdTrade } from "../decision/sell-now-or-hold.js";
+import { lureSwapLine } from "../decision/lure-swap-trades-tip.js";
+import { riskLine as decisionRiskLine } from "../decision/risk-reward-printed.js";
 
 export function mapDepthLines(state, plan) {
   const branches = branchingSpots(state.spot.id, plan.tip);
   return [
-    castNowOrWait(state.lure, state.hour).text
-      + ` · ${waitTrade(state.hour, state.castsLeft).text}`,
+    fourMoves(state).text,
     branches.map((b) => `${b.n} ${b.spot.name} TIP ${b.tip}m`).join(" · ")
       + ` · BEST ${bestBranch(state.spot.id, plan.tip).spot.name.toUpperCase()}`,
-    `${chartLine()} · best ${bestHourAhead(state.hour).hour}:00`
-      + ` · ${allowanceLine(state.spot, plan.tip)}`,
+    `${sunsetClock(state.hour, state.castsLeft).text}`
+      + ` · ${decisionRiskLine(plan.fish)}`,
   ];
 }
 export function logDepthLines(state, plan) {
   const last = state.log[state.log.length - 1];
   return [
     `${landingLine(last)} · ${dayLedger(state.log).text} · GRADE ${ledgerGrade(state.log)}`,
-    `${crowdLine(last.gold, state.hour)} · ${releaseGift(last).text}`
-      + ` · ${castsLine(state.castsLeft, state.hour)}`,
+    `${holdTrade(last, state.hour).text} · ${releaseGift(last).text}`,
   ];
 }
 export function codexDepthLines(state, plan) {
@@ -69,7 +72,7 @@ export function codexDepthLines(state, plan) {
     depthCounts().map((r) => r.text).join(" · ")
       + ` · RICHEST DEEP ${richestSpecies("deep").name.toUpperCase()}`
       + ` · ${formLine(plan.tip, state.hour)}`,
-    `${lureIndexLine()} · ${fish.name} ${strikeWindowMs(fish)}ms · ${fightLine(fish)}`,
+    `${lureSwapLine(state.hour)} · ${fish.name} ${strikeWindowMs(fish)}ms`,
   ];
 }
 export function coverFeelLines(state, plan) {

@@ -13,6 +13,12 @@ import { crowdPrice } from "../game/src/shop/market-crowd-by-hour.js";
 import { spotAllowance } from "../game/src/map/spot-shadow-allowance.js";
 import { liftedShadow } from "../game/src/cast/lure-height-lifts-shadow.js";
 import { leapArc } from "../game/src/feel/fish-turns-in-air.js";
+import { fourMoves } from "../game/src/decision/four-moves-one-hour.js";
+import { expectedGold } from "../game/src/decision/expected-gold-not-hope.js";
+import { hourTrade } from "../game/src/decision/hour-buys-a-species.js";
+import { lureKindValues } from "../game/src/decision/lure-swap-trades-tip.js";
+import { holdTrade } from "../game/src/decision/sell-now-or-hold.js";
+import { sunsetClock } from "../game/src/decision/sunset-deadline-counted.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -41,5 +47,14 @@ check("no NaN in depth lines",
   [...mapDepthLines(STATE, plan), ...logDepthLines(STATE, plan),
    ...codexDepthLines(STATE, plan), ...coverFeelLines(STATE, plan)]
     .every((l) => !l.includes("NaN") && !l.includes("undefined")));
+check("four moves priced", fourMoves(STATE).moves.length === 4
+  && fourMoves(STATE).moves.every((m) => m.ev > 0));
+check("best move is max EV", fourMoves(STATE).best.ev ===
+  Math.max(...fourMoves(STATE).moves.map((m) => m.ev)));
+check("waiting raises EV at 16:00", hourTrade(STATE.lure, STATE.hour).delta > 0);
+check("lure swap kinds priced", lureKindValues(STATE.hour).length === 4);
+check("hold to sunset pays", holdTrade(STATE.log[2], STATE.hour).delta > 0);
+check("sunset clock counted", sunsetClock(STATE.hour, STATE.castsLeft).lightLeft === 2);
+check("EV below sticker gold", expectedGold(plan.fish, STATE.lure, STATE.hour) < plan.fish.gold);
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

@@ -6,7 +6,7 @@ import { SPECIES } from "./seventy-two-species-four-forms-each.js";
 import { landCatch, dayWorth } from "../feel/catch-lands-with-weight.js";
 export const STATE = {
   hour: 16, lure: LURES.find((l) => l.name === "Ember Dart"), spot: SPOTS[0],
-  caught: 3, gold: 148, castsLeft: 5,
+  caught: 3, gold: 148, castsLeft: 2,
   log: [
     landCatch(SPECIES.find((s) => s.name === "Perch"), "Adult"),
     landCatch(SPECIES.find((s) => s.name === "Trout"), "Adult"),

@@ -5,6 +5,7 @@ import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
 import { mapDepthLines } from "../systems/depth-you-can-count.js";
+import { spotValue } from "../decision/spot-steals-shadow-price.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
   const ahead = [SPOTS[1], SPOTS[5], SPOTS[23]];
@@ -16,7 +17,8 @@ export function mapScreen() {
     <div class="tabs"><span class="tab">SUN PATH ${f.map((x) => `${x.hour}:00 ${x.shadow}m`).join(" → ")}</span></div>
     <div class="rows">
       <div class="row"><span class="grow">YOU · ${STATE.spot.name} — ${STATE.spot.note}</span><span>TIP ${f[0].tip}m</span></div>
-      ${ahead.map((s, i) => `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>${s.depth.toUpperCase()} WATER</span></div>`).join("")}
+      ${ahead.map((s, i) => { const v = spotValue(s, f[0].tip, STATE.lure, STATE.hour);
+        return `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>TIP ${v.tip}m · ${v.fish.name.toUpperCase()} EV ${v.ev}</span></div>`; }).join("")}
     </div>
     <svg viewBox="0 0 900 170" style="width:100%;height:92px;margin-top:6px">
       <path d="M40 96 Q140 30 340 44 Q560 18 700 52 Q860 44 868 104 Q850 160 640 158 Q380 172 190 152 Q48 148 40 96 Z" fill="#1d6f7a" stroke="#241436" stroke-width="4"/>
