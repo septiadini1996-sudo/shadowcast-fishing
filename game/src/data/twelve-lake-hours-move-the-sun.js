@@ -1,4 +1,4 @@
-// 12 lake hours from 07:00: shadow length and sun label per hour.
+// Lake hours: shadow length, sun name.
 const SHADOWS = [6, 5, 3, 2, 1, 1, 2, 4, 7, 11, 17, 24];
 const SUNS = ["climbing", "morning", "high", "near noon", "noon glare", "noon glare",
   "afternoon", "leaning west", "golden starts", "golden hour", "last light", "sunset spear"];

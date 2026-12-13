@@ -1,4 +1,4 @@
-// 24 spots: name|note|depth(deep/mid/shallow).
+// Spot rows: name, note, depth band.
 const RAW = "Reed Fen|reeds bend the shadow left|S;Cliff Pool|cliff cuts the shadow short|D;"
 + "Old Jetty|jetty shadow hides your tip|M;Sunken Chapel|tower shadow doubles the tip|D;"
 + "Willow Bend|willow shade cools the surface|S;Granite Steps|steps terrace the depth|M;"
