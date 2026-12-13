@@ -169,15 +169,15 @@ function buy(kind) {
 }
 function buyBait() {
   const fish = planCast(STATE.lure, STATE.hour).fish, bait = baitForFish(fish);
-  const refund = STATE.bait ? Math.floor(STATE.bait.price / 2) : 0;
+  const tradeIn = STATE.bait ? Math.floor(STATE.bait.price / 2) : 0;
   if (STATE.bait && STATE.bait.kind === bait.kind)
     STATE.msg = `${bait.name} bait already tied for ${fish.name}.`;
-  else if (STATE.purse + refund < bait.price)
+  else if (STATE.purse + tradeIn < bait.price)
     STATE.msg = `Need ${bait.price}g for ${bait.name}; purse ${STATE.purse}.`;
   else {
-    STATE.purse += refund - bait.price; STATE.bait = bait; cue("coin");
+    STATE.purse += tradeIn - bait.price; STATE.bait = bait; cue("coin");
     STATE.msg = `${bait.name} bait for ${fish.name}: window +${bait.bonusMs}ms`
-      + (refund ? ` · old bait traded in +${refund}g.` : ".");
+      + (tradeIn ? ` · old bait traded in +${tradeIn}g.` : ".");
   }
   render();
 }

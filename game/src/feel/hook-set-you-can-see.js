@@ -1,4 +1,4 @@
-import { starLabel } from "../data/rare-fish-harder-bonus.js";
+import { starLabel as hookStars } from "../data/rare-fish-harder-bonus.js";
 export function hookPoint(fishX = 812, fishY = 440, scale = 1.2, turn = 20) {
   const dx = -102 * scale, rad = -turn * Math.PI / 180;
   return { x: Math.round(fishX + dx * Math.cos(rad)), y: Math.round(fishY + dx * Math.sin(rad)) };
@@ -14,7 +14,7 @@ export function tautLineSVG(tipX, tipY, hookX, hookY, tension = 77) {
   <path d="${line(7)}" fill="none" stroke="rgba(36,20,54,.45)" stroke-width="2" stroke-linecap="round"/>`;
 }
 export function weightPopSVG(x, y, fish) {
-  const label = `${starLabel(fish)} ${fish.name.toUpperCase()} ${fish.kg}kg · +${fish.gold} GOLD`;
+  const label = `${hookStars(fish)} ${fish.name.toUpperCase()} ${fish.kg}kg · +${fish.gold} GOLD`;
   const w = 34 + label.length * 13;
   return `<g class="pop-live"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="38" rx="19"
     fill="#ffd166" stroke="#241436" stroke-width="4"/>

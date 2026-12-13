@@ -19,7 +19,7 @@ function noiseBuffer(dur, shape) {
   for (let i = 0; i < len; i++) data[i] = shape(i, len);
   const src = ctx.createBufferSource(); src.buffer = buf; return src;
 }
-function wash(dur, freq, gain) {
+function swell(dur, freq, gain) {
   const src = noiseBuffer(dur, (i, len) => (Math.random() * 2 - 1) * (1 - i / len));
   const filter = ctx.createBiquadFilter(); filter.type = "lowpass";
   filter.frequency.setValueAtTime(freq, ctx.currentTime);
@@ -51,10 +51,10 @@ export function setSound(on) {
 }
 export function playCue(kind) {
   ensure(); startAmbient();
-  if (kind === "cast") { wash(.45, 1800, .12); tone(520, 180, .3, "triangle", .04, .05); }
+  if (kind === "cast") { swell(.45, 1800, .12); tone(520, 180, .3, "triangle", .04, .05); }
   else if (kind === "ring") { tone(880, 1320, .12, "sine", .09); tone(1174, 1568, .14, "sine", .08, .14); }
-  else if (kind === "hook") { tone(190, 72, .18, "triangle", .2); wash(.28, 900, .14); }
-  else if (kind === "catch") { wash(.4, 1200, .12); [660, 880, 1320].forEach((f, i) => tone(f, f, .16, "sine", .09, i * .09)); }
+  else if (kind === "hook") { tone(190, 72, .18, "triangle", .2); swell(.28, 900, .14); }
+  else if (kind === "catch") { swell(.4, 1200, .12); [660, 880, 1320].forEach((f, i) => tone(f, f, .16, "sine", .09, i * .09)); }
   else if (kind === "miss") tone(240, 130, .28, "sine", .09);
   else if (kind === "coin") { tone(1568, 1568, .09, "square", .035); tone(2093, 2093, .14, "square", .035, .08); }
   else if (kind === "swap") [0, .07, .14].forEach((d) => tone(1250, 900, .04, "square", .025, d));

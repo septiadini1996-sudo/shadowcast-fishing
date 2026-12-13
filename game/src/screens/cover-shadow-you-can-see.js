@@ -12,7 +12,7 @@ import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { leapArc } from "../feel/fish-turns-in-air.js";
 import { nameplateSVG } from "../feel/keeper-nameplate-under-figure.js";
 import { splashCrownSVG } from "../feel/fish-splash-crown-at-landing.js";
-import { starLabel } from "../data/rare-fish-harder-bonus.js";
+import { starLabel as coverStars } from "../data/rare-fish-harder-bonus.js";
 import { soundButton } from "../feel/sound-on-speaker-off-crossed.js";
 import { bestSwap } from "../decision/lure-swap-trades-tip.js";
 import { biteFrame } from "../feel/bite-reads-in-the-frame.js";
@@ -57,7 +57,7 @@ export function coverScreen() {
     <span class="chip">${countedLine(STATE.caught, STATE.gold)}</span>
     <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span>${soundButton(STATE.sound)}</div>
   <div class="plan"><div class="big">PLAN: ${pv.line.replace("RISES", "<b>RISES</b>")}</div>
-    <div class="sub">${STATE.msg || `RING ${p.fish.ring} STRIKE · ${starLabel(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · WAIT +${pv.waitGain}m`}</div></div>
+    <div class="sub">${STATE.msg || `RING ${p.fish.ring} STRIKE · ${coverStars(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · WAIT +${pv.waitGain}m`}</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>
