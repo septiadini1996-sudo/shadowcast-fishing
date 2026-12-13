@@ -13,6 +13,8 @@ import { crossingLine } from "../shadow/tip-crosses-depth-band.js";
 import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { leapArc } from "../feel/fish-turns-in-air.js";
 import { bestMoveLine } from "../decision/four-moves-one-hour.js";
+import { nameplateSVG } from "../feel/keeper-nameplate-under-figure.js";
+import { splashCrownSVG } from "../feel/fish-splash-crown-at-landing.js";
 export function coverScreen() {
   const p = planCast(STATE.lure, STATE.hour);
   const f = forecast(STATE.lure, STATE.hour);
@@ -23,7 +25,7 @@ export function coverScreen() {
     <path d="M196 322 L560 486" stroke="rgba(255,209,102,.65)" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
     <path d="M214 292 L560 472" stroke="rgba(255,209,102,.35)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>
     ${shadowSVG(560, 486, 812, 520)}
-    ${dockSVG()}${keeperSVG(148, 308, 1.16)}
+    ${dockSVG()}${keeperSVG(148, 292, 1.22, STATE.caught)}${nameplateSVG(148, 552)}
     <path d="M212 346 L488 222" stroke="#241436" stroke-width="9" stroke-linecap="round"/>
     <path d="M212 346 L488 222" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
     <circle cx="392" cy="265" r="7" fill="none" stroke="#241436" stroke-width="3"/>
@@ -33,7 +35,7 @@ export function coverScreen() {
     <path d="M547 486 h26" stroke="#fff7e6" stroke-width="5"/>
     <path d="M700 528 Q756 ${528 - arc.height} 812 512" fill="none" stroke="rgba(255,247,230,.55)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
     <g transform="rotate(${-arc.turn} 812 440)">${fishSVG(p.fish, 812, 440, 1.2, true)}</g>
-    <path d="M736 524 q18 -38 42 -12 M826 528 q24 -34 46 -8" stroke="#fff7e6" stroke-width="6" fill="none" stroke-linecap="round"/>
+    ${splashCrownSVG(812, 524, p.fish.kg)}
     ${[[742, 500], [772, 486], [856, 492], [884, 508]].map(([x, y]) =>
       `<circle cx="${x}" cy="${y}" r="5" fill="#dff6ff" stroke="#241436" stroke-width="2"/>`).join("")}
     <text x="812" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#fff7e6" stroke="#241436" stroke-width="5" paint-order="stroke">${p.fish.name.toUpperCase()} ${p.fish.kg}kg</text>

@@ -2,9 +2,14 @@
 // silhouette, saturated flat colour, firm dark contour, two-level
 // cel shade, theme detail only where it tells the story — scarf,
 // creel with a fish tail, hand on the rod, boots on the dock.
-export function keeperSVG(x = 120, y = 300, s = 1) {
+import { keeperBraidSVG } from "./keeper-braid-and-hat-band.js";
+import { keeperCreelSVG } from "./keeper-creel-weave-and-catch.js";
+import { keeperScarfSVG } from "./keeper-scarf-fringe-in-wind.js";
+import { keeperBootsSVG } from "./keeper-boots-on-wet-dock.js";
+export function keeperSVG(x = 120, y = 300, s = 1, caught = 3) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="6" cy="180" rx="82" ry="13" fill="rgba(20,10,40,.38)"/>
+  <ellipse cx="6" cy="186" rx="88" ry="13" fill="rgba(20,10,40,.38)"/>
+  ${keeperBraidSVG()}
   <path class="ink" fill="#2e7d6b" d="M-36 168 L-30 82 L34 82 L44 168 L16 168 L5 112 L-9 168 Z"/>
   <path fill="#226354" d="M5 82 L34 82 L44 168 L16 168 L5 112 Z"/>
   <path class="ink" fill="#3a2a1e" d="M-40 168 L-8 168 L-6 182 L-44 182 Z"/>
@@ -16,7 +21,7 @@ export function keeperSVG(x = 120, y = 300, s = 1) {
   <rect x="-34" y="86" width="68" height="10" fill="#7a4a21"/>
   <rect class="thin" x="-7" y="85" width="16" height="12" fill="#ffd166"/>
   <path class="ink" fill="#7fd1c0" d="M-26 8 Q0 26 28 6 L34 24 Q2 44 -32 26 Z"/>
-  <path class="ink" fill="#5fb3a1" d="M14 22 L30 58 L14 64 L2 30 Z"/>
+  ${keeperScarfSVG(2)}
   <circle class="ink" cx="-38" cy="-34" r="15" fill="#4a2c1a"/>
   <circle class="ink" cx="2" cy="-28" r="36" fill="#ffd9b3"/>
   <path fill="#f0bd8f" d="M2 -64 a36 36 0 0 1 0 72 Z"/>
@@ -31,9 +36,8 @@ export function keeperSVG(x = 120, y = 300, s = 1) {
   <circle class="ink" cx="104" cy="10" r="10" fill="#ffd9b3"/>
   <circle class="ink" cx="48" cy="88" r="9" fill="#f0bd8f"/>
   <path class="ink" fill="#8a5a2b" d="M-48 44 L-78 96 L-52 110 L-28 62 Z"/>
-  <rect class="thin" x="-84" y="92" width="48" height="40" rx="7" fill="#7a4a21"/>
-  <path d="M-84 106 h48 M-84 120 h48" stroke="#ffd166" stroke-width="4"/>
-  <path class="thin" fill="#2e9e7a" d="M-66 92 L-80 66 L-62 76 L-52 64 L-50 92 Z"/>
+  ${keeperCreelSVG(caught)}
+  ${keeperBootsSVG()}
   </g>`;
 }
 export const keeperName = "MIRA, SHADOW KEEPER";

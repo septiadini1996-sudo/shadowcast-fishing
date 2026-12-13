@@ -19,6 +19,9 @@ import { hourTrade } from "../game/src/decision/hour-buys-a-species.js";
 import { lureKindValues } from "../game/src/decision/lure-swap-trades-tip.js";
 import { holdTrade } from "../game/src/decision/sell-now-or-hold.js";
 import { sunsetClock } from "../game/src/decision/sunset-deadline-counted.js";
+import { STRUCTURE, mapStructureLines, logStructureLines,
+  codexStructureLines, coverStructureLines }
+  from "../game/src/systems/one-hundred-fifty-files-one-job-each.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -56,5 +59,14 @@ check("lure swap kinds priced", lureKindValues(STATE.hour).length === 4);
 check("hold to sunset pays", holdTrade(STATE.log[2], STATE.hour).delta > 0);
 check("sunset clock counted", sunsetClock(STATE.hour, STATE.castsLeft).lightLeft === 2);
 check("EV below sticker gold", expectedGold(plan.fish, STATE.lure, STATE.hour) < plan.fish.gold);
+check("structure 150 plus files", STRUCTURE.gameFiles >= 150);
+check("map structure lines printed", mapStructureLines(STATE, plan).length === 3);
+check("log structure lines printed", logStructureLines(STATE, plan).length === 3);
+check("codex structure lines printed", codexStructureLines(STATE, plan).length === 2);
+check("cover structure systems compute", coverStructureLines(STATE, plan).length === 29);
+check("no NaN in structure lines",
+  [...mapStructureLines(STATE, plan), ...logStructureLines(STATE, plan),
+   ...codexStructureLines(STATE, plan), ...coverStructureLines(STATE, plan)]
+    .every((l) => !l.includes("NaN") && !l.includes("undefined")));
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);
