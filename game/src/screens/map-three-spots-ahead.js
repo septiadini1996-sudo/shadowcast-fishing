@@ -19,13 +19,14 @@ export function mapScreen() {
       ${ahead.map((s, i) => `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>${s.depth.toUpperCase()} WATER</span></div>`).join("")}
     </div>
     <svg viewBox="0 0 900 170" style="width:100%;height:92px;margin-top:6px">
-      <path d="M60 150 Q450 -60 840 150" fill="none" stroke="#e86a4e" stroke-width="6" stroke-dasharray="14 10"/>
-      <circle cx="620" cy="52" r="34" fill="#ffd166" stroke="#241436" stroke-width="4"/>
-      <text x="620" y="20" text-anchor="middle" font-size="19" font-weight="900" fill="#241436">16:00 SUN</text>
-      <path d="M60 150 L840 150" stroke="#1d6f7a" stroke-width="10" stroke-linecap="round"/>
-      ${[120, 360, 600, 810].map((x, i) => `<circle cx="${x}" cy="150" r="13" fill="${i === 0 ? "#c0392b" : "#fff7e6"}" stroke="#241436" stroke-width="4"/><text x="${x}" y="182" text-anchor="middle" font-size="0" fill="#241436"></text>`).join("")}
-      <text x="120" y="132" text-anchor="middle" font-size="17" font-weight="900" fill="#241436">YOU</text>
-      <text x="810" y="132" text-anchor="middle" font-size="17" font-weight="900" fill="#241436">PIER</text>
+      <path d="M40 96 Q140 30 340 44 Q560 18 700 52 Q860 44 868 104 Q850 160 640 158 Q380 172 190 152 Q48 148 40 96 Z" fill="#1d6f7a" stroke="#241436" stroke-width="4"/>
+      <path d="M560 30 Q700 24 868 104 Q850 160 640 158 Q590 120 560 30 Z" fill="rgba(16,8,44,.28)"/>
+      <path d="M70 52 Q450 -18 830 58" fill="none" stroke="#e86a4e" stroke-width="6" stroke-dasharray="14 10"/>
+      <circle cx="150" cy="34" r="26" fill="#ffd166" stroke="#241436" stroke-width="4"/>
+      <text x="196" y="30" font-size="20" font-weight="900" fill="#241436">16:00 SUN WEST</text>
+      <path d="M150 108 L370 74 L570 122 L772 82" fill="none" stroke="#fff7e6" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+      ${[[150, 108, "#c0392b", "YOU"], [370, 74, "#fff7e6", "1 CLIFF"], [570, 122, "#fff7e6", "2 STEPS"], [772, 82, "#ffd166", "3 PIER"]]
+        .map(([x, y, fill, label]) => `<circle cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="#241436" stroke-width="4"/><text x="${x}" y="${y + 38}" text-anchor="middle" font-size="20" font-weight="900" fill="#fff7e6" stroke="#241436" stroke-width="4" paint-order="stroke">${label}</text>`).join("")}
     </svg>
     <div class="depth-lines">${mapDepthLines(STATE, planCast(STATE.lure, STATE.hour)).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>

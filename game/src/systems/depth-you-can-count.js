@@ -37,6 +37,12 @@ import { lureIndexLine } from "../codex/lure-silhouettes-index.js";
 import { castNowOrWait } from "../plan/cast-now-or-wait.js";
 import { riskLine } from "../plan/risk-line-printed.js";
 import { forecastLine } from "../plan/forecast-chips-counted.js";
+import { crossingLine, bandAt } from "../shadow/tip-crosses-depth-band.js";
+import { strikeWindowMs } from "../bite/strike-window-by-species.js";
+import { crowdLine } from "../shop/market-crowd-by-hour.js";
+import { allowanceLine } from "../map/spot-shadow-allowance.js";
+import { liftLine } from "../cast/lure-height-lifts-shadow.js";
+import { leapLine } from "../feel/fish-turns-in-air.js";
 
 export function mapDepthLines(state, plan) {
   const branches = branchingSpots(state.spot.id, plan.tip);
@@ -46,14 +52,14 @@ export function mapDepthLines(state, plan) {
     branches.map((b) => `${b.n} ${b.spot.name} TIP ${b.tip}m`).join(" · ")
       + ` · BEST ${bestBranch(state.spot.id, plan.tip).spot.name.toUpperCase()}`,
     `${chartLine()} · best ${bestHourAhead(state.hour).hour}:00`
-      + ` · ${travelCost(state.spot.id, branches[2].spot.id).text}`,
+      + ` · ${allowanceLine(state.spot, plan.tip)}`,
   ];
 }
 export function logDepthLines(state, plan) {
   const last = state.log[state.log.length - 1];
   return [
     `${landingLine(last)} · ${dayLedger(state.log).text} · GRADE ${ledgerGrade(state.log)}`,
-    `${priceLine(last.gold, state.hour)} · ${releaseGift(last).text}`
+    `${crowdLine(last.gold, state.hour)} · ${releaseGift(last).text}`
       + ` · ${castsLine(state.castsLeft, state.hour)}`,
   ];
 }
@@ -63,7 +69,7 @@ export function codexDepthLines(state, plan) {
     depthCounts().map((r) => r.text).join(" · ")
       + ` · RICHEST DEEP ${richestSpecies("deep").name.toUpperCase()}`
       + ` · ${formLine(plan.tip, state.hour)}`,
-    `${lureIndexLine()} · ring ${ringWindow(fish)}ms · ${fightLine(fish)}`,
+    `${lureIndexLine()} · ${fish.name} ${strikeWindowMs(fish)}ms · ${fightLine(fish)}`,
   ];
 }
 export function coverFeelLines(state, plan) {
@@ -93,5 +99,11 @@ export function coverFeelLines(state, plan) {
     tellLine(fish),
     rodLine(RODS[2]),
     dayPressure(state.castsLeft, state.hour),
+    `${bandAt(plan.tip).name} · ${crossingLine(state.lure, state.hour)}`,
+    liftLine(plan.shadow),
+    leapLine(fish),
+    travelCost(state.spot.id, 23).text,
+    priceLine(fish.gold, state.hour),
+    `ring window ${ringWindow(fish)}ms`,
   ];
 }

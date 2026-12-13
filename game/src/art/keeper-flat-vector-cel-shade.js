@@ -1,23 +1,39 @@
-// The keeper: flat vector cartoon, light cel shading, big silhouette.
-// Recipe: silhouette first, saturated flat colour, firm dark contour,
-// two-level cel shade, selective theme detail, simple readable face.
+// Mira the shadow keeper, drawn to Cio's recipe: one big iconic
+// silhouette, saturated flat colour, firm dark contour, two-level
+// cel shade, theme detail only where it tells the story — scarf,
+// creel with a fish tail, hand on the rod, boots on the dock.
 export function keeperSVG(x = 120, y = 300, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="10" cy="176" rx="72" ry="14" fill="rgba(20,10,40,.35)"/>
-  <path class="ink" fill="#2e7d6b" d="M-34 172 L-26 84 L30 84 L40 172 L14 172 L4 116 L-8 172 Z"/>
-  <path fill="#256857" d="M4 84 L30 84 L40 172 L14 172 L4 116 Z"/>
-  <path class="ink" fill="#f7a54b" d="M-40 88 Q-44 18 2 10 Q48 18 42 88 L26 96 L-24 96 Z"/>
-  <path fill="#e08a3a" d="M2 10 Q48 18 42 88 L26 96 L2 96 Z"/>
-  <circle class="ink" cx="2" cy="-26" r="34" fill="#ffd9b3"/>
-  <path fill="#f0bd8f" d="M2 -60 a34 34 0 0 1 0 68 Z"/>
-  <path class="ink" fill="#c0392b" d="M-44 -38 Q2 -78 48 -38 L38 -26 Q2 -48 -34 -26 Z"/>
-  <circle cx="14" cy="-28" r="5" fill="#241436"/>
-  <path d="M8 -8 Q20 -2 28 -10" fill="none" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="26" cy="-16" r="7" fill="#f2a0a0" opacity=".8"/>
-  <path class="ink" fill="#f7a54b" d="M34 34 Q78 22 96 -6 L110 4 Q88 44 44 58 Z"/>
-  <path class="ink" fill="#8a5a2b" d="M-44 40 L-70 92 L-48 104 L-26 58 Z"/>
-  <rect class="thin" x="-76" y="88" width="42" height="34" rx="6" fill="#7a4a21"/>
-  <path d="M-76 100 h42" stroke="#ffd166" stroke-width="4"/>
+  <ellipse cx="6" cy="180" rx="82" ry="13" fill="rgba(20,10,40,.38)"/>
+  <path class="ink" fill="#2e7d6b" d="M-36 168 L-30 82 L34 82 L44 168 L16 168 L5 112 L-9 168 Z"/>
+  <path fill="#226354" d="M5 82 L34 82 L44 168 L16 168 L5 112 Z"/>
+  <path class="ink" fill="#3a2a1e" d="M-40 168 L-8 168 L-6 182 L-44 182 Z"/>
+  <path class="ink" fill="#3a2a1e" d="M12 168 L46 168 L52 182 L10 182 Z"/>
+  <path class="ink" fill="#f7a54b" d="M-46 90 Q-52 14 0 4 Q52 14 46 90 L30 100 L-30 100 Z"/>
+  <path fill="#e08a3a" d="M0 4 Q52 14 46 90 L30 100 L0 100 Z"/>
+  <path d="M0 22 L0 96" stroke="#241436" stroke-width="4"/>
+  <rect class="thin" x="-38" y="62" width="24" height="20" rx="4" fill="#e08a3a"/>
+  <rect x="-34" y="86" width="68" height="10" fill="#7a4a21"/>
+  <rect class="thin" x="-7" y="85" width="16" height="12" fill="#ffd166"/>
+  <path class="ink" fill="#7fd1c0" d="M-26 8 Q0 26 28 6 L34 24 Q2 44 -32 26 Z"/>
+  <path class="ink" fill="#5fb3a1" d="M14 22 L30 58 L14 64 L2 30 Z"/>
+  <circle class="ink" cx="-38" cy="-34" r="15" fill="#4a2c1a"/>
+  <circle class="ink" cx="2" cy="-28" r="36" fill="#ffd9b3"/>
+  <path fill="#f0bd8f" d="M2 -64 a36 36 0 0 1 0 72 Z"/>
+  <path class="ink" fill="#c0392b" d="M-46 -40 Q2 -84 52 -40 L64 -30 Q2 -52 -40 -28 Z"/>
+  <path fill="#96281b" d="M2 -70 Q34 -62 52 -40 L64 -30 Q30 -46 2 -50 Z"/>
+  <circle cx="15" cy="-30" r="5.5" fill="#241436"/>
+  <path d="M6 -46 Q16 -50 24 -45" fill="none" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
+  <path d="M8 -9 Q20 -3 29 -11" fill="none" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="27" cy="-17" r="7" fill="#f2a0a0" opacity=".85"/>
+  <path class="ink" fill="#f7a54b" d="M36 30 Q74 28 96 2 L112 12 Q92 46 46 58 Z"/>
+  <path class="ink" fill="#e08a3a" d="M38 56 Q58 66 54 84 L38 92 Q28 72 30 60 Z"/>
+  <circle class="ink" cx="104" cy="10" r="10" fill="#ffd9b3"/>
+  <circle class="ink" cx="48" cy="88" r="9" fill="#f0bd8f"/>
+  <path class="ink" fill="#8a5a2b" d="M-48 44 L-78 96 L-52 110 L-28 62 Z"/>
+  <rect class="thin" x="-84" y="92" width="48" height="40" rx="7" fill="#7a4a21"/>
+  <path d="M-84 106 h48 M-84 120 h48" stroke="#ffd166" stroke-width="4"/>
+  <path class="thin" fill="#2e9e7a" d="M-66 92 L-80 66 L-62 76 L-52 64 L-50 92 Z"/>
   </g>`;
 }
 export const keeperName = "MIRA, SHADOW KEEPER";

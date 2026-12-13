@@ -2,8 +2,8 @@
 // The lure can sit in safe shallows while its shadow tip hunts deep.
 import { speciesByDepth, speciesBySilhouette } from "../data/seventy-two-species-four-forms-each.js";
 export function depthAtTip(tipMetres) {
-  if (tipMetres >= 26) return "deep";
-  if (tipMetres >= 17) return "mid";
+  if (tipMetres >= 25) return "deep";
+  if (tipMetres >= 16) return "mid";
   return "shallow";
 }
 export function whoRises(tipMetres, silhouette) {

@@ -7,6 +7,12 @@ import { mapDepthLines, logDepthLines, codexDepthLines, coverFeelLines }
 import { SPECIES } from "../game/src/data/seventy-two-species-four-forms-each.js";
 import { LURES } from "../game/src/data/forty-eight-lures-cast-the-silhouette.js";
 import { SPOTS } from "../game/src/data/twenty-four-spots-cut-the-shadow.js";
+import { bandAt, crossingHour } from "../game/src/shadow/tip-crosses-depth-band.js";
+import { strikeWindowMs } from "../game/src/bite/strike-window-by-species.js";
+import { crowdPrice } from "../game/src/shop/market-crowd-by-hour.js";
+import { spotAllowance } from "../game/src/map/spot-shadow-allowance.js";
+import { liftedShadow } from "../game/src/cast/lure-height-lifts-shadow.js";
+import { leapArc } from "../game/src/feel/fish-turns-in-air.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -20,7 +26,14 @@ check("cover plan deep at 16:00", plan.tip >= 25);
 check("map depth lines printed", mapDepthLines(STATE, plan).length === 3);
 check("log depth lines printed", logDepthLines(STATE, plan).length === 2);
 check("codex depth lines printed", codexDepthLines(STATE, plan).length === 2);
-check("cover feel systems compute", coverFeelLines(STATE, plan).length === 22);
+check("cover feel systems compute", coverFeelLines(STATE, plan).length === 28);
+check("tip band legend deep", bandAt(plan.tip).name === "LEGEND DEEP");
+check("deep crossing hour known", crossingHour(STATE.lure.cast, 25) === 15);
+check("deep strike window faster", strikeWindowMs(plan.fish) < 1000);
+check("sunset crowd pays more", crowdPrice(100, 18) > crowdPrice(100, 16));
+check("pier lends shadow", spotAllowance(SPOTS[23]).delta > 0);
+check("rod height lifts shadow", liftedShadow(plan.shadow) > plan.shadow);
+check("heavy fish leaps lower", leapArc(11.7).height < leapArc(1).height);
 check("day gold synced", STATE.gold ===
   STATE.log.reduce((s, c) => s + c.gold, 0));
 check("caught counted", STATE.caught === STATE.log.length);
