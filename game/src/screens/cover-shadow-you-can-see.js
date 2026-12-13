@@ -1,4 +1,4 @@
-// Cover: one mechanic, one PLAN.
+// Cover: hands on rod, reel under the grip.
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { planCast, planLine } from "../cast/cast-plus-shadow-equals-tip.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
@@ -33,6 +33,11 @@ export function coverScreen() {
     <path d="M212 346 Q330 338 418 272 Q468 234 496 252" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
     <circle cx="322" cy="326" r="7" fill="none" stroke="#241436" stroke-width="3"/>
     <circle cx="418" cy="272" r="6" fill="none" stroke="#241436" stroke-width="3"/>
+    <path d="M196 348 L228 346" stroke="#3a2a1e" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="238" cy="362" r="13" fill="#ffd166" stroke="#241436" stroke-width="4"/>
+    <circle cx="238" cy="362" r="5" fill="#241436"/><path d="M238 362 l14 12" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="219" cy="348" r="11" fill="#f0bd8f" stroke="#241436" stroke-width="4"/>
+    <circle cx="255" cy="343" r="12" fill="#ffd9b3" stroke="#241436" stroke-width="4"/>
     ${tautLineSVG(496, 252, 560, 486, 40)}
     ${tautLineSVG(560, 486, hook.x, hook.y, rod.tension)}
     <g transform="rotate(24 560 486)"><path d="M528 486 L560 472 L594 486 L560 500 Z" fill="#e63946" stroke="#241436" stroke-width="4"/>

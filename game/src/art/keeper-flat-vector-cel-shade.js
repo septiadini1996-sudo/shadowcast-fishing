@@ -1,7 +1,4 @@
-// Mira the shadow keeper, drawn to Cio's recipe: one big iconic
-// silhouette, saturated flat colour, firm dark contour, two-level
-// cel shade, theme detail only where it tells the story — scarf,
-// creel with a fish tail, hand on the rod, boots on the dock.
+// Mira: flat cel shade, both hands gripping the rod.
 import { keeperBraidSVG } from "./keeper-braid-and-hat-band.js";
 import { keeperCreelSVG } from "./keeper-creel-weave-and-catch.js";
 import { keeperScarfSVG } from "./keeper-scarf-fringe-in-wind.js";
@@ -31,10 +28,10 @@ export function keeperSVG(x = 120, y = 300, s = 1, caught = 3) {
   <path d="M6 -46 Q16 -50 24 -45" fill="none" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
   <path d="M8 -9 Q20 -3 29 -11" fill="none" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
   <circle cx="27" cy="-17" r="7" fill="#f2a0a0" opacity=".85"/>
-  <path class="ink" fill="#f7a54b" d="M36 30 Q74 28 96 2 L112 12 Q92 46 46 58 Z"/>
-  <path class="ink" fill="#e08a3a" d="M38 56 Q58 66 54 84 L38 92 Q28 72 30 60 Z"/>
-  <circle class="ink" cx="104" cy="10" r="10" fill="#ffd9b3"/>
-  <circle class="ink" cx="48" cy="88" r="9" fill="#f0bd8f"/>
+  <path class="ink" fill="#f7a54b" d="M34 26 Q66 22 88 34 L84 50 Q58 46 38 52 Z"/>
+  <path class="ink" fill="#e08a3a" d="M36 54 Q46 52 52 42 L64 50 Q56 66 40 70 Z"/>
+  <circle class="ink" cx="88" cy="42" r="10" fill="#ffd9b3"/>
+  <circle class="ink" cx="56" cy="46" r="9" fill="#f0bd8f"/>
   <path class="ink" fill="#8a5a2b" d="M-48 44 L-78 96 L-52 110 L-28 62 Z"/>
   ${keeperCreelSVG(caught)}
   ${keeperBootsSVG()}
