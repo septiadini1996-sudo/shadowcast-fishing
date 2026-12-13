@@ -1,11 +1,11 @@
-.panel{background:linear-gradient(180deg,#fff7e6,#ffe9c4 62%,#ffd9a0);box-shadow:0 10px 0 rgba(20,10,40,.35),inset 0 0 0 4px #fff}
+.panel{background:linear-gradient(#fff7e6,#ffe9c4 62%,#ffd9a0);box-shadow:0 10px 0 #140a2859,inset 0 0 0 4px #fff}
 .panel h1{font-size:32px;text-shadow:2px 2px 0 #ffd166}
-.row{background:linear-gradient(180deg,#fff,#fff1d6);box-shadow:0 3px 0 rgba(36,20,54,.35);padding:5px 14px}
+.row{background:linear-gradient(#fff,#fff1d6);box-shadow:0 3px 0 #24143659;padding:5px 14px}
 .row .gold{font-size:19px}
-.tab{box-shadow:0 3px 0 rgba(20,10,40,.4)}
+.tab{box-shadow:0 3px 0 #140a2866}
 .depth-lines .dl{font-size:13px;padding:5px 12px;border-radius:10px}
-.map-lake{filter:drop-shadow(0 6px 0 rgba(20,10,40,.3))}
-.log-scale{filter:drop-shadow(0 5px 0 rgba(20,10,40,.28))}
+.map-lake{filter:drop-shadow(0 6px 0 #140a284d)}
+.log-scale{filter:drop-shadow(0 5px 0 #140a2847)}
 .legend-bands{display:flex;gap:8px;margin-top:8px}
 .legend-bands span{flex:1;text-align:center;border:3px solid #241436;border-radius:999px;padding:4px 0;font-weight:900;font-size:14px;color:#241436}
 .legend-bands .safe{background:#7fd1c0}
@@ -21,4 +21,4 @@
 .map-panel .legend-bands{margin-top:5px}
 .map-panel .legend-bands span{padding:2px 0}
 .map-panel .depth-lines,.log-panel .depth-lines{margin-top:6px;gap:4px}
-.codex-panel .depth-lines .dl,.map-panel .depth-lines .dl,.log-panel .depth-lines .dl{padding:3px 10px}
+.codex-panel .dl,.map-panel .dl,.log-panel .dl{padding:3px 10px}

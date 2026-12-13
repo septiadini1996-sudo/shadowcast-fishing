@@ -21,6 +21,8 @@ import { hookTiming, reactionGrade } from "./bite/hook-set-on-second-ring.js";
 import { hookWindow, mashPenalty } from "./bite/hook-window-not-mashing.js";
 import { fightTime } from "./bite/fish-weight-bends-the-fight.js";
 import { RODS, LINES, gearBonus } from "./cast/gear-changes-the-cast.js";
+import { newFight, reelOnce, easeLine, fightLine, junkCatch }
+  from "./bite/stamina-by-rarity-reeling.js";
 const stage = document.getElementById("stage");
 const screens = { cover: coverScreen, map: mapScreen, log: logScreen, codex: codexScreen };
 let current = new URLSearchParams(location.search).get("shot") || "cover";
@@ -48,13 +50,15 @@ function resolveCast(ok, why) {
     STATE.msg = `${c.fish.name.toUpperCase()} ${form.toUpperCase()} LANDS · ${c.kg}kg · +${c.gold} GOLD · ${fightTime(c.kg).text}`;
     hourPasses(); current = "log";
   } else {
-    cue("miss"); STATE.msg = why + (STATE.castsLeft ? " Cast again." : " Day done.");
+    cue("miss"); const junk = junkCatch(STATE.seed + STATE.caught);
+    STATE.msg = why + " " + junk.line + (STATE.castsLeft ? " Cast again." : " Day done.");
     hourPasses(); current = "cover";
   }
   render();
 }
 function startCast() {
   if (STATE.phase === "bite") return say("Line out — read the rings.");
+  if (STATE.phase === "reel") return say("Fish on — reel it in first.");
   if (STATE.hour >= 18) return say("Sunset — shadow gone, day done.", "log");
   if (STATE.castsLeft <= 0) return say("No casts left — day done.", "log");
   STATE.pending = planCast(STATE.lure, STATE.hour);
@@ -75,7 +79,17 @@ function startCast() {
     if (current === "cover" && STATE.msg !== shown) { shown = STATE.msg; render(); }
   }, 90);
 }
+function reel() {
+  const fish = STATE.pending.fish, out = reelOnce(STATE.fight, fish);
+  cue(out === "landed" ? "catch" : "hook");
+  if (out === "landed") { STATE.fight = null; resolveCast(true); }
+  else if (out === "snapped") { STATE.fight = null;
+    resolveCast(false, `TENSION 100% — line snapped, ${fish.name} gone.`); }
+  else say(`HOOKED ${fish.name.toUpperCase()} · ${fightLine(STATE.fight, fish)}`
+    + " · REEL, or WAIT to ease tension.");
+}
 function hook() {
+  if (STATE.phase === "reel") return reel();
   if (STATE.phase !== "bite")
     return say(`Nothing on the line — cast first. ${mashPenalty}`);
   const fish = STATE.pending.fish, t = Date.now() - biteAt;
@@ -84,10 +98,12 @@ function hook() {
   const ringNow = t < strikeAt ? fish.ring - 1 : fish.ring;
   if (t < strikeAt) resolveCast(false, `Too early — that ring was only ${firstRing.meaning}.`);
   else if (shouldHook(ringNow, fish.ring) && t <= strikeAt + windowMs) {
-    cue("hook");
+    cue("hook"); clearInterval(biteTimer); biteTimer = null;
     const grade = reactionGrade(t - strikeAt);
     const timing = hookTiming(ringNow, windowMs, t - strikeAt, fish.ring);
-    resolveCast(true); STATE.msg = `${grade} · ${timing.text} · ` + STATE.msg; render();
+    STATE.phase = "reel"; STATE.fight = newFight(fish);
+    say(`${grade} · ${timing.text} · HOOKED ${fish.name.toUpperCase()} · `
+      + `${fightLine(STATE.fight, fish)} · REEL, or WAIT to ease tension.`);
   } else resolveCast(false, `${thirdRing.tell} ${goneLine(fish.name)}`);
 }
 const sunset = (what) => STATE.hour >= 18
@@ -187,6 +203,8 @@ function act(a) {
   else if (a === "cast") startCast();
   else if (a === "hook") hook();
   else if (a === "wait") {
+    if (STATE.phase === "reel") { easeLine(STATE.fight, STATE.pending.fish);
+      return say(`Eased the line · ${fightLine(STATE.fight, STATE.pending.fish)}`); }
     if (STATE.hour >= 18) STATE.msg = "Sunset — no light to wait for.";
     else { cue("wait"); hourPasses();
       STATE.msg = `Waited — ${STATE.hour}:00, ${STATE.weather.sky.toLowerCase()}, shadow ${planCast(STATE.lure, STATE.hour).shadow}m.`; }

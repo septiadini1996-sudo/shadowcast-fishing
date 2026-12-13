@@ -42,7 +42,7 @@ function grid(tab) {
 export function codexScreen() {
   const tab = STATE.codexTab, plan = planCast(STATE.lure, STATE.hour);
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
-    <span class="chip">CODEX</span><span class="chip">★ RARE = HARDER, BONUS GOLD</span><span class="chip">RARITY ★${rarityCounts(SPECIES)[0]} → ★★★★★${rarityCounts(SPECIES)[4]}</span>${soundButton(STATE.sound)}</div>
+    <span class="chip">CODEX</span><span class="chip">★☆ RARE = STAMINA FIGHT</span><span class="chip">★☆☆☆☆${rarityCounts(SPECIES)[0]} → ★★★★★★${rarityCounts(SPECIES)[5]} MYTHIC</span>${soundButton(STATE.sound)}</div>
   <div class="panel codex-panel"><h1>CODEX · <b>${formCounts().text}</b> · ${pageLine((STATE.codexPage || 0) + 1)}</h1>
     <div class="tabs">${TABS.map(([id, label]) =>
       `<button class="tab${id === tab ? "" : " off"}" data-act="tab:${id}">${label}</button>`).join("")}</div>

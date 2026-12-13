@@ -31,8 +31,10 @@ import { priceAtHour } from "../game/src/shop/shop-prices-by-hour.js";
 import { spotValue } from "../game/src/decision/spot-steals-shadow-price.js";
 import { coverScreen } from "../game/src/screens/cover-shadow-you-can-see.js";
 import { hookWindow } from "../game/src/bite/hook-window-not-mashing.js";
-import { rarityStars, rarityBonusMult, rarityCounts }
+import { rarityStars, rarityBonusMult, rarityCounts, starLabel }
   from "../game/src/data/rare-fish-harder-bonus.js";
+import { staminaOf, newFight, reelOnce, easeLine, junkCatch }
+  from "../game/src/bite/stamina-by-rarity-reeling.js";
 import { BAITS, baitForFish, baitMatches }
   from "../game/src/shop/bait-for-this-fish.js";
 import { logScreen } from "../game/src/screens/log-shop-day-worth.js";
@@ -52,7 +54,7 @@ check("cover plan deep at 16:00", plan.tip >= 25);
 check("map depth lines printed", mapDepthLines(STATE, plan).length === 3);
 check("log depth lines printed", logDepthLines(STATE, plan).length === 3);
 check("codex depth lines printed", codexDepthLines(STATE, plan).length === 2);
-check("cover feel systems compute", coverFeelLines(STATE, plan).length === 36);
+check("cover feel systems compute", coverFeelLines(STATE, plan).length === 33);
 check("tip band legend deep", bandAt(plan.tip).name === "LEGEND DEEP");
 check("deep crossing hour known", crossingHour(STATE.lure.cast, 25) === 15);
 check("deep strike window faster", strikeWindowMs(plan.fish) < 1000);
@@ -92,13 +94,34 @@ check("hook window matches cover", hookWindow(plan.fish).widthMs ===
 const cover = coverScreen();
 check("cover ring2 strike, no rival best move",
   cover.includes("RING 2 STRIKE") && !cover.includes("BEST MOVE"));
-check("rare stars harder, bonus pays",
-  rarityStars(plan.fish) === 5
-  && strikeWindowMs(plan.fish) === 420
-  && rarityBonusMult(plan.fish) === 1.5
-  && rarityCounts(SPECIES).reduce((a, b) => a + b, 0) === 72);
-check("no zone words in the water", !cover.split("</svg>")[0].includes("SAFE 0") &&
-  cover.includes("SAFE 0–15m"));
+check("mythic six stars harder, bonus pays",
+  rarityStars(plan.fish) === 6 && starLabel(plan.fish) === "★★★★★★"
+  && strikeWindowMs(plan.fish) === 340
+  && rarityBonusMult(plan.fish) === 1.75
+  && rarityCounts(SPECIES).reduce((a, b) => a + b, 0) === 72
+  && rarityCounts(SPECIES)[5] === 1);
+check("filled and empty stars read at a glance",
+  starLabel({ gold: 40 }) === "★★☆☆☆"
+  && starLabel({ gold: 8 }) === "★☆☆☆☆"
+  && starLabel({ gold: 180 }) === "★★★★★");
+check("stamina grows with rarity, reel vs tension",
+  staminaOf({ gold: 8 }) < staminaOf({ gold: 90 })
+  && staminaOf(plan.fish) === 111
+  && cover.includes("REELING") && cover.includes("TENSION")
+  && cover.includes("STAMINA 111/111"));
+check("mythic fight lands with easing, snaps without",
+  (() => { const f = newFight(plan.fish);
+    reelOnce(f, plan.fish); reelOnce(f, plan.fish);
+    easeLine(f, plan.fish); reelOnce(f, plan.fish);
+    return reelOnce(f, plan.fish) === "landed"; })()
+  && (() => { const f = newFight(plan.fish);
+    reelOnce(f, plan.fish); reelOnce(f, plan.fish);
+    return reelOnce(f, plan.fish) === "snapped"; })());
+check("bad cast hooks sandal or weed",
+  junkCatch(1).name === "OLD SANDAL" && junkCatch(2).name === "LAKE WEED"
+  && junkCatch(1).line.includes("+0 GOLD"));
+check("no zone words in the water", !cover.split("</svg>")[0].includes("SAFE 0")
+  && cover.includes("STAMINA 111/111"));
 check("best move aligns with cover", fourMoves(STATE).best.name === "CAST NOW"
   && fourMoves(STATE).best.fish.name === plan.fish.name);
 check("swap EV net of lure price", fourMoves(STATE).moves[3].cost.includes("-40g"));

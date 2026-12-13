@@ -20,12 +20,16 @@ import { ringRadii } from "../feel/water-rings-expand-from-tip.js";
 import { countedLine } from "../feel/damage-pop-gold-counted.js";
 import { plankBend } from "../feel/dock-planks-creak-under-keeper.js";
 import { preview } from "../plan/turn-plan-preview.js";
+import { fightLine, newFight } from "../bite/stamina-by-rarity-reeling.js";
+import { rarityStars } from "../data/rare-fish-harder-bonus.js";
 export function coverScreen() {
   const pv = preview(STATE.lure, STATE.hour), p = pv.now;
   const f = forecast(STATE.lure, STATE.hour), bite = bitePattern(p.fish);
   const arc = leapArc(p.fish.kg), rod = rodBend(p.fish);
   const hook = hookPoint(812, 440, 1.2, arc.turn);
-  const rodPath = "M212 346 Q330 338 418 272 Q468 234 496 252";
+  const rodPath = "M210 348 C302 342 402 248 498 264";
+  const fight = STATE.fight || newFight(p.fish);
+  const mythic = rarityStars(p.fish) === 6;
   return `
   <svg class="scene" viewBox="0 0 1024 640">${lakeSVG()}${depthZonesSVG()}
     <path d="M196 322 L560 486" stroke="rgba(255,209,102,.65)" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
@@ -35,13 +39,13 @@ export function coverScreen() {
     <path d="M56 550 Q148 ${550 + plankBend(p.fish.kg).mm} 244 550" fill="none" stroke="rgba(36,20,54,.55)" stroke-width="5" stroke-linecap="round"/>
     <path d="${rodPath}" fill="none" stroke="#241436" stroke-width="11" stroke-linecap="round"/>
     <path d="${rodPath}" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
-    <g fill="none" stroke="#241436" stroke-width="3"><circle cx="322" cy="326" r="7"/><circle cx="418" cy="272" r="6"/></g>
+    <g fill="none" stroke="#241436" stroke-width="3"><circle cx="330" cy="322" r="7"/><circle cx="432" cy="268" r="6"/><circle cx="498" cy="264" r="5"/></g>
     <path d="M196 348 L228 346" stroke="#3a2a1e" stroke-width="13" stroke-linecap="round"/>
     <circle cx="238" cy="362" r="13" fill="#ffd166" stroke="#241436" stroke-width="4"/>
     <circle cx="238" cy="362" r="5" fill="#241436"/><path d="M238 362 l14 12" stroke="#241436" stroke-width="4" stroke-linecap="round"/>
     <circle cx="219" cy="348" r="11" fill="#f0bd8f" stroke="#241436" stroke-width="4"/>
     <circle cx="255" cy="343" r="12" fill="#ffd9b3" stroke="#241436" stroke-width="4"/>
-    ${tautLineSVG(496, 252, 560, 486, 40)}${tautLineSVG(560, 486, hook.x, hook.y, rod.tension)}
+    ${tautLineSVG(498, 264, 560, 486, 40)}${tautLineSVG(560, 486, hook.x, hook.y, rod.tension)}
     <g transform="rotate(24 560 486)"><path d="M528 486 L560 472 L594 486 L560 500Z" fill="#e63946" stroke="#241436" stroke-width="4"/>
     <path d="M540 486 h42 M560 472 v28" stroke="#ffd166" stroke-width="4"/>
     <circle cx="560" cy="486" r="5" fill="#fff7e6" stroke="#241436" stroke-width="3"/></g>
@@ -58,11 +62,11 @@ export function coverScreen() {
     <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span>${soundButton(STATE.sound)}</div>
   <div class="plan"><div class="big">PLAN: ${pv.line.replace("RISES", "<b>RISES</b>")}</div>
     <div class="sub">${STATE.msg || `RING ${p.fish.ring} STRIKE · ${coverStars(p.fish)} · ${baitLine(STATE.bait, p.fish)} · hook ${strikeWindowMs(p.fish, STATE.bait)}ms · WAIT +${pv.waitGain}m`}</div></div>
-  <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>
+  <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}${mythic ? `<span class="chip fight">${fightLine(fight, p.fish)}</span>` : `<span class="chip zones">${zoneLegendLine}</span>`}</div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>
-    <button class="btn alt" data-act="wait">WAIT 1H</button>
-    <button class="btn warn" data-act="hook">${bite.tell}</button>
+    <button class="btn alt" data-act="wait">${STATE.phase === "reel" ? "EASE LINE" : "WAIT 1H"}</button>
+    <button class="btn warn" data-act="hook">${STATE.phase === "reel" ? "REEL IN" : bite.tell}</button>
     <button class="btn alt" data-act="swap">SWAP ${bestSwap(STATE, STATE.hour).kind.toUpperCase()}</button>
     <span class="foot">${catalogueLine}</span></div>`;
 }
