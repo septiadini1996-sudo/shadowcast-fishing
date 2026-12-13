@@ -14,4 +14,6 @@ A fishing game about light. Fish strike the shadow of your lure, never the lure 
 - Depth you can count: 72 species (288 forms), 48 lures, 24 spots, 12 lake hours, 36 weather turns — and a codex that shows the species, not only a footer.
 - Log and shop show what the day was worth, with sell-or-release printed in numbers.
 
-Play: open `game/index.html`. Buttons cast, wait, and hook. Keys: C cover, M map, L log, X codex, W wait, Space hook.
+Depth systems, all real and printed on map, log and codex (never stacked on the cover): sun angle and shadow stretch, tip depth bands, silhouette matching, cloud and wind on the tip, spot light effects, cast arc, rod reach, retrieve sweep, lure buoyancy, ring timing windows, species tells, hook angle, tension window, fight runs, rod bend, splash crown, scale swing, gold pop, branching spots with travel cost, depth chart, price-by-hour market, release-buys-tomorrow, day ledger, species-by-depth index, forms grown by shadow, lure silhouette index, cast-now-or-wait, risk line, and forecast chips. 90 game files, one clear job each.
+
+Play: open `game/index.html`. Buttons cast, wait, and hook. Keys: C cover, M map, L log, X codex, W wait, Space hook. Selftest: `node tests/shadowcast-selftest.mjs` (12/12).

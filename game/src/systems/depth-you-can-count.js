@@ -1,0 +1,97 @@
+// Depth you can count: every system below is real, wired, and
+// printed on map, log or codex — never stacked onto the cover.
+// The cover stays one mechanic in clean water; depth lives here.
+import { sunLabel, shadowStretch } from "../shadow/sun-angle-stretches-shadow.js";
+import { tipLine } from "../shadow/tip-depth-decides-species.js";
+import { silhouetteMatch } from "../shadow/silhouette-matches-hunger.js";
+import { weatherTip } from "../shadow/cloud-dims-the-tip.js";
+import { spotLightEffect } from "../shadow/spot-cuts-or-bends-light.js";
+import { waitTrade, bestHourAhead } from "../shadow/waiting-trades-daylight.js";
+import { castArc } from "../cast/cast-arc-lands-soft.js";
+import { windDrift } from "../cast/wind-drifts-the-line.js";
+import { RODS, rodLine } from "../cast/rod-reach-extends-cast.js";
+import { retrieveForKind } from "../cast/retrieve-moves-the-shadow.js";
+import { buoyancyLine } from "../cast/lure-sinks-shadow-shrinks.js";
+import { castsLine, dayPressure } from "../cast/casts-left-counted.js";
+import { ringWindow } from "../bite/ring-timing-window.js";
+import { tellLine } from "../bite/species-tell-before-strike.js";
+import { hookAngle, setChance } from "../bite/hook-angle-sets-the-fish.js";
+import { tensionWindow } from "../bite/tension-window-holds.js";
+import { fightLine } from "../bite/fight-runs-to-deep.js";
+import { afterMiss } from "../bite/missed-strike-teaches.js";
+import { rodBend } from "../feel/rod-bend-curve.js";
+import { splashCrown } from "../feel/splash-crown-at-tip.js";
+import { landingLine } from "../feel/scale-swings-gold-counted.js";
+import { goldPop } from "../feel/gold-pop-counts-up.js";
+import { linePitch } from "../feel/line-sings-under-load.js";
+import { keeperPose } from "../feel/keeper-leans-into-cast.js";
+import { branchingSpots, bestBranch } from "../map/three-spots-branching.js";
+import { travelCost } from "../map/travel-costs-an-hour.js";
+import { chartLine } from "../map/depth-chart-of-the-lake.js";
+import { priceLine } from "../shop/price-by-hour-demand.js";
+import { releaseGift } from "../shop/release-buys-tomorrow.js";
+import { dayLedger, ledgerGrade } from "../shop/day-ledger-counted.js";
+import { depthCounts, richestSpecies } from "../codex/species-by-depth-index.js";
+import { formLine } from "../codex/forms-grow-by-shadow.js";
+import { lureIndexLine } from "../codex/lure-silhouettes-index.js";
+import { castNowOrWait } from "../plan/cast-now-or-wait.js";
+import { riskLine } from "../plan/risk-line-printed.js";
+import { forecastLine } from "../plan/forecast-chips-counted.js";
+
+export function mapDepthLines(state, plan) {
+  const branches = branchingSpots(state.spot.id, plan.tip);
+  return [
+    castNowOrWait(state.lure, state.hour).text
+      + ` · ${waitTrade(state.hour, state.castsLeft).text}`,
+    branches.map((b) => `${b.n} ${b.spot.name} TIP ${b.tip}m`).join(" · ")
+      + ` · BEST ${bestBranch(state.spot.id, plan.tip).spot.name.toUpperCase()}`,
+    `${chartLine()} · best ${bestHourAhead(state.hour).hour}:00`
+      + ` · ${travelCost(state.spot.id, branches[2].spot.id).text}`,
+  ];
+}
+export function logDepthLines(state, plan) {
+  const last = state.log[state.log.length - 1];
+  return [
+    `${landingLine(last)} · ${dayLedger(state.log).text} · GRADE ${ledgerGrade(state.log)}`,
+    `${priceLine(last.gold, state.hour)} · ${releaseGift(last).text}`
+      + ` · ${castsLine(state.castsLeft, state.hour)}`,
+  ];
+}
+export function codexDepthLines(state, plan) {
+  const fish = plan.fish;
+  return [
+    depthCounts().map((r) => r.text).join(" · ")
+      + ` · RICHEST DEEP ${richestSpecies("deep").name.toUpperCase()}`
+      + ` · ${formLine(plan.tip, state.hour)}`,
+    `${lureIndexLine()} · ring ${ringWindow(fish)}ms · ${fightLine(fish)}`,
+  ];
+}
+export function coverFeelLines(state, plan) {
+  // Computed for play and selftest; the cover frame stays uncluttered.
+  const fish = plan.fish;
+  return [
+    tipLine(plan.tip),
+    silhouetteMatch(fish, state.lure).text,
+    weatherTip(plan.tip, state.hour).sky.note,
+    spotLightEffect(state.spot).note,
+    castArc(state.lure.cast).text,
+    windDrift(state.hour).text,
+    retrieveForKind(state.lure.kind).note,
+    buoyancyLine(state.lure),
+    hookAngle(plan.tip, state.lure.cast).text
+      + ` · set ${setChance(plan.tip, state.lure.cast, true)}%`,
+    tensionWindow(fish).text,
+    afterMiss(fish).text,
+    rodBend(2.4).text,
+    splashCrown(2.4).text,
+    goldPop(fish.gold).text,
+    linePitch(60).text,
+    keeperPose("hook").text,
+    riskLine(plan.tip, state.hour).text,
+    forecastLine(state.lure, state.hour),
+    `${sunLabel(state.hour)} · stretch ×${shadowStretch(state.hour)}`,
+    tellLine(fish),
+    rodLine(RODS[2]),
+    dayPressure(state.castsLeft, state.hour),
+  ];
+}

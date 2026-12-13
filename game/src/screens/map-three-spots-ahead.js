@@ -3,6 +3,8 @@
 import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { forecast } from "../forecast/three-hour-shadow-forecast.js";
+import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
+import { mapDepthLines } from "../systems/depth-you-can-count.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
   const ahead = [SPOTS[1], SPOTS[5], SPOTS[23]];
@@ -16,7 +18,7 @@ export function mapScreen() {
       <div class="row"><span class="grow">YOU · ${STATE.spot.name} — ${STATE.spot.note}</span><span>TIP ${f[0].tip}m</span></div>
       ${ahead.map((s, i) => `<div class="row"><span class="grow">${i + 1} · ${s.name} — ${s.note}</span><span>${s.depth.toUpperCase()} WATER</span></div>`).join("")}
     </div>
-    <svg viewBox="0 0 900 170" style="width:100%;height:160px;margin-top:8px">
+    <svg viewBox="0 0 900 170" style="width:100%;height:92px;margin-top:6px">
       <path d="M60 150 Q450 -60 840 150" fill="none" stroke="#e86a4e" stroke-width="6" stroke-dasharray="14 10"/>
       <circle cx="620" cy="52" r="34" fill="#ffd166" stroke="#241436" stroke-width="4"/>
       <text x="620" y="20" text-anchor="middle" font-size="19" font-weight="900" fill="#241436">16:00 SUN</text>
@@ -25,7 +27,7 @@ export function mapScreen() {
       <text x="120" y="132" text-anchor="middle" font-size="17" font-weight="900" fill="#241436">YOU</text>
       <text x="810" y="132" text-anchor="middle" font-size="17" font-weight="900" fill="#241436">PIER</text>
     </svg>
-    <p class="note">Move for a longer shadow, or stay and let sunset do the casting. 24 spots, each one cuts the light differently.</p>
+    <div class="depth-lines">${mapDepthLines(STATE, planCast(STATE.lure, STATE.hour)).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
     <span class="foot">${catalogueLine}</span></div>`;

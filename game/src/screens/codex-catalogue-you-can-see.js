@@ -5,6 +5,9 @@ import { LURES } from "../data/forty-eight-lures-cast-the-silhouette.js";
 import { SPOTS } from "../data/twenty-four-spots-cut-the-shadow.js";
 import { catalogueLine } from "../data/one-run-one-day-counted.js";
 import { fishSVG } from "../art/fish-look-like-their-species.js";
+import { STATE } from "../data/one-run-one-day-counted.js";
+import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
+import { codexDepthLines } from "../systems/depth-you-can-count.js";
 export function codexScreen() {
   const shown = SPECIES.slice(0, 18);
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
@@ -16,10 +19,10 @@ export function codexScreen() {
       <span class="tab off">WEATHER 36</span><span class="tab off">FORMS ${FORMS.join("/")}</span>
     </div>
     <div class="grid">${shown.map((s) => `
-      <div class="card"><svg viewBox="-120 -60 240 120" style="width:100%;height:52px">${fishSVG(s, 0, 0, 0.9)}</svg>
+      <div class="card"><svg viewBox="-120 -60 240 120" style="width:100%;height:38px">${fishSVG(s, 0, 0, 0.9)}</svg>
       <div class="nm">${s.name}</div><div class="mt">${s.silhouette} shadow · ${s.depth} · ${s.gold}g</div></div>`).join("")}
     </div>
-    <p class="note">SHOWING 18 OF 72 · every species hunts one silhouette at one depth — tie the lure, wait for the sun.</p>
+    <div class="depth-lines">${codexDepthLines(STATE, planCast(STATE.lure, STATE.hour)).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
     <span class="foot">${catalogueLine}</span></div>`;
