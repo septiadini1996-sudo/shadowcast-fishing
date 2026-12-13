@@ -4,9 +4,9 @@
 export function shadowSVG(lureX, lureY, tipX, tipY) {
   const mx = (lureX + tipX) / 2, my = (lureY + tipY) / 2;
   return `<g>
-  <path d="M${lureX} ${lureY - 7} Q${mx} ${my - 16} ${tipX} ${tipY - 4} Q${mx} ${my + 18} ${lureX} ${lureY + 9} Z" fill="rgba(24,12,48,.5)"/>
-  <path d="M${lureX} ${lureY} L${tipX} ${tipY}" stroke="rgba(24,12,48,.8)" stroke-width="11" stroke-linecap="round"/>
-  <path d="M${tipX - 46} ${tipY} L${tipX + 34} ${tipY - 3} L${tipX + 48} ${tipY + 2} L${tipX - 30} ${tipY + 7} Z" fill="rgba(24,12,48,.65)"/>
+  <path d="M${lureX} ${lureY - 5} Q${mx} ${my - 13} ${tipX} ${tipY - 3} Q${mx} ${my + 15} ${lureX} ${lureY + 7} Z" fill="rgba(24,12,48,.38)"/>
+  <path d="M${lureX} ${lureY} Q${mx} ${my + 2} ${tipX} ${tipY}" stroke="rgba(24,12,48,.45)" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M${tipX - 46} ${tipY} L${tipX + 34} ${tipY - 3} L${tipX + 48} ${tipY + 2} L${tipX - 30} ${tipY + 7} Z" fill="rgba(24,12,48,.5)"/>
   <ellipse cx="${tipX}" cy="${tipY}" rx="56" ry="15" fill="none" stroke="#ffd166" stroke-width="5"/>
   <ellipse cx="${tipX}" cy="${tipY}" rx="90" ry="23" fill="none" stroke="rgba(255,247,230,.78)" stroke-width="4"/>
   <ellipse cx="${tipX}" cy="${tipY}" rx="126" ry="31" fill="none" stroke="rgba(255,247,230,.42)" stroke-width="3"/>

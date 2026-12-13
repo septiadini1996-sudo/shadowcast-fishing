@@ -6,7 +6,7 @@ import { WEATHER } from "./thirty-six-weather-turns-bend-light.js";
 import { landCatch, dayWorth } from "../feel/catch-lands-with-weight.js";
 export const STATE = {
   hour: 16, lure: LURES.find((l) => l.name === "Ember Dart"), spot: SPOTS[0],
-  caught: 3, gold: 148, purse: 228, castsLeft: 2, seed: 0,
+  caught: 3, gold: 0, purse: 40, castsLeft: 2, seed: 0,
   weather: WEATHER[7], gearCast: 0, rod: false, line: false,
   owned: ["dart"], phase: "ready", msg: "", codexTab: "species",
   tomorrowBonus: 0,

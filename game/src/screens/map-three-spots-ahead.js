@@ -13,7 +13,9 @@ import { sunArcSVG } from "../map/sun-path-arc-over-lake.js";
 import { DEPTH_BANDS } from "../map/depth-legend-reads-at-glance.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
-  const ahead = [SPOTS[1], SPOTS[5], SPOTS[23]];
+  const off = ((STATE.hour - 16 + STATE.seed) * 3) % SPOTS.length;
+  const ahead = [1, 5, 23].map((i) => SPOTS[(i + off) % SPOTS.length])
+    .filter((s) => s.id !== STATE.spot.id);
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">LAKE MAP · ${STATE.hour}:00</span>
     <span class="chip">CAUGHT <b>${STATE.caught}</b></span>

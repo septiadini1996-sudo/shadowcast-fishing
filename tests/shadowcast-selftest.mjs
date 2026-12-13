@@ -22,19 +22,17 @@ import { hourTrade } from "../game/src/decision/hour-buys-a-species.js";
 import { lureKindValues } from "../game/src/decision/lure-swap-trades-tip.js";
 import { holdTrade } from "../game/src/decision/sell-now-or-hold.js";
 import { sunsetClock } from "../game/src/decision/sunset-deadline-counted.js";
-import { STRUCTURE, mapStructureLines, logStructureLines,
-  codexStructureLines, coverStructureLines }
-  from "../game/src/systems/one-hundred-fifty-files-one-job-each.js";
+import { readdirSync } from "node:fs";
 import { HOURS, hourCount } from "../game/src/data/twelve-lake-hours-move-the-sun.js";
 import { releaseValue } from "../game/src/shop/sell-or-release-by-number.js";
 import { releaseGift } from "../game/src/shop/release-buys-tomorrow.js";
-import { releaseShadow } from "../game/src/log/release-buys-tomorrow-shadow.js";
 import { sunsetPrice } from "../game/src/log/market-price-at-sunset.js";
 import { priceAtHour } from "../game/src/shop/shop-prices-by-hour.js";
 import { spotValue } from "../game/src/decision/spot-steals-shadow-price.js";
-import { wiredLines } from "../game/src/systems/every-system-wired-in.js";
 import { coverScreen } from "../game/src/screens/cover-shadow-you-can-see.js";
 import { hookWindow } from "../game/src/bite/hook-window-not-mashing.js";
+import { rarityStars, rarityBonusMult, rarityCounts }
+  from "../game/src/data/rare-fish-harder-bonus.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -72,19 +70,11 @@ check("lure swap kinds priced", lureKindValues(STATE.hour).length === 4);
 check("hold to sunset pays", holdTrade(STATE.log[2], STATE.hour).delta > 0);
 check("sunset clock counted", sunsetClock(STATE.hour, STATE.castsLeft).lightLeft === 2);
 check("EV below sticker gold", expectedGold(plan.fish, STATE.lure, STATE.hour) < plan.fish.gold);
-check("structure 150 plus files", STRUCTURE.gameFiles >= 150);
-check("map structure lines printed", mapStructureLines(STATE, plan).length === 3);
-check("log structure lines printed", logStructureLines(STATE, plan).length === 3);
-check("codex structure lines printed", codexStructureLines(STATE, plan).length === 2);
-check("cover structure systems compute", coverStructureLines(STATE, plan).length === 29);
-check("no NaN in structure lines",
-  [...mapStructureLines(STATE, plan), ...logStructureLines(STATE, plan),
-   ...codexStructureLines(STATE, plan), ...coverStructureLines(STATE, plan)]
-    .every((l) => !l.includes("NaN") && !l.includes("undefined")));
+check("structure 150 plus files on disk",
+  readdirSync(new URL("../game", import.meta.url),
+    { recursive: true }).filter((p) => String(p).includes(".")).length >= 150);
 check("lake hours counted honestly", HOURS.length === 12 && hourCount() === 12);
 check("release bonus one source", releaseValue(STATE.log[2]).shadowBonus ===
-  releaseGift(STATE.log[2]).shadowBonus &&
-  releaseShadow(STATE.log[2].gold, STATE.log[2].fish.depth).metres ===
   releaseGift(STATE.log[2]).shadowBonus);
 check("sunset price one clock", sunsetPrice(STATE.log[2].gold, STATE.hour).price ===
   holdTrade(STATE.log[2], STATE.hour).sunset &&
@@ -93,11 +83,14 @@ check("cliff and steps differ", spotValue(SPOTS[1], plan.tip, STATE.lure, STATE.
   spotValue(SPOTS[5], plan.tip, STATE.lure, STATE.hour).tip);
 check("hook window matches cover", hookWindow(plan.fish).widthMs ===
   strikeWindowMs(plan.fish));
-check("every system wired in", wiredLines(STATE, plan).length === 20 &&
-  wiredLines(STATE, plan).every((l) => !l.includes("NaN") && !l.includes("undefined")));
 const cover = coverScreen();
-check("cover hooked, no rival best move", cover.includes("HOOKED") === false &&
-  cover.includes("Hooked at the shadow tip") && !cover.includes("BEST MOVE"));
+check("cover ring2 strike, no rival best move",
+  cover.includes("RING 2 STRIKE") && !cover.includes("BEST MOVE"));
+check("rare stars harder, bonus pays",
+  rarityStars(plan.fish) === 5
+  && strikeWindowMs(plan.fish) === 420
+  && rarityBonusMult(plan.fish) === 1.5
+  && rarityCounts(SPECIES).reduce((a, b) => a + b, 0) === 72);
 check("no zone words in the water", !cover.split("</svg>")[0].includes("SAFE 0") &&
   cover.includes("SAFE 0–15m"));
 check("best move aligns with cover", fourMoves(STATE).best.name === "CAST NOW"

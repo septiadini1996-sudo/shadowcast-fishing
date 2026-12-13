@@ -14,6 +14,7 @@ import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 import { leapArc } from "../feel/fish-turns-in-air.js";
 import { nameplateSVG } from "../feel/keeper-nameplate-under-figure.js";
 import { splashCrownSVG } from "../feel/fish-splash-crown-at-landing.js";
+import { starLabel, rarityName } from "../data/rare-fish-harder-bonus.js";
 export function coverScreen() {
   const p = planCast(STATE.lure, STATE.hour);
   const f = forecast(STATE.lure, STATE.hour);
@@ -27,18 +28,20 @@ export function coverScreen() {
     <path d="M214 292 L560 472" stroke="rgba(255,209,102,.35)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>
     ${shadowSVG(560, 486, 812, 520)}
     ${dockSVG()}${keeperSVG(148, 292, 1.22, STATE.caught)}${nameplateSVG(148, 534)}
-    <path d="M212 346 Q340 276 496 252" fill="none" stroke="#241436" stroke-width="10" stroke-linecap="round"/>
-    <path d="M212 346 Q340 276 496 252" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="350" cy="292" r="7" fill="none" stroke="#241436" stroke-width="3"/>
-    <circle cx="428" cy="270" r="6" fill="none" stroke="#241436" stroke-width="3"/>
-    ${tautLineSVG(496, 252, hook.x, hook.y, rod.tension)}
-    <circle cx="560" cy="486" r="14" fill="#e63946" stroke="#241436" stroke-width="4"/>
-    <path d="M547 486 h26" stroke="#fff7e6" stroke-width="5"/>
+    <path d="M212 346 Q330 338 418 272 Q468 234 496 252" fill="none" stroke="#241436" stroke-width="11" stroke-linecap="round"/>
+    <path d="M212 346 Q330 338 418 272 Q468 234 496 252" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="322" cy="326" r="7" fill="none" stroke="#241436" stroke-width="3"/>
+    <circle cx="418" cy="272" r="6" fill="none" stroke="#241436" stroke-width="3"/>
+    ${tautLineSVG(496, 252, 560, 486, 40)}
+    ${tautLineSVG(560, 486, hook.x, hook.y, rod.tension)}
+    <g transform="rotate(24 560 486)"><ellipse cx="560" cy="486" rx="26" ry="11" fill="#e63946" stroke="#241436" stroke-width="4"/>
+    <path d="M538 486 l-16 -10 M538 486 l-16 10" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="572" cy="482" r="4" fill="#fff7e6"/></g>
     <path d="M700 528 Q756 ${528 - arc.height} 812 512" fill="none" stroke="rgba(255,247,230,.55)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
     <g transform="rotate(${-arc.turn} 812 440)">${fishSVG(p.fish, 812, 440, 1.2, true)}</g>
     ${hookInMouthSVG(hook.x, hook.y)}
     ${splashCrownSVG(812, 524, p.fish.kg)}
-    ${weightPopSVG(812, 372, p.fish)}
+    ${weightPopSVG(800, 338, p.fish)}
   </svg>
   <div class="topbar"><span class="logo">SHADOWCAST</span>
     <span class="chip">${STATE.hour}:00 · ${STATE.spot.name.toUpperCase()}</span>
@@ -46,7 +49,7 @@ export function coverScreen() {
     <span class="chip">DAY <b>${STATE.gold} GOLD</b></span>
     <span class="chip">${STATE.lure.name.toUpperCase()} · ${STATE.weather.sky.toUpperCase()}</span></div>
   <div class="plan"><div class="big">PLAN: ${planLine(p).replace("RISES", "<b>RISES</b>")}</div>
-    <div class="sub">${STATE.msg || `Hooked at the shadow tip · ${rod.label} · TENSION ${Math.round(rod.tension)} · ${strikeWindowMs(p.fish)}ms window · ${STATE.castsLeft} CASTS LEFT`}</div></div>
+    <div class="sub">${STATE.msg || `RING 2 STRIKE · ${starLabel(p.fish)} ${rarityName(p.fish)} · hook in ${strikeWindowMs(p.fish)}ms or lose it · ${rod.label} · ${STATE.castsLeft} CASTS LEFT`}</div></div>
   <div class="forecast">${f.map((x) => `<span class="chip">${x.label} ${x.hour}:00 · SHADOW ${x.shadow}m</span>`).join("")}<span class="chip zones">${zoneLegendLine}</span></div>
   <div class="dockbar">
     <button class="btn" data-act="cast">CAST NOW</button>

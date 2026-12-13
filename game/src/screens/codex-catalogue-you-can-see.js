@@ -8,9 +8,10 @@ import { STATE, catalogueLine } from "../data/one-run-one-day-counted.js";
 import { fishSVG } from "../art/fish-look-like-their-species.js";
 import { planCast, formMult } from "../cast/cast-plus-shadow-equals-tip.js";
 import { codexDepthLines } from "../systems/depth-you-can-count.js";
-import { codexStructureLines } from "../systems/one-hundred-fifty-files-one-job-each.js";
-import { wiredCodexLine } from "../systems/every-system-wired-in.js";
+import { rarityLine } from "../data/rare-fish-harder-bonus.js";
 import { spotAllowance } from "../map/spot-shadow-allowance.js";
+import { starLabel, rarityCounts } from "../data/rare-fish-harder-bonus.js";
+import { strikeWindowMs } from "../bite/strike-window-by-species.js";
 const TABS = [["species", "SPECIES 72"], ["lures", "LURES 48"], ["spots", "SPOTS 24"],
   ["hours", "HOURS 12"], ["weather", "WEATHER 36"], ["forms", "FORMS 288"]];
 const card = (nm, mt) => `<div class="card"><div class="nm">${nm}</div><div class="mt">${mt}</div></div>`;
@@ -28,18 +29,18 @@ function grid(tab) {
       "Shadow-fed": "deep tip after 17:00", Legend: "tip 38m+ at sunset" }[f]}`)).join("");
   return SPECIES.slice(0, 18).map((s) => `
     <div class="card"><svg viewBox="-120 -60 240 120" style="width:100%;height:29px">${fishSVG(s, 0, 0, 0.9)}</svg>
-    <div class="nm">${s.name}</div><div class="mt">${s.silhouette} shadow · ${s.depth} · ${s.gold}g</div></div>`).join("");
+    <div class="nm">${s.name}</div><div class="mt">${starLabel(s)} ${s.depth} · ${s.gold}g · ${strikeWindowMs(s)}ms</div></div>`).join("");
 }
 export function codexScreen() {
   const tab = STATE.codexTab;
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
-    <span class="chip">CODEX</span><span class="chip">72 SPECIES · 288 FORMS</span></div>
+    <span class="chip">CODEX</span><span class="chip">★ RARE = HARDER HOOK, BONUS GOLD</span><span class="chip">RARITY ★${rarityCounts(SPECIES)[0]} → ★★★★★${rarityCounts(SPECIES)[4]}</span></div>
   <div class="panel codex-panel"><h1>CODEX · <b>72 SPECIES</b> · 288 FORMS</h1>
     <div class="tabs">${TABS.map(([id, label]) =>
       `<button class="tab${id === tab ? "" : " off"}" data-act="tab:${id}">${label}</button>`).join("")}
     </div>
     <div class="grid">${grid(tab)}</div>
-    <div class="depth-lines">${[...codexDepthLines(STATE, planCast(STATE.lure, STATE.hour)), codexStructureLines(STATE, planCast(STATE.lure, STATE.hour))[0], wiredCodexLine(STATE, planCast(STATE.lure, STATE.hour))].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[...codexDepthLines(STATE, planCast(STATE.lure, STATE.hour)), rarityLine(planCast(STATE.lure, STATE.hour).fish)].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
     <span class="foot">${catalogueLine}</span></div>`;

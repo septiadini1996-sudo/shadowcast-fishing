@@ -10,7 +10,8 @@ export function planCast(lure, hour, opts = {}) {
   const spot = opts.spot ?? STATE.spot;
   // Spot delta is relative to Reed Fen, where the 11m shadow is read.
   const rel = spotAllowance(spot).delta - spotAllowance(SPOTS[0]).delta;
-  const shadow = shadowLength(hour, weather.shadowMod) + rel;
+  const shadow = shadowLength(hour, weather.shadowMod) + rel
+    + (opts.bonus ?? STATE.tomorrowBonus);
   const tip = Math.max(1, cast + shadow);
   const depth = depthAtTip(tip);
   const fish = whoRises(tip, lure.kind, opts.seed ?? STATE.seed + spot.id);

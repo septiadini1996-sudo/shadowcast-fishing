@@ -9,8 +9,7 @@ import { goldCoinsSVG } from "../log/gold-coins-count-the-day.js";
 import { ledgerStampSVG, stampGrade } from "../log/ledger-stamp-grades-the-day.js";
 import { rodIconSVG, lineIconSVG } from "../log/shop-gear-you-can-see.js";
 import { catchRow } from "../log/catch-rows-tell-the-day.js";
-import { logStructureLines } from "../systems/one-hundred-fifty-files-one-job-each.js";
-import { wiredLogLine } from "../systems/every-system-wired-in.js";
+import { logDepthLines } from "../systems/depth-you-can-count.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
@@ -37,7 +36,7 @@ export function logScreen() {
       <div class="row"><svg viewBox="-4 -24 76 48" style="width:64px;height:34px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP · Sunset Spear Rod — cast +6m, tip reaches deep earlier</span><button class="btn mini" data-act="buy-rod">${STATE.rod ? "OWNED" : "BUY 180g"}</button></div>
       <div class="row"><svg viewBox="-22 -22 44 44" style="width:40px;height:34px">${lineIconSVG(0, 0)}</svg><span class="grow">SHOP · Glass Line — cast +2m, shadow stays sharp in wind</span><button class="btn mini" data-act="buy-line">${STATE.line ? "OWNED" : "BUY 90g"}</button></div>
     </div>
-    <div class="depth-lines">${[STATE.msg || wiredLogLine(STATE, planCast(STATE.lure, STATE.hour)), logStructureLines(STATE, planCast(STATE.lure, STATE.hour))[1]].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[STATE.msg, ...logDepthLines(STATE, planCast(STATE.lure, STATE.hour))].filter(Boolean).map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">CAST</button>
     <button class="btn alt" data-act="sell">SELL LAST</button>

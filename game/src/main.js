@@ -18,7 +18,6 @@ const screens = { cover: coverScreen, map: mapScreen, log: logScreen, codex: cod
 let current = new URLSearchParams(location.search).get("shot") || "cover";
 if (!screens[current]) current = "cover";
 let biteAt = 0, biteTimer = null;
-const KINDS = ["dart", "frog", "worm", "moth"];
 
 function render() {
   stage.innerHTML = screens[current]();
@@ -48,7 +47,14 @@ function resolveCast(ok, why) {
   render();
 }
 function startCast() {
-  if (STATE.phase === "bite") return;
+  if (STATE.phase === "bite") {
+    STATE.msg = "Line already out — read the rings, hook on ring 2.";
+    render(); return;
+  }
+  if (STATE.hour >= 18) {
+    STATE.msg = "Sunset — the shadow is gone, day done.";
+    current = "log"; render(); return;
+  }
   if (STATE.castsLeft <= 0) {
     STATE.msg = "No casts left — day done.";
     current = "log"; render(); return;
@@ -69,7 +75,10 @@ function startCast() {
   }, 90);
 }
 function hook() {
-  if (STATE.phase !== "bite") { startCast(); return; }
+  if (STATE.phase !== "bite") {
+    STATE.msg = "Nothing on the line — cast first, then read ring 2.";
+    render(); return;
+  }
   const t = Date.now() - biteAt;
   const windowMs = strikeWindowMs(STATE.pending.fish);
   if (t < 700) resolveCast(false, "Too early — that ring was only curiosity.");
@@ -77,9 +86,12 @@ function hook() {
   else resolveCast(false, "Third ring — gone. Too late.");
 }
 function swapLure() {
-  const next = KINDS[(KINDS.indexOf(STATE.lure.kind) + 1) % KINDS.length];
-  const lure = LURES.filter((l) => l.kind === next)
-    .sort((a, b) => b.cast - a.cast)[0];
+  if (STATE.hour >= 18) {
+    STATE.msg = "Sunset — no light left to re-rig by.";
+    current = "log"; render(); return;
+  }
+  const lure = LURES[(LURES.indexOf(STATE.lure) + 1) % LURES.length];
+  const next = lure.kind;
   const cost = STATE.owned.includes(next) ? 0 : lure.price;
   if (STATE.purse < cost) {
     STATE.msg = `Need ${cost} gold for ${lure.name}; purse ${STATE.purse}.`;
@@ -92,6 +104,10 @@ function swapLure() {
   current = "cover"; render();
 }
 function moveSpot(id) {
+  if (STATE.hour >= 18) {
+    STATE.msg = "Sunset — stay and sell the day.";
+    current = "log"; render(); return;
+  }
   const spot = SPOTS[id];
   if (!spot || spot.id === STATE.spot.id) return;
   STATE.spot = spot; hourPasses();
@@ -107,6 +123,7 @@ function sell() {
   }
   const price = sellPrice(c.gold, STATE.hour);
   c.status = "sold"; STATE.purse += price;
+  STATE.gold = dayWorth(STATE.log);
   STATE.msg = `Sold ${c.fish.name} for ${price} gold · purse ${STATE.purse}.`;
   render();
 }
@@ -118,7 +135,7 @@ function release() {
   const gift = releaseGift(c);
   c.status = "released"; STATE.tomorrowBonus += gift.shadowBonus;
   STATE.gold = dayWorth(STATE.log);
-  STATE.msg = `Released ${c.fish.name} — tomorrow shadow +${STATE.tomorrowBonus}m.`;
+  STATE.msg = `Released ${c.fish.name} — it guides your shadow +${STATE.tomorrowBonus}m.`;
   render();
 }
 function hold() {
@@ -128,7 +145,7 @@ function hold() {
   }
   const price = sunsetPrice(c.gold, STATE.hour).price;
   STATE.msg = `Held ${c.fish.name} to sunset: ${c.gold} → ${price} gold.`;
-  c.gold = price; c.status = "held"; STATE.hour = 18;
+  c.gold = price; c.status = "held"; STATE.hour = 18; STATE.castsLeft = 0;
   STATE.gold = dayWorth(STATE.log); render();
 }
 function buy(kind) {

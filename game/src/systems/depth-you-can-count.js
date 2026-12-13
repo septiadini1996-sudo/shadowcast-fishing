@@ -27,7 +27,7 @@ import { travelCost } from "../map/travel-costs-an-hour.js";
 import { chartLine } from "../map/depth-chart-of-the-lake.js";
 import { priceLine } from "../shop/price-by-hour-demand.js";
 import { releaseGift } from "../shop/release-buys-tomorrow.js";
-import { dayLedger, ledgerGrade } from "../shop/day-ledger-counted.js";
+import { gradeLine } from "../log/day-grade-from-gold.js";
 import { depthCounts, richestSpecies } from "../codex/species-by-depth-index.js";
 import { formLine } from "../codex/forms-grow-by-shadow.js";
 import { lureIndexLine } from "../codex/lure-silhouettes-index.js";
@@ -59,7 +59,7 @@ export function mapDepthLines(state, plan) {
 export function logDepthLines(state, plan) {
   const last = state.log[state.log.length - 1];
   return [
-    `${landingLine(last)} · ${dayLedger(state.log).text} · GRADE ${ledgerGrade(state.log)}`,
+    `${landingLine(last)} · ${gradeLine(state.gold, state.caught)}`,
     `${holdTrade(last, state.hour).text} · ${releaseGift(last).text}`,
   ];
 }
