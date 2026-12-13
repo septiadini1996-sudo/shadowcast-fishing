@@ -10,3 +10,9 @@ export function pluckNote(hour) {
   const scale = ["C4", "D4", "E4", "G4", "A4", "C5"];
   return scale[Math.abs(hour) % scale.length];
 }
+
+export function lineNote(tension = 77) {
+  const note = tension >= 85 ? "HIGH E" : tension >= 60 ? "B" : tension >= 40 ? "G" : "LOW D";
+  return { tension, note, text: `LINE SINGS ${note} AT TENSION ${tension}` };
+}
+export const lineNearSnap = (tension = 77) => tension >= 92;

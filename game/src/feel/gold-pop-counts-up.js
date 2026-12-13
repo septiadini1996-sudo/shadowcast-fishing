@@ -10,3 +10,9 @@ export function countUpFrames(gold) {
   return Array.from({ length: beats }, (_, i) =>
     Math.round((gold * (i + 1)) / beats));
 }
+
+export function countUpSteps(gold = 210) {
+  return [0.4, 0.7, 0.9, 1].map((f) => Math.round(gold * f));
+}
+export const countUpMs = (gold = 210) => Math.min(900, 300 + gold * 2);
+export const finalPopLine = (gold = 210) => `+${gold} GOLD COUNTED`;

@@ -6,3 +6,10 @@ export function landCatch(fish, form = "Adult") {
     gold: Math.round(fish.gold * mult), dip: Math.min(14, fish.kg * mult) };
 }
 export const dayWorth = (log) => log.reduce((s, c) => s + c.gold, 0);
+
+export function landingLine(catch_) {
+  return `${catch_.fish.name.toUpperCase()} LANDS · ${catch_.kg}kg · +${catch_.gold} GOLD`;
+}
+export const creelSagCm = (caught = 3) => Math.min(14, caught * 3);
+export const heaviestOf = (log = []) =>
+  log.reduce((a, c) => (!a || c.kg > a.kg ? c : a), null);

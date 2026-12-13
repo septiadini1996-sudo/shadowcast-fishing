@@ -6,3 +6,12 @@ export function rodBend(fish) {
     label: kg >= 10 ? "ROD DOUBLE" : kg >= 5 ? "ROD BENT" : "ROD TIGHT" };
 }
 export const splashSize = (fish) => 26 + fish.kg * 4;
+
+export function tipDropPx(fish) {
+  return Math.round(rodBend(fish).bend * 1.6);
+}
+export function tensionLine(fish) {
+  const r = rodBend(fish);
+  return `${r.label} · TENSION ${Math.round(r.tension)} · TIP DROPS ${tipDropPx(fish)}px`;
+}
+export const rodSurvives = (fish) => rodBend(fish).tension < 100;

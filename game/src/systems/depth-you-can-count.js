@@ -1,6 +1,3 @@
-// Depth you can count: every system below is real, wired, and
-// printed on map, log or codex — never stacked onto the cover.
-// The cover stays one mechanic in clean water; depth lives here.
 import { sunLabel, shadowStretch } from "../shadow/sun-angle-stretches-shadow.js";
 import { tipLine } from "../shadow/tip-depth-decides-species.js";
 import { silhouetteMatch } from "../shadow/silhouette-matches-hunger.js";
@@ -76,7 +73,6 @@ export function codexDepthLines(state, plan) {
   ];
 }
 export function coverFeelLines(state, plan) {
-  // Computed for play and selftest; the cover frame stays uncluttered.
   const fish = plan.fish;
   return [
     tipLine(plan.tip),

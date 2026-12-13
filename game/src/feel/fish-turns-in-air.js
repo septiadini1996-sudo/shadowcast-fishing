@@ -9,3 +9,9 @@ export function leapLine(fish) {
   const arc = leapArc(fish.kg || 2);
   return `${fish.name} turns ${arc.turn}° in the air, ${arc.height}px of leap`;
 }
+
+export function bellyFlash(kg = 11.7) {
+  const frames = Math.round(4 + kg * 0.5);
+  return { frames, text: `BELLY FLASHES ${frames} FRAMES IN THE TURN` };
+}
+export const leapClearsWater = (kg = 11.7) => leapArc(kg).height >= 26;

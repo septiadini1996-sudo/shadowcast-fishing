@@ -7,3 +7,9 @@ export const DEPTH_BANDS = [
 export function depthLegendLine() {
   return DEPTH_BANDS.map((b) => `${b.name} ${b.range}`).join(" · ");
 }
+
+export function legendChip(band = "LEGEND") {
+  const b = DEPTH_BANDS.find((x) => x.name === band) || DEPTH_BANDS[2];
+  return { ...b, text: `${b.name} ${b.range}` };
+}
+export const legendFitsDock = () => depthLegendLine().length <= 44;

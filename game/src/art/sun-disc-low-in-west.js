@@ -7,3 +7,9 @@ export function sunDiscSVG(hour = 16) {
 export function sunHeight(hour = 16) {
   return Math.max(6, 62 - (hour - 6) * 5);
 }
+
+export function sunLine(hour = 16) {
+  return `SUN ${sunHeight(hour)}° LOW IN THE WEST · SHADOW THROWN EAST`;
+}
+export const sunBehindKeeper = (hour = 16) => hour >= 15;
+export const discRadius = (hour = 16) => (hour >= 17 ? 46 : 38);

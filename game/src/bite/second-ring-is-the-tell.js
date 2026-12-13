@@ -6,3 +6,9 @@ export function ringTell(ring = 2) {
 export function shouldHook(ring = 2) {
   return ring === 2;
 }
+
+export const TELL_SIGNS = ["ring edge sharpens", "tip darkens", "reeds still"];
+export function tellLine(signs = 3) {
+  return `SECOND RING · ${signs}/3 TELLS · ${TELL_SIGNS.slice(0, signs).join(", ")}`;
+}
+export const tellComplete = (signs = 3) => signs >= 3;

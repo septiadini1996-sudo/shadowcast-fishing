@@ -6,3 +6,11 @@ export function sunAngle(hour = 16) {
 export function goldenHour(hour = 16) {
   return hour >= 16 && hour <= 18;
 }
+
+export function shadowMetres(hour = 16, lureHeight = 1) {
+  const rad = (sunAngle(hour).degrees * Math.PI) / 180;
+  return Math.round((lureHeight / Math.tan(rad)) * 10) / 10;
+}
+export function angleLine(hour = 16) {
+  return `${hour}:00 SUN ${sunAngle(hour).degrees}° · 1m LURE THROWS ${shadowMetres(hour)}m`;
+}

@@ -22,6 +22,16 @@ import { sunsetClock } from "../game/src/decision/sunset-deadline-counted.js";
 import { STRUCTURE, mapStructureLines, logStructureLines,
   codexStructureLines, coverStructureLines }
   from "../game/src/systems/one-hundred-fifty-files-one-job-each.js";
+import { HOURS, hourCount } from "../game/src/data/twelve-lake-hours-move-the-sun.js";
+import { releaseValue } from "../game/src/shop/sell-or-release-by-number.js";
+import { releaseGift } from "../game/src/shop/release-buys-tomorrow.js";
+import { releaseShadow } from "../game/src/log/release-buys-tomorrow-shadow.js";
+import { sunsetPrice } from "../game/src/log/market-price-at-sunset.js";
+import { priceAtHour } from "../game/src/shop/shop-prices-by-hour.js";
+import { spotValue } from "../game/src/decision/spot-steals-shadow-price.js";
+import { wiredLines } from "../game/src/systems/every-system-wired-in.js";
+import { coverScreen } from "../game/src/screens/cover-shadow-you-can-see.js";
+import { hookWindow } from "../game/src/bite/hook-window-not-mashing.js";
 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++;
@@ -68,5 +78,24 @@ check("no NaN in structure lines",
   [...mapStructureLines(STATE, plan), ...logStructureLines(STATE, plan),
    ...codexStructureLines(STATE, plan), ...coverStructureLines(STATE, plan)]
     .every((l) => !l.includes("NaN") && !l.includes("undefined")));
+check("lake hours counted honestly", HOURS.length === 12 && hourCount() === 12);
+check("release bonus one source", releaseValue(STATE.log[2]).shadowBonus ===
+  releaseGift(STATE.log[2]).shadowBonus &&
+  releaseShadow(STATE.log[2].gold, STATE.log[2].fish.depth).metres ===
+  releaseGift(STATE.log[2]).shadowBonus);
+check("sunset price one clock", sunsetPrice(STATE.log[2].gold, STATE.hour).price ===
+  holdTrade(STATE.log[2], STATE.hour).sunset &&
+  priceAtHour(STATE.log[2].gold, 18) === sunsetPrice(STATE.log[2].gold, STATE.hour).price);
+check("cliff and steps differ", spotValue(SPOTS[1], plan.tip, STATE.lure, STATE.hour).tip !==
+  spotValue(SPOTS[5], plan.tip, STATE.lure, STATE.hour).tip);
+check("hook window matches cover", hookWindow(plan.fish).widthMs ===
+  strikeWindowMs(plan.fish));
+check("every system wired in", wiredLines(STATE, plan).length === 20 &&
+  wiredLines(STATE, plan).every((l) => !l.includes("NaN") && !l.includes("undefined")));
+const cover = coverScreen();
+check("cover hooked, no rival best move", cover.includes("HOOKED") === false &&
+  cover.includes("Hooked at the shadow tip") && !cover.includes("BEST MOVE"));
+check("no zone words in the water", !cover.split("</svg>")[0].includes("SAFE 0") &&
+  cover.includes("SAFE 0–15m"));
 console.log(`SELFTEST ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);

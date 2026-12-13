@@ -6,3 +6,9 @@ export function plankCreak(kg = 2.4) {
 export function dockSafe(kg = 2.4) {
   return plankCreak(kg).planks <= 6;
 }
+
+export function plankBend(kg = 11.7) {
+  const mm = Math.round(2 + kg * 0.7);
+  return { mm, text: `DOCK PLANKS BEND ${mm}mm UNDER THE FIGHT` };
+}
+export const dockHolds = (kg = 11.7) => plankBend(kg).mm <= 14;

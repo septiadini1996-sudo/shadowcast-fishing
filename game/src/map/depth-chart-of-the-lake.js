@@ -11,3 +11,11 @@ export function depthChart() {
 export function chartLine() {
   return depthChart().map((r) => r.text).join(" · ");
 }
+
+export const CHART_BANDS = [
+  { name: "SAFE SHELF", tip: "0–15m" }, { name: "CONTESTED SLOPE", tip: "16–24m" },
+  { name: "LEGEND TRENCH", tip: "25m+" },
+];
+export const chartBandsLine = () =>
+  CHART_BANDS.map((b) => `${b.name} ${b.tip}`).join(" · ");
+export const trenchReached = (tip = 29) => tip >= 25;

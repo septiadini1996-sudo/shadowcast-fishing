@@ -12,7 +12,7 @@ import { spotRaysSVG } from "../map/shadow-rays-to-each-spot.js";
 import { keeperMarkerSVG } from "../map/keeper-marker-stands-here.js";
 import { sunArcSVG } from "../map/sun-path-arc-over-lake.js";
 import { DEPTH_BANDS } from "../map/depth-legend-reads-at-glance.js";
-import { mapStructureLines, structureLine } from "../systems/one-hundred-fifty-files-one-job-each.js";
+import { mapStructureLines } from "../systems/one-hundred-fifty-files-one-job-each.js";
 export function mapScreen() {
   const f = forecast(STATE.lure, STATE.hour);
   const ahead = [SPOTS[1], SPOTS[5], SPOTS[23]];
@@ -41,7 +41,7 @@ export function mapScreen() {
       <text x="150" y="146" text-anchor="middle" font-size="20" font-weight="900" fill="#fff7e6" stroke="#241436" stroke-width="4" paint-order="stroke">YOU</text>
     </svg>
     <div class="legend-bands">${DEPTH_BANDS.map((b) => `<span class="${b.name.toLowerCase()}">${b.name} ${b.range}</span>`).join("")}</div>
-    <div class="depth-lines">${[mapDepthLines(STATE, planCast(STATE.lure, STATE.hour))[0], mapStructureLines(STATE, planCast(STATE.lure, STATE.hour))[1], structureLine()].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[mapDepthLines(STATE, planCast(STATE.lure, STATE.hour))[0], mapStructureLines(STATE, planCast(STATE.lure, STATE.hour))[1], mapStructureLines(STATE, planCast(STATE.lure, STATE.hour))[2]].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">BACK TO CAST</button>
     <span class="foot">${catalogueLine}</span></div>`;

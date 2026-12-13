@@ -1,9 +1,25 @@
-// Landing splash crown scales with the fish that made it.
+// Landing splash crown scales with the fish that made it: a heavy
+// fish throws a crown of separate droplets and a foam ring that
+// spreads wider than the bite rings, so weight reads in the frame.
 export function splashCrownSVG(x = 812, y = 520, kg = 2.4) {
-  const h = Math.round(18 + kg * 4);
-  return `<path d="M${x - 58} ${y} q18 ${-h} 36 -8 M${x + 22} ${y} q18 ${-h} 38 -6" stroke="#fff7e6" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <circle cx="${x - 30}" cy="${y - h}" r="5" fill="#dff6ff"/><circle cx="${x + 44}" cy="${y - h + 6}" r="5" fill="#dff6ff"/>`;
+  const h = crownHeight(kg);
+  const drops = [[-86, -14, 6], [-64, -h, 7], [-34, -h - 16, 6], [0, -h - 24, 8],
+    [36, -h - 14, 6], [66, -h, 7], [90, -12, 6], [-50, -26, 5], [52, -28, 5]];
+  const arcs = [[-92, -30], [-58, -h - 8], [-18, -h - 22], [24, -h - 20], [62, -h - 6], [94, -28]]
+    .map(([dx, dy]) => `M${x + dx} ${y} q${dx < 0 ? -8 : 8} ${dy} ${dx < 0 ? -20 : 20} ${dy / 2}`).join(" ");
+  return `<ellipse cx="${x}" cy="${y + 6}" rx="${86 + kg * 5}" ry="17" fill="none"
+      stroke="rgba(223,246,255,.85)" stroke-width="6"/>
+    <ellipse cx="${x}" cy="${y + 8}" rx="${118 + kg * 5}" ry="23" fill="none"
+      stroke="rgba(223,246,255,.4)" stroke-width="4"/>
+    <path d="${arcs}" stroke="#fff7e6" stroke-width="7" fill="none" stroke-linecap="round"/>
+    ${drops.map(([dx, dy, r]) =>
+      `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#dff6ff" stroke="#241436" stroke-width="2.5"/>`).join("")}`;
 }
 export function crownHeight(kg = 2.4) {
-  return Math.round(18 + kg * 4);
+  return Math.round(22 + kg * 4.5);
 }
+export function foamWidth(kg = 2.4) {
+  return Math.round(172 + kg * 10);
+}
+export const splashLine = (kg = 2.4) =>
+  `SPLASH CROWN ${crownHeight(kg)}px · FOAM ${foamWidth(kg)}px WIDE`;

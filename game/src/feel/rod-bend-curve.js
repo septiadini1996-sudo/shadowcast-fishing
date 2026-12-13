@@ -10,3 +10,9 @@ export function rodBend(kg) {
 export function bendForGold(gold) {
   return rodBend(gold / 45);
 }
+
+export function bendPath(kg = 11.7, x = 212, y = 346) {
+  const drop = Math.round(Math.min(46, 10 + kg * 2.2) * 1.4);
+  return `M${x} ${y} Q${x + 136} ${y - 54} ${x + 280} ${y - 108 + drop / 3}`;
+}
+export const bendReadsAtGlance = (kg = 11.7) => kg >= 5;

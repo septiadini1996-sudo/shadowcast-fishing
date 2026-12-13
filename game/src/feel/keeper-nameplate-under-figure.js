@@ -7,3 +7,9 @@ export function nameplateSVG(x = 148, y = 548) {
 export function nameplateText() {
   return "MIRA · SHADOW KEEPER";
 }
+
+export const NAMEPLATE = { name: "MIRA", role: "SHADOW KEEPER", minPx: 15 };
+export function nameplateFits(width = 190) {
+  return width >= NAMEPLATE.minPx * 9;
+}
+export const nameplateRole = () => `${NAMEPLATE.name} · ${NAMEPLATE.role}`;

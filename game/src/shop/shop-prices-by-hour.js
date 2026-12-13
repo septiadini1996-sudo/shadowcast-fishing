@@ -1,8 +1,17 @@
 // Shop prices by hour: evening fish fetch more, noon fish less.
-// Waiting for sunset pays twice — bigger fish, better price.
+// One clock for every price in the game: sellPrice in
+// price-by-hour-demand.js, so log, hold line and shop agree.
+import { sellPrice, priceFactor } from "./price-by-hour-demand.js";
 export function priceAtHour(gold, hour) {
-  const mult = hour >= 17 ? 1.4 : hour >= 15 ? 1.2 : hour <= 11 ? 0.8 : 1;
-  return Math.round(gold * mult);
+  return sellPrice(gold, hour);
 }
 export const priceNote = (hour) =>
-  hour >= 17 ? "Sunset prices: +40%" : hour >= 15 ? "Golden prices: +20%" : "Day prices";
+  `Market \u00d7${priceFactor(hour)} at ${hour}:00`;
+
+export function priceTable(gold = 130) {
+  return [12, 14, 16, 17, 18].map((hour) => ({
+    hour, price: priceAtHour(gold, hour), note: priceNote(hour),
+  }));
+}
+export const priceTableLine = (gold = 130) =>
+  priceTable(gold).map((r) => `${r.hour}:00 ${r.price}`).join(" · ");

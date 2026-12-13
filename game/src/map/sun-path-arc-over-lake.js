@@ -6,3 +6,8 @@ export function sunArcSVG() {
 export function sunStops() {
   return ["13:00", "15:00", "16:00", "18:00"];
 }
+
+export function arcLine(hour = 16) {
+  return `SUN ARC ${sunStops().join(" → ")} · NOW ${hour}:00`;
+}
+export const arcEndsWest = () => sunStops().at(-1).includes("18");

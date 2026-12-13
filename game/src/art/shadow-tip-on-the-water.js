@@ -17,9 +17,12 @@ export function depthZonesSVG() {
   <path d="M338 412 L472 412 L472 576 L338 576 Z" fill="rgba(255,209,102,.1)"/>
   <path d="M700 412 L1024 412 L1024 576 L700 576 Z" fill="rgba(16,8,44,.22)"/>
   <path d="M472 416 L472 572 M700 416 L700 572" stroke="rgba(255,247,230,.55)" stroke-width="3" stroke-dasharray="10 9"/>
-  <text x="405" y="562" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd9a0" stroke="#241436" stroke-width="4" paint-order="stroke">SAFE 0–15m</text>
-  <text x="586" y="562" text-anchor="middle" font-size="15" font-weight="900" fill="#a8e6d8" stroke="#241436" stroke-width="4" paint-order="stroke">CONTESTED 16–24m</text>
-  <text x="1006" y="562" text-anchor="end" font-size="15" font-weight="900" fill="#ffd166" stroke="#241436" stroke-width="4" paint-order="stroke">LEGEND 25m+</text>
   </g>`;
+}
+// Zone names live on the dock strip, never printed in the water:
+// tint and dashed boundaries carry the depth, words stay ashore.
+export const zoneLegendLine = "SAFE 0–15m · CONTESTED 16–24m · LEGEND 25m+";
+export function zoneAtTip(tip = 29) {
+  return tip >= 25 ? "LEGEND" : tip >= 16 ? "CONTESTED" : "SAFE";
 }
 export const tipLabel = (tip) => `TIP ${tip}m`;

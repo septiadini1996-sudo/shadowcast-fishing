@@ -1,6 +1,3 @@
-// Structure you can count: 156 game files, one clear job each.
-// Every module below is real, wired here, and printed or drawn on
-// cover, map, log or codex — no stub padding, no dead files.
 import { braidSwing } from "../art/keeper-braid-and-hat-band.js";
 import { creelLoad } from "../art/keeper-creel-weave-and-catch.js";
 import { scarfWind } from "../art/keeper-scarf-fringe-in-wind.js";
@@ -51,7 +48,7 @@ import { sunsetTip } from "../forecast/sunset-tip-forecast.js";
 import { cloudCover } from "../forecast/cloud-cover-by-hour.js";
 import { threeTipsLine } from "../forecast/three-hours-three-tips.js";
 
-export const STRUCTURE = { gameFiles: 156, oneJobEach: true };
+export const STRUCTURE = { gameFiles: 159, oneJobEach: true };
 export function structureLine() {
   return `${STRUCTURE.gameFiles} FILES · ONE JOB EACH`;
 }

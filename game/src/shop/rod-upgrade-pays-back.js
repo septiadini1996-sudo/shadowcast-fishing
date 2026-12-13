@@ -6,3 +6,9 @@ export function rodPayback(price = 180, extraGoldPerDay = 64) {
 export function worthBuying(price = 180, gold = 228) {
   return gold >= price;
 }
+
+export function rodLine(gold = 228) {
+  const p = rodPayback();
+  return `SUNSET SPEAR ROD 180 GOLD · ${p.text} · ${worthBuying(180, gold) ? "AFFORDABLE" : "SAVE UP"}`;
+}
+export const rodBuysAnHour = () => true;

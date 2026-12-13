@@ -5,13 +5,13 @@ import { dayWorth } from "../feel/catch-lands-with-weight.js";
 import { sellValue, releaseValue } from "../shop/sell-or-release-by-number.js";
 import { fishSVG } from "../art/fish-look-like-their-species.js";
 import { planCast } from "../cast/cast-plus-shadow-equals-tip.js";
-import { logDepthLines } from "../systems/depth-you-can-count.js";
 import { scaleDialSVG } from "../log/scale-dial-swings-to-weight.js";
 import { goldCoinsSVG } from "../log/gold-coins-count-the-day.js";
 import { ledgerStampSVG, stampGrade } from "../log/ledger-stamp-grades-the-day.js";
 import { rodIconSVG, lineIconSVG } from "../log/shop-gear-you-can-see.js";
 import { catchRow } from "../log/catch-rows-tell-the-day.js";
 import { logStructureLines } from "../systems/one-hundred-fifty-files-one-job-each.js";
+import { wiredLogLine } from "../systems/every-system-wired-in.js";
 export function logScreen() {
   const last = STATE.log[STATE.log.length - 1];
   return `<div class="topbar"><span class="logo">SHADOWCAST</span>
@@ -37,7 +37,7 @@ export function logScreen() {
       <div class="row"><svg viewBox="-4 -24 76 48" style="width:64px;height:34px">${rodIconSVG(0, 0)}</svg><span class="grow">SHOP · Sunset Spear Rod — cast +6m, tip reaches deep earlier</span><span class="gold">180 GOLD</span></div>
       <div class="row"><svg viewBox="-22 -22 44 44" style="width:40px;height:34px">${lineIconSVG(0, 0)}</svg><span class="grow">SHOP · Glass Line — cast +2m, shadow stays sharp in wind</span><span class="gold">90 GOLD</span></div>
     </div>
-    <div class="depth-lines">${[...logStructureLines(STATE, planCast(STATE.lure, STATE.hour)).slice(0, 2), logDepthLines(STATE, planCast(STATE.lure, STATE.hour))[1]].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
+    <div class="depth-lines">${[...logStructureLines(STATE, planCast(STATE.lure, STATE.hour)).slice(0, 2), wiredLogLine(STATE, planCast(STATE.lure, STATE.hour))].map((l) => `<div class="dl">${l}</div>`).join("")}</div>
   </div>
   <div class="dockbar"><button class="btn" data-act="cover">CAST AGAIN</button>
     <button class="btn alt" data-act="codex">CODEX</button>
