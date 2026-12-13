@@ -22,4 +22,4 @@ export function foamWidth(kg = 2.4) {
   return Math.round(172 + kg * 10);
 }
 export const splashLine = (kg = 2.4) =>
-  `SPLASH CROWN ${crownHeight(kg)}px · FOAM ${foamWidth(kg)}px WIDE`;
+  `SPLASH CROWN ${crownHeight(kg)}px TALL · FOAM ${foamWidth(kg)}px WIDE`;

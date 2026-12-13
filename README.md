@@ -6,7 +6,7 @@
 
 A fishing game about light. Fish strike the shadow of your lure, never the lure itself. The sun moves every hour, so the shadow stretches across the water and its tip decides which fish rises: cast now for a short safe shadow in the shallows, or wait an hour and let the tip reach deep water where the big species hunt — but daylight and shop prices move with the same clock.
 
-- The mechanic is visible in one frame: sun low in the west behind Mira, a dashed ray to the lure, one long shadow thrown away from the sun across SAFE, CONTESTED and LEGEND DEEP zones, a sturgeon hooked at the tip and turning in the air, hook in its mouth, line taut from the doubled rod, splash crown and weight pop in the frame. Zone names stay ashore on the forecast chips; no interface text sits in the water.
+- The mechanic is visible in one frame: sun low in the west behind Mira, a dashed ray to the lure, one long shadow thrown away from the sun across SAFE, CONTESTED and LEGEND DEEP zones, a sturgeon hooked at the tip and turning in the air, hook in its mouth, line taut from the doubled rod, splash crown and weight pop in the frame. Zone names stay ashore on the forecast chips, and no interface text sits in the water.
 - A PLAN printed before you commit: CAST 18m + SHADOW 11m = TIP 29m DEEP, deep since 15:00, sunset tip 42m, the ring and the millisecond window to hook on.
 - Three-hour shadow forecast: NOW / NEXT / THEN, waiting priced in metres.
 - Spots and times matter: cliffs cut the shadow, reeds bend it, sunset spears it down the pier. Gear changes the cast and the silhouette species hunt.
