@@ -1,17 +1,10 @@
-export function rarityStars(fish) {
-  if (fish.gold >= 170) return 5;
-  if (fish.gold >= 120) return 4;
-  if (fish.gold >= 70) return 3;
-  if (fish.gold >= 35) return 2;
-  return 1;
-}
+export const rarityStars = (fish) =>
+  fish.gold >= 170 ? 5 : fish.gold >= 120 ? 4 : fish.gold >= 70 ? 3 : fish.gold >= 35 ? 2 : 1;
 export const starLabel = (fish) => "★".repeat(rarityStars(fish));
 export const rarityName = (fish) =>
   ["", "COMMON", "UNCOMMON", "PRIZED", "RARE", "LEGENDARY"][rarityStars(fish)];
-export const rarityWindowCutMs = (fish) =>
-  Math.max(0, rarityStars(fish) - 2) * 80;
-export const rarityBonusMult = (fish) =>
-  1 + Math.max(0, rarityStars(fish) - 3) * 0.25;
+export const rarityWindowCutMs = (fish) => Math.max(0, rarityStars(fish) - 2) * 80;
+export const rarityBonusMult = (fish) => 1 + Math.max(0, rarityStars(fish) - 3) * .25;
 export function rarityLine(fish) {
   const s = rarityStars(fish);
   return `${starLabel(fish)} ${rarityName(fish)} · window -${rarityWindowCutMs(fish)}ms`

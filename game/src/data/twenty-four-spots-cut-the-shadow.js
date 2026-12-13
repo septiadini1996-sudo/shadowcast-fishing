@@ -1,16 +1,19 @@
-const RAW = [
-["Reed Fen","reeds bend the shadow left","shallow"],["Cliff Pool","cliff cuts the shadow short","deep"],
-["Old Jetty","jetty shadow hides your tip","mid"],["Sunken Chapel","tower shadow doubles the tip","deep"],
-["Willow Bend","willow shade cools the surface","shallow"],["Granite Steps","steps terrace the depth","mid"],
-["Fog Hollow","fog softens every silhouette","mid"],["Heron Shelf","herons mark the shallow shelf","shallow"],
-["Drowned Orchard","apple trees stripe the water","mid"],["Mill Race","current drags the shadow downstream","mid"],
-["Lily Court","lily pads break the shadow into coins","shallow"],["Black Tarn","black water, pale shadows","deep"],
-["Causeway Gap","the gap funnels deep fish in","deep"],["Boathouse Shade","roof shade at noon only","shallow"],
-["Eel Grass Flats","grass hides worm shadows","shallow"],["Quarry Deep","sheer walls, longest shadows","deep"],
-["Ferry Crossing","ferry wake resets the rings","mid"],["Alder Carr","alder roots hold the bank fish","shallow"],
-["Moon Dock","moonrise doubles the evening shadow","mid"],["Sluice Gate","gate shadow swings with the flow","mid"],
-["Pine Point","pine shadow spears the bay","deep"],["Marsh Mouth","marsh breath warms the shallows","shallow"],
-["Stone Circle Pool","standing stones, standing shadows","mid"],["Last Light Pier","the sun sets straight down the pier","deep"],
-];
-export const SPOTS = RAW.map(([name, note, depth], i) => ({ id: i, name, note, depth }));
+// 24 spots: name|note|depth(deep/mid/shallow).
+const RAW = "Reed Fen|reeds bend the shadow left|S;Cliff Pool|cliff cuts the shadow short|D;"
++ "Old Jetty|jetty shadow hides your tip|M;Sunken Chapel|tower shadow doubles the tip|D;"
++ "Willow Bend|willow shade cools the surface|S;Granite Steps|steps terrace the depth|M;"
++ "Fog Hollow|fog softens every silhouette|M;Heron Shelf|herons mark the shallow shelf|S;"
++ "Drowned Orchard|apple trees stripe the water|M;Mill Race|current drags the shadow downstream|M;"
++ "Lily Court|lily pads break the shadow into coins|S;Black Tarn|black water, pale shadows|D;"
++ "Causeway Gap|the gap funnels deep fish in|D;Boathouse Shade|roof shade at noon only|S;"
++ "Eel Grass Flats|grass hides worm shadows|S;Quarry Deep|sheer walls, longest shadows|D;"
++ "Ferry Crossing|ferry wake resets the rings|M;Alder Carr|alder roots hold the bank fish|S;"
++ "Moon Dock|moonrise doubles the evening shadow|M;Sluice Gate|gate shadow swings with the flow|M;"
++ "Pine Point|pine shadow spears the bay|D;Marsh Mouth|marsh breath warms the shallows|S;"
++ "Stone Circle Pool|standing stones, standing shadows|M;Last Light Pier|the sun sets straight down the pier|D";
+const DEPTH = { D: "deep", M: "mid", S: "shallow" };
+export const SPOTS = RAW.split(";").map((row, i) => {
+  const [name, note, depth] = row.split("|");
+  return { id: i, name, note, depth: DEPTH[depth] };
+});
 export const spotCount = () => SPOTS.length;

@@ -6,10 +6,9 @@ import { threeTips } from "./three-hours-three-tips.js";
 import { waitPrice } from "./waiting-is-a-move.js";
 export function forecast(lure, hour) {
   return [0, 1, 2].filter((d) => hour + d <= 18).map((d) => {
-    const weather = weatherAfter(d);
-    const p = planCast(lure, hour + d, { weather });
-    return { label: d === 0 ? "NOW" : d === 1 ? "NEXT" : "THEN",
-      hour: hour + d, cloud: cloudCover(hour + d), ...p };
+    const p = planCast(lure, hour + d, { weather: weatherAfter(d) });
+    return { label: ["NOW", "NEXT", "THEN"][d], hour: hour + d,
+      cloud: cloudCover(hour + d), ...p };
   });
 }
 export const forecastLine = (f) =>

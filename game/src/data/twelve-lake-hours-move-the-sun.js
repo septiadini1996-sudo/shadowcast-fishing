@@ -1,17 +1,11 @@
-export const HOURS = [
-  { h: 7, label: "07:00", shadow: 6, sun: "climbing" },
-  { h: 8, label: "08:00", shadow: 5, sun: "morning" },
-  { h: 9, label: "09:00", shadow: 3, sun: "high" },
-  { h: 10, label: "10:00", shadow: 2, sun: "near noon" },
-  { h: 11, label: "11:00", shadow: 1, sun: "noon glare" },
-  { h: 12, label: "12:00", shadow: 1, sun: "noon glare" },
-  { h: 13, label: "13:00", shadow: 2, sun: "afternoon" },
-  { h: 14, label: "14:00", shadow: 4, sun: "leaning west" },
-  { h: 15, label: "15:00", shadow: 7, sun: "golden starts" },
-  { h: 16, label: "16:00", shadow: 11, sun: "golden hour" },
-  { h: 17, label: "17:00", shadow: 17, sun: "last light" },
-  { h: 18, label: "18:00", shadow: 24, sun: "sunset spear" },
-];
+// 12 lake hours from 07:00: shadow length and sun label per hour.
+const SHADOWS = [6, 5, 3, 2, 1, 1, 2, 4, 7, 11, 17, 24];
+const SUNS = ["climbing", "morning", "high", "near noon", "noon glare", "noon glare",
+  "afternoon", "leaning west", "golden starts", "golden hour", "last light", "sunset spear"];
+export const HOURS = SHADOWS.map((shadow, i) => {
+  const h = i + 7;
+  return { h, label: `${String(h).padStart(2, "0")}:00`, shadow, sun: SUNS[i] };
+});
 export const hourCount = () => HOURS.length;
 export const shadowAt = (h) => (HOURS.find((x) => x.h === h) || HOURS[9]).shadow;
 export const sunLabelAt = (h) => (HOURS.find((x) => x.h === h) || HOURS[9]).sun;

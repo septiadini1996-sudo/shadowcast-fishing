@@ -4,10 +4,8 @@ import { expectedGold } from "./expected-gold-not-hope.js";
 import { STATE, weatherAfter } from "../data/one-run-one-day-counted.js";
 export function lureKindValues(hour, seed = STATE.seed + 1) {
   return ["dart", "moth", "frog", "worm"].map((kind) => {
-    const lure = LURES.filter((l) => l.kind === kind)
-      .sort((a, b) => b.cast - a.cast)[0];
-    const plan = planCast(lure, hour,
-      { seed: seed + STATE.spot.id, weather: weatherAfter(1) });
+    const lure = LURES.filter((l) => l.kind === kind).sort((a, b) => b.cast - a.cast)[0];
+    const plan = planCast(lure, hour, { seed: seed + STATE.spot.id, weather: weatherAfter(1) });
     return { kind, lure, tip: plan.tip, fish: plan.fish,
       ev: expectedGold(plan.fish, lure, hour, plan.tip) };
   }).sort((a, b) => b.ev - a.ev);

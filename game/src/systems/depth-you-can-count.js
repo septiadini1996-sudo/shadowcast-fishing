@@ -59,63 +59,36 @@ import { glassLineLine } from "../shop/line-upgrade-sharpens-shadow.js";
 import { rodLine as shopRodLine } from "../shop/rod-upgrade-pays-back.js";
 export function mapDepthLines(state, plan) {
   const branches = branchingSpots(state.spot.id, plan.tip);
-  return [
-    fourMoves(state).text,
+  return [fourMoves(state).text,
     branches.map((b) => `${b.n} ${b.spot.name} TIP ${b.tip}m`).join(" · ")
       + ` · BEST ${bestBranch(state.spot.id, plan.tip).spot.name.toUpperCase()}`,
-    `${sunsetClock(state.hour, state.castsLeft).text}`
-      + ` · ${decisionRiskLine(plan.fish)}`,
-  ];
+    `${sunsetClock(state.hour, state.castsLeft).text} · ${decisionRiskLine(plan.fish)}`];
 }
 export function logDepthLines(state, plan) {
   const last = state.log[state.log.length - 1];
-  return [
-    `${ledgerLine(state.log)} · ${gradeLine(state.gold, state.caught)}`,
+  return [`${ledgerLine(state.log)} · ${gradeLine(state.gold, state.caught)}`,
     `${holdTrade(last, state.hour).text} · PRICES ${priceTableLine(last.gold)}`,
-    `${shopRodLine(state.purse)} · ${glassLineLine()} · ${gearVerdict(150, state.purse).text}`,
-  ];
+    `${shopRodLine(state.purse)} · ${glassLineLine()} · ${gearVerdict(150, state.purse).text}`];
 }
-export function codexDepthLines(state, plan) {
-  const fish = plan.fish;
-  return [
-    `SHALLOW ${shallowCount()} · MID ${midCount()} · DEEP ${deepCount()}`
-      + ` · FAMILIES ${familyLine()}`,
-    `${lureCountLine()} · ${depthPromise("deep").count} DEEP SPOTS`
-      + ` · TAP A LURE CARD TO TIE IT`,
-  ];
-}
+export const codexDepthLines = (state, plan) => [
+  `SHALLOW ${shallowCount()} · MID ${midCount()} · DEEP ${deepCount()} · FAMILIES ${familyLine()}`,
+  `${lureCountLine()} · ${depthPromise("deep").count} DEEP SPOTS · TAP A LURE CARD TO TIE IT`];
 export function coverFeelLines(state, plan) {
   const fish = plan.fish, last = state.log[state.log.length - 1];
-  return [
-    tipLine(plan.tip),
-    silhouetteMatch(fish, state.lure).text,
-    weatherTip(plan.tip, state.hour).sky.note,
-    spotLightEffect(state.spot).note,
-    castArc(state.lure.cast).text,
-    windDrift(state.hour).text,
-    retrieveForKind(state.lure.kind).note,
-    buoyancyLine(state.lure),
-    hookAngle(plan.tip, state.lure.cast).text
-      + ` · set ${setChance(plan.tip, state.lure.cast, true)}%`,
-    tensionWindow(fish).text,
-    afterMiss(fish).text,
-    rodBend(2.4).text,
-    splashCrown(2.4).text,
-    goldPop(fish.gold).text,
-    linePitch(60).text,
-    keeperPose("hook").text,
-    riskLine(plan.tip, state.hour).text,
+  return [tipLine(plan.tip), silhouetteMatch(fish, state.lure).text,
+    weatherTip(plan.tip, state.hour).sky.note, spotLightEffect(state.spot).note,
+    castArc(state.lure.cast).text, windDrift(state.hour).text,
+    retrieveForKind(state.lure.kind).note, buoyancyLine(state.lure),
+    hookAngle(plan.tip, state.lure.cast).text + ` · set ${setChance(plan.tip, state.lure.cast, true)}%`,
+    tensionWindow(fish).text, afterMiss(fish).text, rodBend(2.4).text,
+    splashCrown(2.4).text, goldPop(fish.gold).text, linePitch(60).text,
+    keeperPose("hook").text, riskLine(plan.tip, state.hour).text,
     forecastLine(state.lure, state.hour),
     `${sunLabel(state.hour)} · stretch ×${shadowStretch(state.hour)}`,
-    tellLine(fish),
-    rodLine(RODS[2]),
-    dayPressure(state.castsLeft, state.hour),
+    tellLine(fish), rodLine(RODS[2]), dayPressure(state.castsLeft, state.hour),
     `${bandAt(plan.tip).name} · ${crossingLine(state.lure, state.hour)}`,
-    liftLine(plan.shadow),
-    leapLine(fish),
-    travelCost(state.spot.id, 23).text,
-    priceLine(fish.gold, state.hour),
-    `ring window ${ringWindow(fish)}ms`,
+    liftLine(plan.shadow), leapLine(fish), travelCost(state.spot.id, 23).text,
+    priceLine(fish.gold, state.hour), `ring window ${ringWindow(fish)}ms`,
     `${landingLine(last)} · ${releaseGift(last).text}`,
     `${depthCounts().map((r) => r.text).join(" · ")} · ${richestSpecies("deep").name} · ${formLine(plan.tip, state.hour)}`,
     `${lureSwapLine(state.hour)} · strike ${strikeWindowMs(fish)}ms · ${sunsetForecastLine(state.lure, state.hour)}`,
@@ -123,6 +96,5 @@ export function coverFeelLines(state, plan) {
     `WATER ${plan.colour} · ${plan.terrain.note} · POWER ${plan.power}% · ${plan.slack.text}`,
     `${waitTrade(state.hour, state.castsLeft).text} · BEST ${bestHourAhead(state.hour).hour}:00 · ${castsLine(state.castsLeft, state.hour)}`,
     `${fightLine(fish, "Adult")} · ${chartLine()} · ${lureIndexLine()}`,
-    `${castNowOrWait(state.lure, state.hour).text} · ${crowdLine(fish.gold, state.hour)} · ${allowanceLine(state.spot)}`,
-  ];
+    `${castNowOrWait(state.lure, state.hour).text} · ${crowdLine(fish.gold, state.hour)} · ${allowanceLine(state.spot)}`];
 }

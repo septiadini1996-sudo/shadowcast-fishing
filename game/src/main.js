@@ -32,48 +32,34 @@ function render() {
   stage.querySelectorAll("[data-act]").forEach((b) =>
     b.addEventListener("click", () => act(b.dataset.act)));
 }
+const say = (msg, screen) => { STATE.msg = msg; if (screen) current = screen; render(); };
 function hourPasses() {
-  STATE.hour = Math.min(18, STATE.hour + 1);
-  STATE.seed += 1;
-  advanceWeather();
+  STATE.hour = Math.min(18, STATE.hour + 1); STATE.seed += 1; advanceWeather();
 }
 function resolveCast(ok, why) {
   clearInterval(biteTimer); biteTimer = null;
   const plan = STATE.pending; STATE.pending = null; STATE.phase = "ready";
-  STATE.bait = null; // the fish ate it, or the rings took it
-  STATE.castsLeft = Math.max(0, STATE.castsLeft - 1);
+  STATE.bait = null; STATE.castsLeft = Math.max(0, STATE.castsLeft - 1);
   if (ok) {
     cue("catch");
     const form = formFor(plan, STATE.hour);
     const c = { ...landCatch(plan.fish, form), status: "creel" };
-    STATE.log.push(c); STATE.caught += 1;
-    STATE.gold = dayWorth(STATE.log);
+    STATE.log.push(c); STATE.caught += 1; STATE.gold = dayWorth(STATE.log);
     STATE.msg = `${c.fish.name.toUpperCase()} ${form.toUpperCase()} LANDS · ${c.kg}kg · +${c.gold} GOLD · ${fightTime(c.kg).text}`;
     hourPasses(); current = "log";
   } else {
-    cue("miss");
-    STATE.msg = why + (STATE.castsLeft ? " Cast again." : " Day done.");
+    cue("miss"); STATE.msg = why + (STATE.castsLeft ? " Cast again." : " Day done.");
     hourPasses(); current = "cover";
   }
   render();
 }
 function startCast() {
-  if (STATE.phase === "bite") {
-    STATE.msg = "Line out — read the rings.";
-    render(); return;
-  }
-  if (STATE.hour >= 18) {
-    STATE.msg = "Sunset — shadow gone, day done.";
-    current = "log"; render(); return;
-  }
-  if (STATE.castsLeft <= 0) {
-    STATE.msg = "No casts left — day done.";
-    current = "log"; render(); return;
-  }
+  if (STATE.phase === "bite") return say("Line out — read the rings.");
+  if (STATE.hour >= 18) return say("Sunset — shadow gone, day done.", "log");
+  if (STATE.castsLeft <= 0) return say("No casts left — day done.", "log");
   STATE.pending = planCast(STATE.lure, STATE.hour);
   STATE.phase = "bite"; biteAt = Date.now(); ring2Heard = false; cue("cast");
-  const fish = STATE.pending.fish;
-  const windowMs = strikeWindowMs(fish, STATE.bait);
+  const fish = STATE.pending.fish, windowMs = strikeWindowMs(fish, STATE.bait);
   const strikeAt = hookWindow(fish).open === 1 ? 250 : 700;
   STATE.msg = fish.ring === 1
     ? `RING 1 STRIKE — shallow fish commit fast · hook inside ${windowMs}ms`
@@ -85,56 +71,36 @@ function startCast() {
     if (t >= strikeAt && t < strikeAt + windowMs) {
       if (!ring2Heard) { ring2Heard = true; cue("ring"); }
       STATE.msg = `${ringTell(fish.ring).text} STRIKE — HOOK NOW (${windowMs}ms window)`;
-    }
-    else if (t >= strikeAt + windowMs) {
-      resolveCast(false, goneLine(fish.name)); return;
-    }
-    if (current === "cover" && STATE.msg !== shown) {
-      shown = STATE.msg; render();
-    }
+    } else if (t >= strikeAt + windowMs) return resolveCast(false, goneLine(fish.name));
+    if (current === "cover" && STATE.msg !== shown) { shown = STATE.msg; render(); }
   }, 90);
 }
 function hook() {
-  if (STATE.phase !== "bite") {
-    STATE.msg = `Nothing on the line — cast first. ${mashPenalty}`;
-    render(); return;
-  }
-  const fish = STATE.pending.fish;
-  const t = Date.now() - biteAt;
+  if (STATE.phase !== "bite")
+    return say(`Nothing on the line — cast first. ${mashPenalty}`);
+  const fish = STATE.pending.fish, t = Date.now() - biteAt;
   const windowMs = strikeWindowMs(fish, STATE.bait);
   const strikeAt = fish.ring === 1 ? 250 : 700;
   const ringNow = t < strikeAt ? fish.ring - 1 : fish.ring;
-  if (t < strikeAt)
-    resolveCast(false, `Too early — that ring was only ${firstRing.meaning}.`);
+  if (t < strikeAt) resolveCast(false, `Too early — that ring was only ${firstRing.meaning}.`);
   else if (shouldHook(ringNow, fish.ring) && t <= strikeAt + windowMs) {
     cue("hook");
     const grade = reactionGrade(t - strikeAt);
     const timing = hookTiming(ringNow, windowMs, t - strikeAt, fish.ring);
-    resolveCast(true);
-    STATE.msg = `${grade} · ${timing.text} · ` + STATE.msg;
-    render();
-  }
-  else resolveCast(false, `${thirdRing.tell} ${goneLine(fish.name)}`);
+    resolveCast(true); STATE.msg = `${grade} · ${timing.text} · ` + STATE.msg; render();
+  } else resolveCast(false, `${thirdRing.tell} ${goneLine(fish.name)}`);
 }
+const sunset = (what) => STATE.hour >= 18
+  ? (say(`Sunset — ${what}`, "log"), true) : false;
 function swapLure() {
-  if (STATE.hour >= 18) {
-    STATE.msg = "Sunset — no light left to re-rig by.";
-    current = "log"; render(); return;
-  }
-  tieLure(bestSwap(STATE, STATE.hour).lure);
+  if (!sunset("no light left to re-rig by.")) tieLure(bestSwap(STATE, STATE.hour).lure);
 }
 function tieLure(lure) {
-  if (STATE.hour >= 18) {
-    STATE.msg = "Sunset — no light left to re-rig by.";
-    current = "log"; render(); return;
-  }
-  if (lure.id === STATE.lure.id) {
-    STATE.msg = `${lure.name} already tied on.`; render(); return;
-  }
+  if (sunset("no light left to re-rig by.")) return;
+  if (lure.id === STATE.lure.id) return say(`${lure.name} already tied on.`);
   const cost = STATE.owned.includes(lure.kind) ? 0 : lure.price;
-  if (STATE.purse < cost) {
-    STATE.msg = `Need ${cost} gold for ${lure.name}; purse ${STATE.purse}.`;
-  } else {
+  if (STATE.purse < cost) STATE.msg = `Need ${cost} gold for ${lure.name}; purse ${STATE.purse}.`;
+  else {
     STATE.purse -= cost; STATE.lure = lure;
     if (!STATE.owned.includes(lure.kind)) STATE.owned.push(lure.kind);
     const baitNote = STATE.bait && STATE.bait.kind !== lure.kind
@@ -145,52 +111,40 @@ function tieLure(lure) {
   current = "cover"; render();
 }
 function moveSpot(id) {
-  if (STATE.hour >= 18) {
-    STATE.msg = "Sunset — stay and sell the day.";
-    current = "log"; render(); return;
-  }
+  if (sunset("stay and sell the day.")) return;
   const spot = SPOTS[id];
   if (!spot || spot.id === STATE.spot.id) return;
   STATE.spot = spot; hourPasses();
   const p = planCast(STATE.lure, STATE.hour);
-  STATE.msg = `Walked to ${spot.name} — tip ${p.tip}m, ${p.fish.name} rises.`;
-  current = "cover"; render();
+  say(`Walked to ${spot.name} — tip ${p.tip}m, ${p.fish.name} rises.`, "cover");
 }
-function lastCatch() { return STATE.log[STATE.log.length - 1]; }
+const lastCatch = () => STATE.log[STATE.log.length - 1];
 const inCreel = (c) => c && (!c.status || c.status === "creel");
-function sell() {
+function creelOr(heldMsg, emptyMsg) {
   const c = lastCatch();
-  if (!inCreel(c)) {
-    STATE.msg = c && c.status === "held"
-      ? "Held to sunset — already priced, no second bonus."
-      : "Nothing in the creel to sell.";
-    render(); return;
-  }
+  if (inCreel(c)) return c;
+  say(c && c.status === "held" ? heldMsg : emptyMsg); return null;
+}
+function sell() {
+  const c = creelOr("Held to sunset — already priced, no second bonus.",
+    "Nothing in the creel to sell.");
+  if (!c) return;
   const price = sellPrice(c.gold, STATE.hour);
   c.status = "sold"; c.soldFor = price; STATE.purse += price; cue("coin");
   STATE.gold = dayWorth(STATE.log);
-  STATE.msg = `Sold ${c.fish.name} for ${price} gold · purse ${STATE.purse}.`;
-  render();
+  say(`Sold ${c.fish.name} for ${price} gold · purse ${STATE.purse}.`);
 }
 function release() {
-  const c = lastCatch();
-  if (!inCreel(c)) {
-    STATE.msg = c && c.status === "held"
-      ? "Held to sunset — the deal is made, it stays."
-      : "Nothing in the creel to release.";
-    render(); return;
-  }
-  const gift = releaseGift(c);
-  c.status = "released"; STATE.tomorrowBonus += gift.shadowBonus;
+  const c = creelOr("Held to sunset — the deal is made, it stays.",
+    "Nothing in the creel to release.");
+  if (!c) return;
+  c.status = "released"; STATE.tomorrowBonus += releaseGift(c).shadowBonus;
   STATE.gold = dayWorth(STATE.log);
-  STATE.msg = `Released ${c.fish.name} — it guides your shadow +${STATE.tomorrowBonus}m.`;
-  render();
+  say(`Released ${c.fish.name} — it guides your shadow +${STATE.tomorrowBonus}m.`);
 }
 function hold() {
   const c = lastCatch();
-  if (!inCreel(c)) {
-    STATE.msg = "Nothing to hold for sunset."; render(); return;
-  }
+  if (!inCreel(c)) return say("Nothing to hold for sunset.");
   const price = sunsetPrice(c.gold, STATE.hour).price;
   STATE.msg = `Held ${c.fish.name} to sunset: ${c.gold} → ${price} gold.`;
   c.gold = price; c.status = "held"; STATE.hour = 18; STATE.castsLeft = 0;
@@ -215,13 +169,12 @@ function buy(kind) {
 }
 function buyBait() {
   const fish = planCast(STATE.lure, STATE.hour).fish, bait = baitForFish(fish);
+  const refund = STATE.bait ? Math.floor(STATE.bait.price / 2) : 0;
   if (STATE.bait && STATE.bait.kind === bait.kind)
     STATE.msg = `${bait.name} bait already tied for ${fish.name}.`;
-  else if (STATE.purse + (STATE.bait ? Math.floor(STATE.bait.price / 2) : 0)
-      < bait.price)
+  else if (STATE.purse + refund < bait.price)
     STATE.msg = `Need ${bait.price}g for ${bait.name}; purse ${STATE.purse}.`;
   else {
-    const refund = STATE.bait ? Math.floor(STATE.bait.price / 2) : 0;
     STATE.purse += refund - bait.price; STATE.bait = bait; cue("coin");
     STATE.msg = `${bait.name} bait for ${fish.name}: window +${bait.bonusMs}ms`
       + (refund ? ` · old bait traded in +${refund}g.` : ".");
@@ -235,7 +188,8 @@ function act(a) {
   else if (a === "hook") hook();
   else if (a === "wait") {
     if (STATE.hour >= 18) STATE.msg = "Sunset — no light to wait for.";
-    else { cue("wait"); hourPasses(); STATE.msg = `Waited — ${STATE.hour}:00, ${STATE.weather.sky.toLowerCase()}, shadow ${planCast(STATE.lure, STATE.hour).shadow}m.`; }
+    else { cue("wait"); hourPasses();
+      STATE.msg = `Waited — ${STATE.hour}:00, ${STATE.weather.sky.toLowerCase()}, shadow ${planCast(STATE.lure, STATE.hour).shadow}m.`; }
     current = "cover"; render();
   }
   else if (a === "swap") { cue("swap"); swapLure(); }

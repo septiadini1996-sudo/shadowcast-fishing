@@ -7,10 +7,8 @@ export function spotValue(spot, baseTip, lure, hour) {
   const plan = planCast(lure, arrival,
     { spot, seed: STATE.seed + 1 + spot.id, weather: weatherAfter(1) });
   const ev = expectedGold(plan.fish, lure, arrival, plan.tip);
-  return { spot, delta: spotAllowance(spot).delta, tip: plan.tip,
-    fish: plan.fish, ev, text: `${spot.name} TIP ${plan.tip}m · ${plan.fish.name} EV ${ev}` };
+  return { spot, delta: spotAllowance(spot).delta, tip: plan.tip, fish: plan.fish, ev,
+    text: `${spot.name} TIP ${plan.tip}m · ${plan.fish.name} EV ${ev}` };
 }
-export function bestSpotValue(spots, baseTip, lure, hour) {
-  return spots.map((s) => spotValue(s, baseTip, lure, hour))
-    .sort((a, b) => b.ev - a.ev)[0];
-}
+export const bestSpotValue = (spots, baseTip, lure, hour) =>
+  spots.map((s) => spotValue(s, baseTip, lure, hour)).sort((a, b) => b.ev - a.ev)[0];
