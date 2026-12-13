@@ -33,7 +33,7 @@ import { coverScreen } from "../game/src/screens/cover-shadow-you-can-see.js";
 import { hookWindow } from "../game/src/bite/hook-window-not-mashing.js";
 import { rarityStars, rarityBonusMult, rarityCounts, starLabel }
   from "../game/src/data/rare-fish-harder-bonus.js";
-import { staminaOf, newFight, reelOnce, easeLine, junkCatch }
+import { staminaOf, newFight, reelOnce, easeLine, junkCatch, tensionZone, tensionGauge }
   from "../game/src/bite/stamina-by-rarity-reeling.js";
 import { BAITS, baitForFish, baitMatches }
   from "../game/src/shop/bait-for-this-fish.js";
@@ -109,6 +109,14 @@ check("stamina grows with rarity, reel vs tension",
   && staminaOf(plan.fish) === 111
   && cover.includes("REELING") && cover.includes("TENSION")
   && cover.includes("STAMINA 111/111"));
+check("tension gauge above fisher, safe center caution danger sides",
+  tensionZone(5) === "DANGER" && tensionZone(20) === "CAUTION"
+  && tensionZone(50) === "SAFE" && tensionZone(80) === "CAUTION"
+  && tensionZone(95) === "DANGER"
+  && cover.includes('class="tension-gauge"')
+  && cover.includes("TENSION 30%")
+  && cover.includes("DANGER · CAUTION · SAFE · CAUTION · DANGER")
+  && tensionGauge({ tension: 95 }).includes("DANGER"));
 check("mythic fight lands with easing, snaps without",
   (() => { const f = newFight(plan.fish);
     reelOnce(f, plan.fish); reelOnce(f, plan.fish);

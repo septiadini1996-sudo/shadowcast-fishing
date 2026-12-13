@@ -20,7 +20,7 @@ import { ringRadii } from "../feel/water-rings-expand-from-tip.js";
 import { countedLine } from "../feel/damage-pop-gold-counted.js";
 import { plankBend } from "../feel/dock-planks-creak-under-keeper.js";
 import { preview } from "../plan/turn-plan-preview.js";
-import { fightLine, newFight } from "../bite/stamina-by-rarity-reeling.js";
+import { fightLine, newFight, tensionGauge } from "../bite/stamina-by-rarity-reeling.js";
 import { rarityStars } from "../data/rare-fish-harder-bonus.js";
 export function coverScreen() {
   const pv = preview(STATE.lure, STATE.hour), p = pv.now;
@@ -33,9 +33,9 @@ export function coverScreen() {
   return `
   <svg class="scene" viewBox="0 0 1024 640">${lakeSVG()}${depthZonesSVG()}
     <path d="M196 322 L560 486" stroke="rgba(255,209,102,.65)" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
-    <path d="M214 292 L560 472" stroke="rgba(255,209,102,.35)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>
     ${shadowSVG(560, 486, 812, 520, biteFrame(p.fish).rings)}
     ${dockSVG()}${keeperSVG(148, 292, 1.22, STATE.caught)}${nameplateSVG(148, 534)}
+    ${mythic || STATE.fight ? tensionGauge(fight) : ""}
     <path d="M56 550 Q148 ${550 + plankBend(p.fish.kg).mm} 244 550" fill="none" stroke="rgba(36,20,54,.55)" stroke-width="5" stroke-linecap="round"/>
     <path d="${rodPath}" fill="none" stroke="#241436" stroke-width="11" stroke-linecap="round"/>
     <path d="${rodPath}" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
@@ -50,7 +50,7 @@ export function coverScreen() {
     <path d="M540 486 h42 M560 472 v28" stroke="#ffd166" stroke-width="4"/>
     <circle cx="560" cy="486" r="5" fill="#fff7e6" stroke="#241436" stroke-width="3"/></g>
     <path d="M700 528 Q756 ${528 - arc.height} 812 512" fill="none" stroke="rgba(255,247,230,.55)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-    <path d="M936 356 q34-16 62-8 M944 392 q36-8 60 4 M928 424 q30 2 52 16" fill="none" stroke="rgba(223,246,255,.65)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M936 356 q34-16 62-8 M944 392 q36-8 60 4" fill="none" stroke="rgba(223,246,255,.65)" stroke-width="5" stroke-linecap="round"/>
     <g transform="rotate(${-arc.turn} 812 440)">${fishSVG(p.fish, 812, 440, 1.2, true)}</g>
     ${baitOnHookSVG(hook.x + 2, hook.y + 4, STATE.bait)}${hookInMouthSVG(hook.x, hook.y)}
     <ellipse cx="812" cy="524" rx="${ringRadii(p.fish.ring)[2] + 44}" ry="30" fill="none" stroke="rgba(223,246,255,.35)" stroke-width="4"/>

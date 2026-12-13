@@ -1,4 +1,3 @@
-// Species rows: name, colour, kind, depth, gold.
 const RAW = "Pike|3f9e4d|d|D|90;Perch|f2a541|m|S|34;Catfish|5b5ea6|w|D|120;Trout|e86a92|m|M|64;"
 + "Bass|2e7d6b|f|M|72;Carp|c98a3d|w|S|48;Sturgeon|7a6a53|d|D|210;Eel|3a3a5e|w|D|96;"
 + "Salmon|e2703a|d|M|140;Minnow|9fd8e8|m|S|8;Bream|b8a24a|w|S|30;Zander|6a8f5a|d|D|110;"
@@ -29,7 +28,7 @@ export const SPECIES = RAW.split(";").map((row, i) => {
   return { id: i, name, color: "#" + color, silhouette: KIND[kind], depth,
     gold: +gold, kg: Math.round(gold / 18 * 10) / 10, ring: depth === "shallow" ? 1 : 2 };
 });
-export const speciesCount = () => SPECIES.length + 0;
+export const speciesCount = () => SPECIES.length;
 export const formCount = () => FORMS.length * SPECIES.length;
 export const speciesByDepth = (d) => SPECIES.filter((fish) => fish.depth === d);
 export const speciesBySilhouette = (k) => SPECIES.filter((s) => s.silhouette === k);

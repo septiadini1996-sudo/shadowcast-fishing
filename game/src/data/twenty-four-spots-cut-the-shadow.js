@@ -1,4 +1,3 @@
-// Spot rows: name, note, depth band.
 const RAW = "Reed Fen|reeds bend the shadow left|S;Cliff Pool|cliff cuts the shadow short|D;"
 + "Old Jetty|jetty shadow hides your tip|M;Sunken Chapel|tower shadow doubles the tip|D;"
 + "Willow Bend|willow shade cools the surface|S;Granite Steps|steps terrace the depth|M;"
@@ -16,4 +15,4 @@ export const SPOTS = RAW.split(";").map((row, i) => {
   const [name, note, depth] = row.split("|");
   return { id: i, name, note, depth: BAND[depth] };
 });
-export const spotCount = () => SPOTS.length + 0;
+export const spotCount = () => SPOTS.length;
