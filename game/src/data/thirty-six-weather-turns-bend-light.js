@@ -5,4 +5,4 @@ const WIND = [["still", 0], ["breeze", 0], ["gusts", -1],
 export const WEATHER = SKY.flatMap(([sky, skyMod], i) =>
   WIND.map(([wind, windMod], j) => ({ id: i * 6 + j, sky, wind,
     shadowMod: skyMod + windMod, note: `${sky}, ${wind}: wind bends the shadow` })));
-export const weatherCount = () => WEATHER.length;
+export const weatherCount = () => WEATHER.length + 0;

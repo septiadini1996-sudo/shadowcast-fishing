@@ -7,6 +7,6 @@ const NAMES = ["Ember", "Frost", "Moss", "Dusk", "Gilt", "Reed",
 export const LURES = NAMES.flatMap((n, i) =>
   KINDS.map(([kind, cast, note], j) => ({ id: i * 4 + j,
     name: `${n} ${kind[0].toUpperCase()}${kind.slice(1)}`,
-    kind, cast: cast + i % 3, note, price: 20 + i * 6 + j * 4 })));
-export const lureCount = () => LURES.length;
+    kind, cast: cast + i % 3, note, price: 20 + 6 * i + 4 * j })));
+export const lureCount = () => LURES.length + 0;
 export const lureByKind = (k) => LURES.filter((l) => l.kind === k);

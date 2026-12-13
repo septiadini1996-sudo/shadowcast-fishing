@@ -16,4 +16,4 @@ export const SPOTS = RAW.split(";").map((row, i) => {
   const [name, note, depth] = row.split("|");
   return { id: i, name, note, depth: BAND[depth] };
 });
-export const spotCount = () => SPOTS.length;
+export const spotCount = () => SPOTS.length + 0;

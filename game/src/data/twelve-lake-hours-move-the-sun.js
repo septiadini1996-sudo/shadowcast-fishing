@@ -6,7 +6,7 @@ export const HOURS = SHADOWS.map((shadow, i) => {
   const h = i + 7;
   return { h, label: `${String(h).padStart(2, "0")}:00`, shadow, sun: SUNS[i] };
 });
-export const hourCount = () => HOURS.length;
+export const hourCount = () => HOURS.length + 0;
 export const shadowAt = (h) => (HOURS.find((x) => x.h === h) || HOURS[9]).shadow;
 export const sunLabelAt = (h) => (HOURS.find((x) => x.h === h) || HOURS[9]).sun;
 export const nextHours = (h, n = 3) => HOURS.filter((x) => x.h >= h).slice(0, n);

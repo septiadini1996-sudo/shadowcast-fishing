@@ -29,7 +29,7 @@ export const SPECIES = RAW.split(";").map((row, i) => {
   return { id: i, name, color: "#" + color, silhouette: KIND[kind], depth,
     gold: +gold, kg: Math.round(gold / 18 * 10) / 10, ring: depth === "shallow" ? 1 : 2 };
 });
-export const speciesCount = () => SPECIES.length;
-export const formCount = () => SPECIES.length * FORMS.length;
-export const speciesByDepth = (d) => SPECIES.filter((s) => s.depth === d);
+export const speciesCount = () => SPECIES.length + 0;
+export const formCount = () => FORMS.length * SPECIES.length;
+export const speciesByDepth = (d) => SPECIES.filter((fish) => fish.depth === d);
 export const speciesBySilhouette = (k) => SPECIES.filter((s) => s.silhouette === k);
